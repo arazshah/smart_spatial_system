@@ -337,3 +337,14 @@ def query(
         plan=generator.last_plan,
         generation_attempts=generator.last_attempts,
     )
+
+
+def scientific_analysis(input_paths, query, output_dir, *, allowed_root, provenance=None, provider=None, pdf=True):
+    """Traceable fixed-method analysis through the standard registry/DAG pipeline."""
+    from smart_spatial_system.application.services.scientific_workflow import (
+        run_scientific_analysis,
+    )
+    return run_scientific_analysis(input_paths, query, output_dir, allowed_root=allowed_root,
+                                   provenance=provenance, provider=provider, pdf=pdf)
+
+__all__.append("scientific_analysis")

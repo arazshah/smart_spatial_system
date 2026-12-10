@@ -39,6 +39,8 @@ def is_blocked_ip(ip_text: str) -> bool:
     except ValueError:
         return True
     if isinstance(ip, ipaddress.IPv6Address):
+        if ip.ipv4_mapped is not None:
+            return is_blocked_ip(str(ip.ipv4_mapped))
         embedded = [ip.ipv4_mapped, ip.sixtofour, ip.teredo[1] if ip.teredo else None]
         if any(v4 is not None and is_blocked_ip(str(v4)) for v4 in embedded):
             return True

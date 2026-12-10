@@ -2598,3 +2598,16 @@ def list_supported_ops() -> list[str]:
 
 def list_pending_ops() -> list[str]:
     return sorted(PENDING_OPS)
+
+# Scientific gates use the same registry/executor as every other operation.
+OP_CATALOG.update({
+    "assess_scientific_requirements": OpDescriptor(
+        op_name="assess_scientific_requirements", capability_name="assess_scientific_requirements",
+        param_map={"requirements": "requirements", "provenance": "provenance"}, output_type="json",
+    ),
+    "calculate_scientific_index": OpDescriptor(
+        op_name="calculate_scientific_index", capability_name="calculate_scientific_index",
+        input_map={"raster": "raster"}, input_types={"raster": "raster"},
+        param_map={"method_id": "method_id", "provenance": "provenance"}, output_type="raster",
+    ),
+})

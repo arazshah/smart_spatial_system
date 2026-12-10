@@ -121,6 +121,14 @@ RECLASSIFY_RULES_EXAMPLES: tuple[Any, ...] = (
 
 
 PARAM_SHAPES: dict[tuple[str, str], ParamShape] = {
+    ("assess_scientific_requirements", "requirements"): ParamShape(
+        "Independent source requirements; unknown requests must remain unsupported.",
+        ([{"id": "R1", "original_text": "NDVI", "objective": "NDVI", "operation": "ndvi", "requested_outputs": ["raster"]}],),
+    ),
+    (ANY_CAPABILITY, "provenance"): ParamShape(
+        "Documented raster provenance only. Unknown fields stay null; never infer calibration or quality from band order.",
+        ({"sensor": None, "radiometry": "unknown", "bands": [], "sources": []},),
+    ),
     # --- filter_features (filter_attribute, sort_limit) ----------------
     ("filter_features", "where"): ParamShape(
         "a JSON OBJECT, never a string (unlike query_database's SQL-style where). "

@@ -587,3 +587,7 @@ issue.
 ## Author
 
 [Araz Shahkarami](https://github.com/arazshah) · [araz.me](https://araz.me)
+
+### Traceable scientific raster analysis
+
+Version 0.7.0 adds evidence-gated NDVI/NDMI and stored-value statistics through the existing DAG. See [Persian scientific-analysis guide](docs/scientific-analysis-fa.md) for metadata requirements, installation, reports, MCP, and explicit limitations.

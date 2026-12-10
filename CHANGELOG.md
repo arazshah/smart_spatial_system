@@ -1,3 +1,12 @@
+## 0.7.0 — 2026-12-10
+
+- Add traceable scientific raster feasibility, conservative requirement coverage, versioned NDVI/NDMI, and targeted supplementary-data recommendations.
+- Expose scientific capabilities through the existing registry, DAG, and MCP artifact/policy path; add `s3geo.scientific_analysis` for read-only local GeoTIFF runs.
+- Generate strict JSON evidence reports and escaped Persian RTL HTML/PDF; retain blocked and unsupported requirements explicitly.
+- Restrict local scientific input to actual GeoTIFF; reject VRT disguise, ambiguous provenance, mismatching grids, and unsafe CSV cells.
+- Correct IPv4-mapped public IPv6 classification across Python versions.
+- This release does not provide mineral identification, grade/reserve estimates, numerical mineralization probabilities, automatic QA decoding, data downloads, or a new asynchronous job server. See `docs/scientific-analysis-fa.md`.
+
 # Changelog
 
 Notable changes to Smart Spatial System. The format follows

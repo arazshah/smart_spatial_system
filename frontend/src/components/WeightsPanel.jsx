@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { getWeights, reloadWeights, saveWeights } from "../api/client";
+import { getWeights, reloadWeights, saveWeights, hostAllows } from "../api/client";
 
 export default function WeightsPanel() {
   const [weights, setWeights] = useState(null);
@@ -23,21 +23,21 @@ export default function WeightsPanel() {
   return (
     <section className="card">
       <div className="card-header">
-        <h2>وزن‌های Router</h2>
+        <h2>Router weights</h2>
         <span className="badge">Admin MVP</span>
       </div>
 
       <div className="button-row">
-        <button disabled={loading} onClick={() => run(getWeights)}>
-          دریافت وزن‌ها
+        <button disabled={loading || !hostAllows("weights.read")} onClick={() => run(getWeights)}>
+          Get weights
         </button>
 
-        <button disabled={loading} onClick={() => run(saveWeights)}>
-          ذخیره وزن‌ها
+        <button disabled={loading || !hostAllows("weights.write")} onClick={() => run(saveWeights)}>
+          Save weights
         </button>
 
-        <button disabled={loading} onClick={() => run(reloadWeights)}>
-          بارگذاری مجدد
+        <button disabled={loading || !hostAllows("weights.write")} onClick={() => run(reloadWeights)}>
+          Reload
         </button>
       </div>
 

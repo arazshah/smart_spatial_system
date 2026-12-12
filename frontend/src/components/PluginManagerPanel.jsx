@@ -1,3 +1,4 @@
+import { hostAllows } from "../api/client";
 import { useEffect, useMemo, useState } from "react";
 import { getRuntimeSettings, listPlugins, updatePluginState } from "../api/client";
 import PluginConfigModal from "./PluginConfigModal";
@@ -127,13 +128,13 @@ function PluginCard({ plugin, onToggleState, onConfigure, isBusy }) {
 
       {/* actions */}
       <div className="ds-card-actions">
-        <button type="button" className="configure" onClick={onConfigure}>
+        <button type="button" className="configure" disabled={!hostAllows("plugins.config.read")} onClick={onConfigure}>
           Configure
         </button>
         <button
           type="button"
           onClick={onToggleState}
-          disabled={isBusy || plugin?.skipped}
+          disabled={isBusy || plugin?.skipped || !hostAllows("plugins.write")}
         >
           {isBusy ? "..." : status === "disabled" ? "Enable" : "Disable"}
         </button>
@@ -158,7 +159,7 @@ export default function PluginManagerPanel() {
     if (!silent) setLoading(true); else setRefreshing(true);
     setError("");
     try {
-      const [pr, rr] = await Promise.all([listPlugins(), getRuntimeSettings()]);
+      const [pr, rr] = await Promise.all([listPlugins(), hostAllows("runtime.read") ? getRuntimeSettings().catch(() => null) : Promise.resolve(null)]);
       setPlugins(normalizePlugins(pr));
       setRuntime(rr || null);
     } catch (e) {
@@ -170,7 +171,7 @@ export default function PluginManagerPanel() {
   }
 
   useEffect(() => {
-    Promise.all([listPlugins(), getRuntimeSettings()])
+    Promise.all([listPlugins(), hostAllows("runtime.read") ? getRuntimeSettings().catch(() => null) : Promise.resolve(null)])
       .then(([pr, rr]) => {
         setPlugins(normalizePlugins(pr));
         setRuntime(rr || null);

@@ -1,5 +1,5 @@
 export const SAMPLE_QUERY =
-  "از تصویر ماهواره‌ای NDVI بگیر و مناطقی که NDVI آنها بیشتر از 0.3 است را به پلیگون تبدیل کن";
+  "Calculate NDVI from the satellite image and convert areas above 0.3 to polygons";
 
 export const SAMPLE_INPUTS = {
   raster: {

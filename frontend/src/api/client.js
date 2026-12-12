@@ -1,52 +1,6 @@
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
-
-// Only needed if the backend was started with SMART_SPATIAL_API_KEY set.
-const API_KEY = import.meta.env.VITE_API_KEY || "";
-
-async function parseResponse(response) {
-  const text = await response.text();
-
-  let data;
-
-  try {
-    data = text ? JSON.parse(text) : null;
-  } catch {
-    data = { raw: text };
-  }
-
-  if (!response.ok) {
-    const message =
-      data?.detail ||
-      data?.message ||
-      `Request failed with status ${response.status}`;
-
-    throw new Error(
-      typeof message === "string" ? message : JSON.stringify(message)
-    );
-  }
-
-  return data;
-}
-
-async function request(path, options = {}) {
-  const headers = { ...(options.headers || {}) };
-
-  if (!(options.body instanceof FormData) && !headers["Content-Type"]) {
-    headers["Content-Type"] = "application/json";
-  }
-
-  if (API_KEY && !headers["X-API-Key"]) {
-    headers["X-API-Key"] = API_KEY;
-  }
-
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    ...options,
-    headers,
-  });
-
-  return parseResponse(response);
-}
+import { request, API_BASE_URL } from './transport';
+export { configureApi, ApiError, isAuthError, hostAllows, downloadArtifact } from './transport';
+import { downloadArtifact } from './transport';
 
 async function uploadFile(path, file, extraFields = {}) {
   const formData = new FormData();
@@ -255,24 +209,21 @@ export function registerWMSSource(payload) {
   });
 }
 
-export async function getPluginConfig(pluginId) {
-  const res = await fetch(`${API_BASE_URL}/plugins/${encodeURIComponent(pluginId)}/config`);
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err?.detail || "Failed to load plugin config.");
-  }
-  return res.json();
+export function getPluginConfig(pluginId) {
+  return request(`/plugins/${encodeURIComponent(pluginId)}/config`);
 }
 
-export async function updatePluginConfig(pluginId, payload) {
-  const res = await fetch(`${API_BASE_URL}/plugins/${encodeURIComponent(pluginId)}/config`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
+export function updatePluginConfig(pluginId, payload) {
+  return request(`/plugins/${encodeURIComponent(pluginId)}/config`, {
+    method: 'PUT', body: JSON.stringify(payload),
   });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err?.detail || "Failed to save plugin config.");
-  }
-  return res.json();
+}
+export function downloadOutputFile(requestId, filename, options) {
+  return downloadArtifact(`/requests/${encodeURIComponent(requestId)}/outputs/files/${encodeURIComponent(filename)}`, options);
+}
+export function downloadDocument(requestId, filename, options) {
+  return downloadArtifact(`/requests/${encodeURIComponent(requestId)}/documents/${encodeURIComponent(filename)}`, options);
+}
+export function downloadUpload(uploadId, options) {
+  return downloadArtifact(`/uploads/${encodeURIComponent(uploadId)}/file`, options);
 }

@@ -10081,3 +10081,28 @@ details.modal-section[open] summary::before {
     padding: 12px;
   }
 }
+
+/* Keep the full inspector reachable above the fixed mobile tool navigation. */
+@media (max-width: 760px) {
+  .workbench-shell {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+    padding-bottom: 90px;
+  }
+
+  .workbench-main {
+    min-height: 65dvh;
+    padding-bottom: 12px;
+  }
+
+  .inspector-pro {
+    height: auto;
+    min-height: 60dvh;
+  }
+
+  .inspector-content {
+    flex: none;
+    overflow: visible;
+  }
+}

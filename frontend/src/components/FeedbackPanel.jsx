@@ -16,7 +16,7 @@ export default function FeedbackPanel({ response }) {
     event.preventDefault();
 
     if (!requestId) {
-      setError("ابتدا یک درخواست اجرا کنید.");
+      setError("Run a request first.");
       return;
     }
 
@@ -50,24 +50,24 @@ export default function FeedbackPanel({ response }) {
   return (
     <section className="card">
       <div className="card-header">
-        <h2>بازخورد کاربر</h2>
+        <h2>User feedback</h2>
         <span className="badge">Feedback</span>
       </div>
 
       {!requestId && (
-        <p className="muted">برای ارسال feedback ابتدا یک query اجرا کنید.</p>
+        <p className="muted">Run a query before sending feedback.</p>
       )}
 
       <form onSubmit={handleSubmit} className="form">
         <label>
-          امتیاز
+          Rating
           <select
             value={rating}
             onChange={(event) => setRating(event.target.value)}
           >
-            <option value="correct">درست</option>
-            <option value="incorrect">اشتباه</option>
-            <option value="partial">نیمه‌درست</option>
+            <option value="correct">Correct</option>
+            <option value="incorrect">Incorrect</option>
+            <option value="partial">Partially correct</option>
           </select>
         </label>
 
@@ -86,13 +86,13 @@ export default function FeedbackPanel({ response }) {
           <input
             value={expectedCapability}
             onChange={(event) => setExpectedCapability(event.target.value)}
-            placeholder="مثلاً threshold_raster"
+            placeholder="For example: threshold_raster"
             dir="ltr"
           />
         </label>
 
         <label>
-          توضیح
+          Description
           <textarea
             value={comment}
             onChange={(event) => setComment(event.target.value)}
@@ -103,13 +103,13 @@ export default function FeedbackPanel({ response }) {
         {error && <div className="alert error">{error}</div>}
 
         <button type="submit" disabled={loading || !requestId}>
-          {loading ? "در حال ارسال..." : "ارسال بازخورد"}
+          {loading ? "Sending…" : "Send feedback"}
         </button>
       </form>
 
       {result && (
         <details open>
-          <summary>نتیجه feedback و proposals</summary>
+          <summary>Feedback and proposals</summary>
           <pre dir="ltr" className="json-box">
             {JSON.stringify(result, null, 2)}
           </pre>

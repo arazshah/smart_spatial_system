@@ -178,7 +178,7 @@ export default function SettingsPanel({
           { label: "Base URL", value: "—" },
           { label: "Status", value: "Planned", statusClass: "neutral" },
         ]}
-        extra={["تنظیم provider، model و base URL در فاز بعدی فعال می‌شود."]}
+        extra={["Provider, model and base URL settings are not available in this panel yet."]}
       />
 
       <SettingsCard
@@ -192,7 +192,7 @@ export default function SettingsPanel({
           { label: "Output", value: "—" },
           { label: "Status", value: "Planned", statusClass: "neutral" },
         ]}
-        extra={["پیش‌فرض‌های CRS، فرمت خروجی و سیاست نگهداری فایل‌ها بعداً اضافه می‌شود."]}
+        extra={["CRS defaults, output formats and file retention settings are not available in this panel yet."]}
       />
     </div>
   );

@@ -120,7 +120,7 @@ export default function MapViewer({ response }) {
   return (
     <section className="card">
       <div className="card-header">
-        <h2>نمایش مکانی</h2>
+        <h2>Spatial view</h2>
         <span className="badge">Leaflet</span>
       </div>
 
@@ -151,17 +151,17 @@ export default function MapViewer({ response }) {
 
       {!requestId && (
         <p className="muted">
-          برای نمایش لایه مکانی ابتدا یک query اجرا کنید.
+          Run a query to display a spatial layer.
         </p>
       )}
 
-      {loading && <p className="muted">در حال دریافت لایه‌های مکانی...</p>}
+      {loading && <p className="muted">Loading map layers…</p>}
 
       {error && <div className="alert error">{error}</div>}
 
       {mapLayersPayload?.warnings?.length > 0 && (
         <div className="alert warning">
-          <strong>هشدارهای لایه مکانی</strong>
+          <strong>Map layer warnings</strong>
           <ul>
             {mapLayersPayload.warnings.map((item, index) => (
               <li key={index}>{item}</li>
@@ -172,13 +172,13 @@ export default function MapViewer({ response }) {
 
       {requestId && !loading && !error && usableLayers.length === 0 && (
         <p className="muted">
-          لایه قابل نمایش برای Leaflet پیدا نشد.
+          No Leaflet-compatible map layer found.
         </p>
       )}
 
       {usableLayers.length > 0 && (
         <div className="layer-list">
-          <strong>لایه‌های قابل نمایش:</strong>
+          <strong>Map layers:</strong>
           <ul>
             {usableLayers.map((layer) => (
               <li key={layer.name}>
@@ -191,7 +191,7 @@ export default function MapViewer({ response }) {
 
       {mapLayersPayload && (
         <details>
-          <summary>JSON لایه‌های نقشه</summary>
+          <summary>Map layers JSON</summary>
           <pre dir="ltr" className="json-box">
             {JSON.stringify(mapLayersPayload, null, 2)}
           </pre>

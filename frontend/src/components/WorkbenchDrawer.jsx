@@ -60,7 +60,7 @@ function formatDateTime(value) {
 
   if (Number.isNaN(date.getTime())) return "—";
 
-  return new Intl.DateTimeFormat("fa-IR", {
+  return new Intl.DateTimeFormat("en-US", {
     dateStyle: "short",
     timeStyle: "short",
   }).format(date);
@@ -153,7 +153,7 @@ function getRequestQuery(item) {
     item?.metadata?.original_query ||
     item?.request?.query ||
     item?.production_response?.query ||
-    "بدون متن درخواست"
+    "No query text"
   );
 }
 
@@ -203,11 +203,11 @@ function drawerTitle(activeTool) {
 }
 
 function drawerSubtitle(activeTool) {
-  if (activeTool === "projects") return "مدیریت پروژه‌های کاری";
-  if (activeTool === "uploads") return "مدیریت داده‌های ورودی پروژه";
-  if (activeTool === "history") return "درخواست‌های اجراشده و نتایج قبلی";
-  if (activeTool === "plugins") return "مدیریت پلاگین‌ها، قابلیت‌ها و وضعیت افزونه‌ها";
-  if (activeTool === "settings") return "تنظیمات عمومی، وضعیت سیستم و پیکربندی runtime";
+  if (activeTool === "projects") return "Manage workspace projects";
+  if (activeTool === "uploads") return "Manage project input data";
+  if (activeTool === "history") return "Previous requests and results";
+  if (activeTool === "plugins") return "Manage plugins, capabilities and plugin status";
+  if (activeTool === "settings") return "General settings, system status and runtime configuration";
   return "";
 }
 
@@ -510,7 +510,7 @@ export default function WorkbenchDrawer({
     setError("");
 
     if (!projectName.trim()) {
-      setError("نام پروژه الزامی است.");
+      setError("A project name is required.");
       return;
     }
 
@@ -551,7 +551,7 @@ export default function WorkbenchDrawer({
         <div className="drawer-content">
           <form className="compact-form drawer-form-pro" onSubmit={handleCreateProject}>
             <label>
-              نام پروژه
+              Project name
               <input
                 value={projectName}
                 onChange={(event) => setProjectName(event.target.value)}
@@ -560,28 +560,28 @@ export default function WorkbenchDrawer({
             </label>
 
             <label>
-              توضیح کوتاه
+              Short description
               <textarea
                 value={projectDescription}
                 onChange={(event) => setProjectDescription(event.target.value)}
                 rows={3}
-                placeholder="اختیاری"
+                placeholder="Optional"
               />
             </label>
 
             <button type="submit" disabled={busy}>
-              {busy ? "در حال ساخت..." : "ساخت پروژه"}
+              {busy ? "Creating…" : "Create project"}
             </button>
           </form>
 
-          <SectionHeader title="پروژه‌ها" count={safeProjects.length} />
+          <SectionHeader title="Projects" count={safeProjects.length} />
 
           <div className="drawer-list">
             {safeProjects.length === 0 ? (
               <EmptyDrawerState
                 icon="▣"
-                title="هنوز پروژه‌ای وجود ندارد"
-                text="برای شروع، یک پروژه کاری بسازید."
+                title="No projects yet"
+                text="Create a workspace project to get started."
               />
             ) : (
               safeProjects.map((project) => (
@@ -612,8 +612,8 @@ export default function WorkbenchDrawer({
 
             <p>
               {activeProject
-                ? `داده‌های ورودی پروژه ${activeProject.name}`
-                : "برای مدیریت داده‌ها ابتدا یک پروژه فعال انتخاب کنید."}
+                ? `Input data for project ${activeProject.name}`
+                : "Select an active project to manage data."}
             </p>
 
             <div className="ds-count-row">
@@ -623,7 +623,7 @@ export default function WorkbenchDrawer({
             </div>
           </div>
 
-          <SectionHeader title="افزودن منبع داده" />
+          <SectionHeader title="Add data source" />
 
           <div className="ds-type-grid">
             <DataSourceTypeTile
@@ -674,14 +674,14 @@ export default function WorkbenchDrawer({
               onClick={() => onAddExternalSource && onAddExternalSource("wms")}
             />
           </div>
-<SectionHeader title="داده‌های پروژه فعال" count={filteredProjectUploads.length} />
+<SectionHeader title="Active project data" count={filteredProjectUploads.length} />
 
           <div className="ds-toolbar">
             <input
               type="search"
               value={dataSourceQuery}
               onChange={(event) => setDataSourceQuery(event.target.value)}
-              placeholder="جستجو در نام، فایل، تگ یا شناسه..."
+              placeholder="Search by name, file, tag or ID…"
             />
 
             <select
@@ -711,20 +711,20 @@ export default function WorkbenchDrawer({
             {!activeProject ? (
               <EmptyDrawerState
                 icon="◈"
-                title="پروژه‌ای انتخاب نشده است"
-                text="ابتدا از بخش Projects یک پروژه فعال انتخاب کنید."
+                title="No project selected"
+                text="Select an active project from Projects first."
               />
             ) : projectUploads.length === 0 ? (
               <EmptyDrawerState
                 icon="◈"
-                title="هنوز داده‌ای در پروژه نیست"
-                text="یک فایل raster یا vector آپلود کنید تا در catalog پروژه ثبت شود."
+                title="No project data yet"
+                text="Upload a raster or vector file to register it in the project catalog."
               />
             ) : filteredProjectUploads.length === 0 ? (
               <EmptyDrawerState
                 icon="⌕"
-                title="موردی پیدا نشد"
-                text="عبارت جستجو یا فیلتر انتخابی را تغییر دهید."
+                title="No matches found"
+                text="Change your search or selected filter."
               />
             ) : (
               filteredProjectUploads.map((item) => (
@@ -752,8 +752,8 @@ export default function WorkbenchDrawer({
             </div>
             <p>
               {activeProject
-                ? `پروژه فعال: ${activeProject.name}`
-                : "برای مشاهده history ابتدا پروژه انتخاب کنید."}
+                ? `Active project: ${activeProject.name}`
+                : "Select a project to view history."}
             </p>
           </div>
 
@@ -761,14 +761,14 @@ export default function WorkbenchDrawer({
             {!activeProject ? (
               <EmptyDrawerState
                 icon="◷"
-                title="پروژه‌ای انتخاب نشده است"
-                text="برای مشاهده درخواست‌های قبلی، ابتدا یک پروژه فعال انتخاب کنید."
+                title="No project selected"
+                text="Select an active project to view previous requests."
               />
             ) : projectRequests.length === 0 ? (
               <EmptyDrawerState
                 icon="◷"
-                title="هنوز درخواستی ثبت نشده است"
-                text="بعد از اجرای اولین query، درخواست‌ها در این بخش نمایش داده می‌شوند."
+                title="No requests yet"
+                text="Requests appear here after the first query runs."
               />
             ) : (
               projectRequests.map((item) => {

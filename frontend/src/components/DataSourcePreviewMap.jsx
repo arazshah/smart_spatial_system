@@ -245,7 +245,7 @@ export default function DataSourcePreviewMap({ payload }) {
     return (
       <div className="preview-map-empty">
         <strong>Map preview unavailable</strong>
-        <span>در preview فعلی GeoJSON قابل نمایش پیدا نشد.</span>
+        <span>No GeoJSON map layer found in this preview.</span>
       </div>
     );
   }

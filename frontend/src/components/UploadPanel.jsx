@@ -12,12 +12,12 @@ export default function UploadPanel({ project, onUploaded }) {
     event.preventDefault();
 
     if (!project?.project_id) {
-      setError("ابتدا یک پروژه فعال انتخاب یا ایجاد کنید.");
+      setError("Select or create an active project first.");
       return;
     }
 
     if (!file) {
-      setError("ابتدا یک فایل انتخاب کنید.");
+      setError("Select a file first.");
       return;
     }
 
@@ -46,13 +46,13 @@ export default function UploadPanel({ project, onUploaded }) {
       <div className="panel-card-header">
         <div>
           <h2>Upload Center</h2>
-          <p>آپلود فایل‌های Raster و Vector در پروژه فعال</p>
+          <p>Upload Raster and Vector files to the active project</p>
         </div>
       </div>
 
       <form onSubmit={handleUpload} className="form">
         <label>
-          نوع داده
+          Data type
           <select value={kind} onChange={(e) => setKind(e.target.value)}>
             <option value="raster">Raster</option>
             <option value="vector">Vector</option>
@@ -60,7 +60,7 @@ export default function UploadPanel({ project, onUploaded }) {
         </label>
 
         <label>
-          فایل
+          File
           <input
             key={kind}
             type="file"
@@ -70,7 +70,7 @@ export default function UploadPanel({ project, onUploaded }) {
         </label>
 
         <button type="submit" disabled={loading || !project}>
-          {loading ? "در حال آپلود..." : "آپلود در پروژه فعال"}
+          {loading ? "Uploading…" : "Upload to active project"}
         </button>
       </form>
 

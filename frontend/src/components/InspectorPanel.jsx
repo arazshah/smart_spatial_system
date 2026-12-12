@@ -1,5 +1,6 @@
+import ArtifactLink from "./ArtifactLink";
 import { useMemo, useState } from "react";
-import { API_BASE_URL } from "../api/client";
+import { API_BASE_URL, outputFileUrl } from "../api/client";
 
 function asArray(value) {
   if (!value) return [];
@@ -355,7 +356,8 @@ function LayerCard({
   );
 }
 
-function resolveOutputHref(file) {
+function resolveOutputHref(file, requestId) {
+  if (requestId && file?.filename) return outputFileUrl(requestId, file.filename);
   const raw =
     file?.download_url ||
     file?.preview_url ||
@@ -383,7 +385,7 @@ function resolveOutputHref(file) {
   return text;
 }
 
-function OutputCard({ file }) {
+function OutputCard({ file, requestId }) {
   const label = file.label || file.name || file.id || "Output";
   const subtitle = [
     file.type,
@@ -393,7 +395,7 @@ function OutputCard({ file }) {
     file.source,
   ].filter(Boolean).join(" · ");
 
-  const path = resolveOutputHref(file);
+  const path = resolveOutputHref(file, requestId);
 
   return (
     <article className="inspector-output-card">
@@ -404,15 +406,13 @@ function OutputCard({ file }) {
         <strong>{label}</strong>
         <span>{subtitle || "output"}</span>
         {path ? (
-          <a
+          <ArtifactLink
             className="download-link"
-            href={path}
-            target="_blank"
-            rel="noreferrer"
+            path={path}
             dir="ltr"
           >
-            {file.format === "pdf" ? "دانلود / مشاهده PDF" : "مشاهده خروجی"}
-          </a>
+            {file.format === "pdf" ? "Download PDF" : "Download output"}
+          </ArtifactLink>
         ) : null}
       </div>
     </article>
@@ -499,11 +499,12 @@ export default function InspectorPanel({
     "—";
 
   const message =
-    error ||
+    response?.answer ||
     response?.message ||
+    error ||
     response?.error ||
     response?.detail ||
-    "هنوز نتیجه‌ای برای نمایش وجود ندارد.";
+    "No results to display yet.";
 
   const steps = inspectorTrace.length
     ? inspectorTrace.map((step, index) => ({
@@ -568,7 +569,7 @@ export default function InspectorPanel({
       <header className="inspector-pro-header">
         <div>
           <p className="inspector-kicker">Analysis Inspector</p>
-          <h2>نتیجه و خروجی‌ها</h2>
+          <h2>Results and outputs</h2>
         </div>
 
         <div className={`inspector-status ${meta.className}`}>
@@ -644,8 +645,8 @@ export default function InspectorPanel({
             {!response && !loading && !error ? (
               <EmptyState
                 icon="◌"
-                title="هنوز تحلیلی اجرا نشده است"
-                text="پس از اجرای query، خلاصه نتیجه، لایه‌ها و خروجی‌ها در این پنل نمایش داده می‌شود."
+                title="No analysis has run yet"
+                text="The result summary, layers and outputs appear here after a query runs."
               />
             ) : (
               <>
@@ -744,8 +745,8 @@ export default function InspectorPanel({
             ) : (
               <EmptyState
                 icon="▧"
-                title="لایه قابل نمایش وجود ندارد"
-                text="اگر query فقط گزارش متنی تولید کند، لایه‌ای روی نقشه ساخته نمی‌شود. برای نمایش داده، query نمایشی یا تحلیلی با خروجی مکانی اجرا کنید."
+                title="No map layers to display"
+                text="Text-only queries do not create map layers. Run a display or spatial analysis query to view data."
               />
             )}
           </div>
@@ -759,20 +760,21 @@ export default function InspectorPanel({
                   <OutputCard
                     key={`${file.id || file.name || "output"}-${index}`}
                     file={file}
+                    requestId={requestId}
                   />
                 ))}
               </div>
             ) : layers.length ? (
               <EmptyState
                 icon="▧"
-                title="فایل خروجی تولید نشده است"
-                text="این query یک لایه inline برای نمایش روی نقشه ساخته است. اگر فایل خروجی می‌خواهید، query را با عباراتی مثل «خروجی GeoJSON بساز» یا «نتیجه را ذخیره کن» اجرا کنید."
+                title="No output files generated"
+                text="This query created an inline map layer. Ask to export GeoJSON or save the result to generate a file."
               />
             ) : (
               <EmptyState
                 icon="⇩"
-                title="هنوز خروجی تولید نشده است"
-                text="پس از اجرای تحلیل‌هایی مثل استخراج، تبدیل، export یا ذخیره‌سازی، فایل‌های خروجی در این بخش نمایش داده می‌شوند."
+                title="No outputs generated yet"
+                text="Files from extraction, conversion, export or save operations appear here."
               />
             )}
           </div>
@@ -806,7 +808,7 @@ export default function InspectorPanel({
                           className="inspector-open-table-button"
                           onClick={() => setSelectedInspectorTable(table)}
                         >
-                          مشاهده کامل
+                          Full view
                         </button>
                       </div>
 
@@ -836,11 +838,11 @@ export default function InspectorPanel({
                           </div>
 
                           <p className="inspector-table-preview-note">
-                            پیش‌نمایش محدود است؛ برای مشاهده همه ستون‌ها و ردیف‌ها روی «مشاهده کامل» کلیک کنید.
+                            This preview is limited. Select Full view to see all available columns and rows.
                           </p>
                         </>
                       ) : (
-                        <p className="inspector-muted-text">این جدول ردیفی برای نمایش ندارد.</p>
+                        <p className="inspector-muted-text">This table has no rows to display.</p>
                       )}
                     </article>
                   );
@@ -849,8 +851,8 @@ export default function InspectorPanel({
             ) : (
               <EmptyState
                 icon="▦"
-                title="جدولی برای نمایش وجود ندارد"
-                text="اگر تحلیل خروجی جدولی تولید کند، جدول‌های رتبه‌بندی یا آمار در این بخش نمایش داده می‌شوند."
+                title="No tables to display"
+                text="Ranking and statistics tables appear here when an analysis produces tabular results."
               />
             )}
           </div>
@@ -890,16 +892,14 @@ export default function InspectorPanel({
                       </div>
 
                       {href ? (
-                        <a
+                        <ArtifactLink
                           className="inspector-document-link"
-                          href={href}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          دانلود / مشاهده PDF
-                        </a>
+                          path={href}
+                                                    >
+                          Download PDF
+                        </ArtifactLink>
                       ) : (
-                        <p className="inspector-muted-text">لینک دانلود برای این سند موجود نیست.</p>
+                        <p className="inspector-muted-text">No download link is available for this document.</p>
                       )}
                     </article>
                   );
@@ -908,8 +908,8 @@ export default function InspectorPanel({
             ) : (
               <EmptyState
                 icon="▣"
-                title="سندی برای نمایش وجود ندارد"
-                text="اگر گزارش PDF یا HTML تولید شود، لینک دانلود و مشاهده آن در این بخش نمایش داده می‌شود."
+                title="No documents to display"
+                text="Download links appear here when PDF or HTML reports are generated."
               />
             )}
           </div>
@@ -970,8 +970,8 @@ export default function InspectorPanel({
             ) : (
               <EmptyState
                 icon="↯"
-                title="فرآیندی برای نمایش وجود ندارد"
-                text="مراحل اجرای قابلیت‌ها پس از اجرای تحلیل در این بخش نمایش داده می‌شوند."
+                title="No execution steps to display"
+                text="Execution steps appear here after an analysis runs."
               />
             )}
           </div>
@@ -986,8 +986,8 @@ export default function InspectorPanel({
             ) : (
               <EmptyState
                 icon="{ }"
-                title="داده خامی وجود ندارد"
-                text="پس از اجرای query، response خام backend برای دیباگ در این بخش نمایش داده می‌شود."
+                title="No raw data available"
+                text="The raw backend response appears here after a query runs."
               />
             )}
           </div>
@@ -1002,7 +1002,7 @@ export default function InspectorPanel({
         const title =
           selectedInspectorTable?.name ||
           selectedInspectorTable?.id ||
-          "جدول تحلیل";
+          "Analysis table";
 
         return (
           <div
@@ -1022,8 +1022,8 @@ export default function InspectorPanel({
                   <p className="modal-subtitle">Analysis table</p>
                   <h3>{title}</h3>
                   <p>
-                    {rows.length} ردیف
-                    {columns.length ? ` · ${columns.length} ستون` : ""}
+                    {rows.length} rows
+                    {columns.length ? ` · ${columns.length} columns` : ""}
                   </p>
                 </div>
 
@@ -1064,8 +1064,8 @@ export default function InspectorPanel({
                 ) : (
                   <EmptyState
                     icon="▦"
-                    title="جدول خالی است"
-                    text="ردیفی برای نمایش در این جدول وجود ندارد."
+                    title="The table is empty"
+                    text="There are no rows to display in this table."
                   />
                 )}
               </div>
@@ -1076,7 +1076,7 @@ export default function InspectorPanel({
                   className="ghost-button"
                   onClick={() => setSelectedInspectorTable(null)}
                 >
-                  بستن
+                  Close
                 </button>
               </footer>
             </div>

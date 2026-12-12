@@ -1,72 +1,79 @@
 name: Publish to PyPI
-
-# Publishes smart_spatial_system to PyPI using Trusted Publishing (OIDC) -
-# no API token is stored in this repository. See docs/PYPI_RELEASE_PLAN.md
-# for the full release procedure, including the one-time PyPI setup and the
-# hard prerequisite that geochat-sdk/geochat-kernel must be on PyPI first.
-#
-# One-time setup on pypi.org (done by the repository owner):
-#   PyPI -> Account settings -> Publishing -> "Add a pending publisher"
-#   (or the project's own Publishing tab once it exists), with:
-#     Owner:            arazshah
-#     Repository:       smart_spatial_system
-#     Workflow name:    publish.yml
-#     Environment name: pypi
-#
-# To release: push a tag like v0.1.0, or run this workflow manually.
-
 on:
   push:
-    tags:
-      - "v*"
+    tags: ['v*']
   workflow_dispatch:
-
+permissions:
+  contents: read
 jobs:
   build:
-    name: Build distribution
+    name: Verify and build release
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-
-      - name: Install build tooling
-        run: python -m pip install --upgrade build
-
-      - name: Build sdist and wheel
-        run: python -m build
-
-      - name: Check that no direct URL dependency slipped into the metadata
-        # PyPI rejects uploads whose metadata carries a direct reference
-        # (PEP 508 "name @ url"). requirements.txt still uses git+https for
-        # the Docker/CI path, so this guards against that leaking into
-        # pyproject.toml's dependencies.
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.20.0'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Require a matching version tag
         run: |
           python - <<'PY'
-          import glob, sys, zipfile
-          wheel = glob.glob("dist/*.whl")[0]
-          with zipfile.ZipFile(wheel) as z:
-              name = [n for n in z.namelist() if n.endswith("METADATA")][0]
-              metadata = z.read(name).decode()
-          offenders = [
-              line
-              for line in metadata.splitlines()
-              if line.startswith("Requires-Dist:") and "@" in line
-          ]
-          if offenders:
-              print("Direct URL dependencies found; PyPI will reject this:")
-              print("\n".join(offenders))
-              sys.exit(1)
-          print("No direct URL dependencies in metadata.")
+          import os, tomllib
+          version = tomllib.load(open('pyproject.toml','rb'))['project']['version']
+          assert os.environ['GITHUB_REF'] == f'refs/tags/v{version}', 'Publish only the matching version tag.'
           PY
-
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libgdal-dev libpango-1.0-0 libpangocairo-1.0-0 libharfbuzz-subset0
+      - name: Install and verify backend
+        run: |
+          python -m pip install '.[dev,postgis,raster,pdf,mcp,h3]' build
+          ruff check .
+          python -m pytest -q
+          python -m build
+      - name: Verify a clean wheel installation outside the checkout
+        run: |
+          python -m venv /tmp/wheel-smoke
+          /tmp/wheel-smoke/bin/pip install dist/*.whl
+          cd /tmp
+          /tmp/wheel-smoke/bin/python "$GITHUB_WORKSPACE/scripts/verify_host_release.py"
+      - name: Verify and build the complete frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm test
+          npm run lint
+          npm audit
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+          npm run build
+      - name: Package frontend with provenance and checksum
+        run: |
+          python scripts/package_frontend.py --expected-version "${GITHUB_REF_NAME#v}" --expected-commit "$GITHUB_SHA"
+          mkdir -p /tmp/frontend-smoke
+          tar -xzf artifacts/frontend-release/*-frontend.tar.gz -C /tmp/frontend-smoke
+          node scripts/verify_frontend_archive.mjs /tmp/frontend-smoke/dist
+      - name: Reject direct URL Python dependencies
+        run: |
+          python - <<'PY'
+          import glob,zipfile
+          with zipfile.ZipFile(glob.glob('dist/*.whl')[0]) as z:
+              metadata=z.read(next(n for n in z.namelist() if n.endswith('/METADATA'))).decode()
+          assert not any('@' in line for line in metadata.splitlines() if line.startswith('Requires-Dist:'))
+          PY
       - uses: actions/upload-artifact@v4
         with:
-          name: dist
+          name: python-dist
           path: dist/
-
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontend-release
+          path: artifacts/frontend-release/
   publish:
     name: Publish to PyPI
     needs: build
@@ -77,7 +84,23 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: dist
+          name: python-dist
           path: dist/
-
       - uses: pypa/gh-action-pypi-publish@release/v1
+  frontend-release:
+    name: Publish matching frontend assets
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontend-release
+          path: frontend-release/
+      - name: Create stable release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file docs/MIGRATION_0_7_TO_0_8.md frontend-release/*

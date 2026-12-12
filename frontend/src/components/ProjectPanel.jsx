@@ -10,7 +10,7 @@ export default function ProjectPanel({ onCreateProject, loading }) {
     setError("");
 
     if (!name.trim()) {
-      setError("نام پروژه الزامی است.");
+      setError("A project name is required.");
       return;
     }
 
@@ -34,35 +34,35 @@ export default function ProjectPanel({ onCreateProject, loading }) {
     <section className="panel-card">
       <div className="panel-card-header">
         <div>
-          <h2>ایجاد پروژه</h2>
-          <p>برای مدیریت حرفه‌ای uploadها، queryها و outputها یک پروژه بسازید.</p>
+          <h2>Create project</h2>
+          <p>Create a project to organize uploads, queries and outputs.</p>
         </div>
       </div>
 
       <form className="form" onSubmit={handleSubmit}>
         <label>
-          نام پروژه
+          Project name
           <input
             value={name}
             onChange={(event) => setName(event.target.value)}
-            placeholder="مثلاً: Vegetation Monitoring - Region A"
+            placeholder="For example: Vegetation Monitoring - Region A"
           />
         </label>
 
         <label>
-          توضیحات
+          Description
           <textarea
             value={description}
             onChange={(event) => setDescription(event.target.value)}
             rows={3}
-            placeholder="توضیح کوتاه درباره هدف پروژه"
+            placeholder="A short description of the project goal"
           />
         </label>
 
         {error && <div className="alert error">{error}</div>}
 
         <button type="submit" disabled={loading}>
-          {loading ? "در حال ساخت..." : "ایجاد پروژه"}
+          {loading ? "Creating…" : "Create project"}
         </button>
       </form>
     </section>

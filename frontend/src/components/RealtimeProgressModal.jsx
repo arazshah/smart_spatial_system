@@ -4,10 +4,10 @@ export default function RealtimeProgressModal({ open, progress, onClose }) {
   const steps = Array.isArray(progress?.steps) ? progress.steps : [];
 
   function stepText(status) {
-    if (status === "done") return "انجام شد";
-    if (status === "failed") return "ناموفق";
-    if (status === "running") return "در حال اجرا";
-    return "در انتظار";
+    if (status === "done") return "Done";
+    if (status === "failed") return "Failed";
+    if (status === "running") return "Running";
+    return "Pending";
   }
 
   return (
@@ -15,8 +15,8 @@ export default function RealtimeProgressModal({ open, progress, onClose }) {
       <div className="rt-progress-modal">
         <div className="rt-progress-head">
           <div>
-            <h3>روند اجرای تحلیل</h3>
-            <p>{progress?.message || "در حال اجرا..."}</p>
+            <h3>Analysis execution</h3>
+            <p>{progress?.message || "Running…"}</p>
           </div>
 
           <button

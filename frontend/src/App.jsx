@@ -2,6 +2,7 @@ import "./App.css";
 import { useEffect, useState } from "react";
 import {
   createProject,
+  isAuthError,
   getHealth,
   getMapLayers,
   getOutputManifest,
@@ -119,7 +120,7 @@ function formatPreviewDateTime(value) {
 
   if (Number.isNaN(date.getTime())) return "—";
 
-  return new Intl.DateTimeFormat("fa-IR", {
+  return new Intl.DateTimeFormat("en-US", {
     dateStyle: "short",
     timeStyle: "short",
   }).format(date);
@@ -452,7 +453,7 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
 
   function buildSmartPayload(command) {
     if (!activeProject?.project_id) {
-      throw new Error("ابتدا از منوی Projects یک پروژه بسازید یا انتخاب کنید.");
+      throw new Error("Create or select a project from Projects first.");
     }
 
     const bestUpload = findBestUploadForActiveProject();
@@ -500,7 +501,7 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
 
   async function handleUploadFile(kind, file) {
     if (!activeProject?.project_id) {
-      throw new Error("ابتدا پروژه فعال انتخاب کنید.");
+      throw new Error("Select an active project first.");
     }
 
     const uploaded = await uploadFileByKind(kind, file, activeProject.project_id);
@@ -529,9 +530,8 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
 
       setMapLayers((previous) => mergeMapLayerPayloads(previous, layers));
       setOutputManifest(outputs);
-    } catch {
-      setMapLayers(null);
-      setOutputManifest(null);
+    } catch (error) {
+      setGlobalError(error.message);
     }
   }
 
@@ -541,13 +541,11 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
   }
 
   async function handleRunQuery(command) {
+    const previous = { response, mapLayers, outputManifest, activeRequest, requests, activeProject };
+    let completed = null;
     try {
       setLoading(true);
       setGlobalError("");
-      setResponse(null);
-      setMapLayers(null);
-      setOutputManifest(null);
-
       const payload = buildSmartPayload(command);
 
       const pendingRecord = makeRequestRecord(
@@ -582,7 +580,9 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
         activeProject,
       );
 
+      completed = completedRecord;
       setResponse(result);
+      setOutputManifest(null);
       setActiveRequest(completedRecord || result);
 
       if (completedRecord?.request_id) {
@@ -601,7 +601,8 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
 
           setMapLayers((previous) => mergeMapLayerPayloads(previous, layers));
           setOutputManifest(outputs);
-        } catch {
+        } catch (error) {
+          if (isAuthError(error)) throw error;
           // Keep inline GeoJSON layers extracted from the main /query response.
           // /map-layers or /outputs may not exist for direct handlers.
           setOutputManifest(null);
@@ -616,17 +617,21 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
       }
     } catch (err) {
       setGlobalError(err.message);
-      setResponse({
-        status: "failed",
-        answer: err.message,
-      });
+      if (isAuthError(err)) {
+        setResponse(previous.response);
+        setMapLayers(previous.mapLayers);
+        setOutputManifest(previous.outputManifest);
+        setActiveRequest(previous.activeRequest);
+        setRequests(completed ? upsertRequestById(previous.requests, completed) : previous.requests);
+        setActiveProject(previous.activeProject);
+      }
     } finally {
       setLoading(false);
     }
   }
 
   if (bootLoading) {
-    return <div className="wb-loader">در حال آماده‌سازی محیط کاری...</div>;
+    return <div className="wb-loader">Preparing workspace…</div>;
   }
 
 
@@ -688,7 +693,7 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
     const trimmedName = String(editName || "").trim();
 
     if (!trimmedName) {
-      setModalError("نام منبع داده نمی‌تواند خالی باشد.");
+      setModalError("Data source name cannot be empty.");
       return null;
     }
 
@@ -859,7 +864,7 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
 
   async function handleDsmFileUpload() {
     if (!dsmUploadFile) {
-      setDsmError("لطفاً یک فایل برای آپلود انتخاب کنید.");
+      setDsmError("Select a file to upload.");
       return;
     }
 
@@ -882,7 +887,7 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
       await refreshAfterDsmFileUpload(uploadedSource);
       setDsmModalOpen(false);
     } catch (err) {
-      setDsmError(err?.message || "آپلود فایل با خطا مواجه شد.");
+      setDsmError(err?.message || "File upload failed.");
     } finally {
       setDsmBusy(false);
     }
@@ -896,11 +901,11 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
       let result = null;
 
       if (dsmTab === "postgis") {
-        if (!dsmPGTable.trim()) throw new Error("نام جدول الزامی است.");
+        if (!dsmPGTable.trim()) throw new Error("A table name is required.");
         // A server-side profile is the safe default; raw connection details are only
         // accepted when the server enables allow_client_connection.
         if (!dsmPGProfile.trim() && !dsmPGHost.trim() && !dsmPGDatabase.trim())
-          throw new Error("نام پروفایل سرور، یا host و database الزامی هستند.");
+          throw new Error("A server profile, or both host and database, is required.");
 
         result = await registerPostGISSource({
           project_id: activeProject?.project_id || getDsmUploadProjectId() || null,
@@ -917,8 +922,8 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
           limit: dsmPGLimit ? parseInt(dsmPGLimit) : 1000,
         });
       } else if (dsmTab === "wfs") {
-        if (!dsmWFSUrl.trim()) throw new Error("آدرس سرویس WFS الزامی است.");
-        if (!dsmWFSTypeName.trim()) throw new Error("نام لایه (TypeName) الزامی است.");
+        if (!dsmWFSUrl.trim()) throw new Error("A WFS service URL is required.");
+        if (!dsmWFSTypeName.trim()) throw new Error("A layer TypeName is required.");
 
         result = await registerWFSSource({
           project_id: activeProject?.project_id || getDsmUploadProjectId() || null,
@@ -929,7 +934,7 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
           max_features: dsmWFSMaxFeatures ? parseInt(dsmWFSMaxFeatures) : 1000,
         });
       } else if (dsmTab === "url") {
-        if (!dsmURLValue.trim()) throw new Error("آدرس URL الزامی است.");
+        if (!dsmURLValue.trim()) throw new Error("A URL is required.");
 
         result = await registerURLSource({
           project_id: activeProject?.project_id || getDsmUploadProjectId() || null,
@@ -939,7 +944,7 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
         });
       } else if (dsmTab === "csv") {
         if (!dsmCSVUrl.trim() && !dsmCSVTableName.trim()) {
-          throw new Error("برای CSV/Table حداقل URL یا نام جدول الزامی است.");
+          throw new Error("A URL or table name is required for CSV/Table.");
         }
 
         result = await registerCSVTableSource({
@@ -955,8 +960,8 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
           has_header: Boolean(dsmCSVHasHeader),
         });
       } else if (dsmTab === "wms") {
-        if (!dsmWMSUrl.trim()) throw new Error("آدرس سرویس WMS الزامی است.");
-        if (!dsmWMSLayer.trim()) throw new Error("نام لایه WMS الزامی است.");
+        if (!dsmWMSUrl.trim()) throw new Error("A WMS service URL is required.");
+        if (!dsmWMSLayer.trim()) throw new Error("A WMS layer name is required.");
 
         result = await registerWMSSource({
           project_id: activeProject?.project_id || getDsmUploadProjectId() || null,
@@ -990,7 +995,7 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
       resetDsmForms();
 
     } catch (err) {
-      setDsmError(err?.message || "خطا در ثبت منبع داده.");
+      setDsmError(err?.message || "Data source registration failed.");
     } finally {
       setDsmBusy(false);
     }
@@ -1116,7 +1121,7 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
         size="lg"
         footer={
           <button type="button" onClick={closeAllModals} disabled={modalBusy}>
-            بستن
+            Close
           </button>
         }
       >
@@ -1220,8 +1225,8 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
           ) : (
             <p className="muted-note">
               {getDataSourceKind(previewModalData) === "raster"
-                ? "Preview محتوایی برای فایل رستری هنوز محدود است، اما metadata فایل در دسترس است."
-                : "اطلاعات summary بیشتری برای این منبع داده موجود نیست."}
+                ? "Raster content preview is limited. File metadata is available."
+                : "No additional summary is available for this data source."}
             </p>
           )}
         </div>
@@ -1249,17 +1254,17 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
         footer={
           <>
             <button type="button" onClick={closeAllModals} disabled={modalBusy}>
-              انصراف
+              Cancel
             </button>
             <button type="button" onClick={handleSaveEditModal} disabled={modalBusy}>
-              {modalBusy ? "در حال ذخیره..." : "ذخیره تغییرات"}
+              {modalBusy ? "Saving…" : "Save changes"}
             </button>
           </>
         }
       >
         <div className="modal-form">
 <label>
-            نام نمایشی
+            Display name
             <input
               value={editName}
               onChange={(event) => setEditName(event.target.value)}
@@ -1269,18 +1274,18 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
           </label>
 
           <label>
-            توضیح
+            Description
             <textarea
               rows={3}
               value={editDescription}
               onChange={(event) => setEditDescription(event.target.value)}
-              placeholder="اختیاری"
+              placeholder="Optional"
               disabled={modalBusy}
             />
           </label>
 
           <label>
-            تگ‌ها
+            Tags
             <input
               value={editTags}
               onChange={(event) => setEditTags(event.target.value)}
@@ -1288,7 +1293,7 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
               disabled={modalBusy}
             />
             <small className="field-hint">
-              تگ‌ها را با کاما جدا کنید — مثلاً: tehran, vector, 2024
+              Separate tags with commas, for example: tehran, vector, 2024
             </small>
           </label>
 
@@ -1309,7 +1314,7 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
         footer={
           <>
             <button type="button" onClick={closeAllModals} disabled={modalBusy}>
-              انصراف
+              Cancel
             </button>
             <button
               type="button"
@@ -1317,17 +1322,17 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
               onClick={handleConfirmDeleteModal}
               disabled={modalBusy}
             >
-              {modalBusy ? "در حال حذف..." : "حذف"}
+              {modalBusy ? "Deleting…" : "Delete"}
             </button>
           </>
         }
       >
         <div className="modal-delete-copy">
-          <p>آیا از حذف این منبع داده مطمئن هستید؟</p>
+          <p>Delete this data source?</p>
           <ul>
-            <li>از storage حذف می‌شود</li>
-            <li>از پروژه فعال جدا می‌شود</li>
-            <li>این عملیات قابل بازگشت نیست</li>
+            <li>Removed from storage</li>
+            <li>Detached from the active project</li>
+            <li>This action cannot be undone</li>
           </ul>
 
           {modalError ? <div className="alert error">{modalError}</div> : null}
@@ -1336,13 +1341,13 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
 
       <Modal
         open={dsmModalOpen}
-        title="ثبت منبع داده خارجی (DSM)"
-        subtitle="اتصال به دیتابیس، سرویس‌های مکانی یا API"
+        title="Register external data source"
+        subtitle="Connect a database, spatial service or API"
         onClose={() => !dsmBusy && setDsmModalOpen(false)}
         footer={
           <>
             <button type="button" onClick={() => setDsmModalOpen(false)} disabled={dsmBusy}>
-              انصراف
+              Cancel
             </button>
             <button
               type="button"
@@ -1351,8 +1356,8 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
               disabled={dsmBusy || (dsmTab === "file" && !dsmUploadFile)}
             >
               {dsmBusy
-                ? (dsmTab === "file" ? "در حال آپلود..." : "در حال ثبت...")
-                : (dsmTab === "file" ? "آپلود فایل" : "ثبت منبع داده")}
+                ? (dsmTab === "file" ? "Uploading…" : "Registering…")
+                : (dsmTab === "file" ? "Upload file" : "Register data source")}
             </button>
           </>
         }
@@ -1361,9 +1366,9 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
           <div className="dsm-hero">
             <div>
               <span className="dsm-kicker">Data Source Manager</span>
-              <h3>ثبت و اتصال منبع داده</h3>
+              <h3>Register and connect data source</h3>
               <p>
-                منبع داده خارجی، سرویس مکانی، URL مستقیم یا فایل وکتور/رستر را به پروژه اضافه کنید.
+                Add an external data source, spatial service, direct URL or vector/raster file to the project.
               </p>
             </div>
             <div className="dsm-hero-badge">
@@ -1426,7 +1431,7 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
             {dsmTab === "postgis" && (
               <div className="dsm-grid dsm-grid-pro">
                 <label className="dsm-field">
-                  <span>نام نمایشی</span>
+                  <span>Display name</span>
                   <input dir="ltr" value={dsmPGName} onChange={e => setDsmPGName(e.target.value)} placeholder="Main Database" />
                 </label>
 
@@ -1483,7 +1488,7 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
             {dsmTab === "wfs" && (
               <div className="dsm-grid dsm-grid-pro">
                 <label className="dsm-field">
-                  <span>نام نمایشی</span>
+                  <span>Display name</span>
                   <input dir="ltr" value={dsmWFSName} onChange={e => setDsmWFSName(e.target.value)} placeholder="Municipality WFS" />
                 </label>
 
@@ -1513,7 +1518,7 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
             {dsmTab === "url" && (
               <div className="dsm-grid dsm-grid-pro">
                 <label className="dsm-field">
-                  <span>نام نمایشی</span>
+                  <span>Display name</span>
                   <input dir="ltr" value={dsmURLName} onChange={e => setDsmURLName(e.target.value)} placeholder="Tehran Points URL" />
                 </label>
 
@@ -1536,7 +1541,7 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
             {dsmTab === "csv" && (
               <div className="dsm-grid dsm-grid-pro">
                 <label className="dsm-field">
-                  <span>نام نمایشی</span>
+                  <span>Display name</span>
                   <input dir="ltr" value={dsmCSVName} onChange={e => setDsmCSVName(e.target.value)} placeholder="Tehran CSV Points" />
                 </label>
 
@@ -1591,7 +1596,7 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
             {dsmTab === "wms" && (
               <div className="dsm-grid dsm-grid-pro">
                 <label className="dsm-field">
-                  <span>نام نمایشی</span>
+                  <span>Display name</span>
                   <input dir="ltr" value={dsmWMSName} onChange={e => setDsmWMSName(e.target.value)} placeholder="City Base Map WMS" />
                 </label>
 
@@ -1650,8 +1655,8 @@ const [dsmUploadKind, setDsmUploadKind] = useState("vector");
               <div className="dsm-upload-panel">
                 <div className="dsm-upload-head">
                   <div>
-                    <strong>آپلود فایل مکانی</strong>
-                    <p>فایل وکتور یا رستر را انتخاب کنید تا به منابع داده پروژه اضافه شود.</p>
+                    <strong>Upload spatial file</strong>
+                    <p>Select a vector or raster file to add it to the project data sources.</p>
                   </div>
                 </div>
 

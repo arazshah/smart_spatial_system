@@ -58,3 +58,8 @@ venv/
 # Local secret files (keep the folder, never the contents)
 /secrets/*
 !/secrets/.gitkeep
+
+# Release distributions and browser test results
+/dist/
+/frontend/test-results/
+/frontend/playwright-report/

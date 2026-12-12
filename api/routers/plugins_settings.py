@@ -4,6 +4,7 @@ from typing import Any
 
 from fastapi import APIRouter, Body, HTTPException, Request
 
+from api.plugin_public_config import public_config, public_runtime, update_public_config
 from api.support import (
     http_error_detail as _http_error_detail,
 )
@@ -13,12 +14,8 @@ from api.support import (
 from api.support import (
     service as _service,
 )
-from orchestrator.plugin_config_store import (
-    PluginConfigStoreError,
-    read_plugin_config,
-    write_plugin_config,
-)
 from orchestrator.service import OrchestratorServiceError
+from smart_spatial_system.application.services.public_settings import public_llm
 
 router = APIRouter()
 
@@ -83,10 +80,7 @@ def get_plugin_config(
     except OrchestratorServiceError as exc:
         raise HTTPException(status_code=404, detail=_http_error_detail(exc)) from exc
 
-    try:
-        return _json_safe(read_plugin_config(plugin_id))
-    except PluginConfigStoreError as exc:
-        raise HTTPException(status_code=400, detail=_http_error_detail(exc)) from exc
+    return public_config(plugin_id)
 
 
 @router.put("/plugins/{plugin_id}/config")
@@ -102,19 +96,7 @@ def put_plugin_config(
     except OrchestratorServiceError as exc:
         raise HTTPException(status_code=404, detail=_http_error_detail(exc)) from exc
 
-    raw_yaml = payload.get("raw_yaml")
-    parsed = payload.get("parsed")
-
-    try:
-        result = write_plugin_config(
-            plugin_id,
-            raw_yaml=raw_yaml,
-            parsed=parsed,
-        )
-    except PluginConfigStoreError as exc:
-        raise HTTPException(status_code=400, detail=_http_error_detail(exc)) from exc
-
-    return _json_safe(result)
+    return update_public_config(plugin_id, payload)
 
 
 @router.get("/settings/runtime")
@@ -127,7 +109,7 @@ def get_runtime_settings(
     This endpoint intentionally never returns secrets/API keys.
     """
     svc = _service(request)
-    return _json_safe(svc.get_runtime_settings())
+    return _json_safe(public_runtime(svc.get_runtime_settings()))
 
 
 @router.post("/settings/llm/smoke-test")
@@ -142,10 +124,10 @@ def llm_smoke_test(
     svc = _service(request)
 
     try:
-        return _json_safe(svc.run_llm_smoke_test())
+        return _json_safe(public_llm(svc.run_llm_smoke_test()))
     except OrchestratorServiceError as exc:
         raise HTTPException(
             status_code=502,
-            detail=_http_error_detail(exc),
+            detail="The LLM connectivity check failed. Contact the server operator.",
         ) from exc
 

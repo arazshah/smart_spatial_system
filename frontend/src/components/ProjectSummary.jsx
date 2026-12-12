@@ -3,8 +3,8 @@ export default function ProjectSummary({ project }) {
     return (
       <section className="panel-card">
         <div className="empty-state">
-          <h3>پروژه‌ای انتخاب نشده است</h3>
-          <p>از سایدبار یک پروژه را انتخاب کنید یا پروژه جدید بسازید.</p>
+          <h3>No project selected</h3>
+          <p>Select a project from the sidebar or create a new one.</p>
         </div>
       </section>
     );
@@ -15,7 +15,7 @@ export default function ProjectSummary({ project }) {
       <div className="panel-card-header">
         <div>
           <h2>{project.name}</h2>
-          <p>{project.description || "بدون توضیح"}</p>
+          <p>{project.description || "No description"}</p>
         </div>
         <span className="status-badge active">Active Project</span>
       </div>

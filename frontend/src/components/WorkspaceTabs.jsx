@@ -1,3 +1,4 @@
+import ArtifactLink from "./ArtifactLink";
 import { useMemo, useState } from "react";
 import { outputFileUrl } from "../api/client";
 
@@ -25,7 +26,7 @@ export default function WorkspaceTabs({
       <div className="panel-card-header">
         <div>
           <h2>Workspace</h2>
-          <p>پاسخ، لایه‌ها و خروجی‌های request فعال در این بخش نمایش داده می‌شود.</p>
+          <p>The active request response, layers and outputs appear here.</p>
         </div>
 
         {activeRequest?.request_id && (
@@ -64,7 +65,7 @@ export default function WorkspaceTabs({
               </div>
             ) : (
               <div className="empty-state compact">
-                هنوز پاسخی ثبت نشده است.
+                No response yet.
               </div>
             )}
           </div>
@@ -78,7 +79,7 @@ export default function WorkspaceTabs({
               </pre>
             ) : (
               <div className="empty-state compact">
-                هنوز لایه نقشه‌ای موجود نیست.
+                No map layers yet.
               </div>
             )}
           </div>
@@ -89,21 +90,19 @@ export default function WorkspaceTabs({
             {response?.request_id && outputFiles?.length ? (
               <div className="output-list">
                 {outputFiles.map((file) => (
-                  <a
+                  <ArtifactLink
                     key={file.filename}
                     className="output-item"
-                    href={outputFileUrl(response.request_id, file.filename)}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
+                    path={outputFileUrl(response.request_id, file.filename)}
+                      >
                     <div>{file.filename}</div>
                     <small>{file.media_type || "file"}</small>
-                  </a>
+                  </ArtifactLink>
                 ))}
               </div>
             ) : (
               <div className="empty-state compact">
-                هنوز فایل خروجی موجود نیست.
+                No output files yet.
               </div>
             )}
           </div>
@@ -117,7 +116,7 @@ export default function WorkspaceTabs({
               </pre>
             ) : (
               <div className="empty-state compact">
-                پروژه‌ای انتخاب نشده است.
+                No project selected.
               </div>
             )}
           </div>

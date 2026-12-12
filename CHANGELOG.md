@@ -1,3 +1,13 @@
+## 0.8.0 — 2026-12-12
+
+- اتصال افزایشی فرانت‌اند کامل به gateway: base نسبی/runtime، cookie credentials، hook CSRF/header و 401/403 بدون redirect یا retry خودکار و با حفظ workspace.
+- همه config/upload/preview/downloadها تحت transport مشترک؛ دانلود باینری با sink stream میزبان یا fallback محدود 64 MiB؛ HTML خروجی به‌صورت دانلود.
+- auth/policy dependency افزایشی سرور؛ service key موجود همچنان enforce می‌شود. hint عملیات و محدودسازی request-local برای جلوگیری از ارتقای runtime توسط LLM intent.
+- worker مستقل با environment/cwd/config خصوصی، مسیر plugin state صریح و history/feedback JSON اختیاری و اتمیک؛ آزمون concurrent process و restart. این مدل sandbox یا service مشترک tenant-safe نیست.
+- projection امن config/runtime/smoke/system-status؛ config فقط schema عمومی allowlist و patch با حفظ فیلدهای private.
+- رابط انگلیسی با حفظ layout و همه مؤلفه‌ها؛ قرارداد 1.0.0، ماتریس API/client/panel، راهنمای مهاجرت و artifact مستقل frontend با commit/version و SHA-256.
+- تغییرات breaking: حذف VITE_API_KEY مرورگر، base پیش‌فرض same-origin، پاسخ config عمومی و محدودیت ویرایش، حذف preview متن upstream smoke. self-hosted backend shared-key و storage پیشین حفظ شده‌اند.
+
 ## 0.7.0 — 2026-12-10
 
 - Add traceable scientific raster feasibility, conservative requirement coverage, versioned NDVI/NDMI, and targeted supplementary-data recommendations.

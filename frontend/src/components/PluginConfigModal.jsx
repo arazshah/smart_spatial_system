@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { getPluginConfig, updatePluginConfig } from "../api/client";
+import { getPluginConfig, updatePluginConfig, hostAllows } from "../api/client";
 
 /* ── helpers ── */
 function parseSimpleYaml(raw) {
@@ -30,6 +30,7 @@ function patchYaml(raw, key, val) {
 
 /* ── Modal inner ── */
 function ModalContent({ pluginId, onClose }) {
+  const [editable, setEditable] = useState(false);
   const [tab,        setTab]        = useState("form");
   const [loading,    setLoading]    = useState(true);
   const [saving,     setSaving]     = useState(false);
@@ -52,6 +53,7 @@ function ModalContent({ pluginId, onClose }) {
   useEffect(() => {
     getPluginConfig(pluginId)
       .then(data => {
+        setEditable(data?.editable === true);
         const yaml = data?.raw_yaml || "";
         setRawYaml(yaml);
         setFields(parseSimpleYaml(yaml));
@@ -162,6 +164,7 @@ function ModalContent({ pluginId, onClose }) {
         {/* ── Body ── */}
         <div className="app-modal-body">
 
+          {!loading && (!editable || !hostAllows("plugins.config.write")) && <p role="status">Configuration is managed by the server or restricted by host policy.</p>}
           {loading ? (
             <div style={{ textAlign:"center", color:"var(--muted)", padding:"24px 0" }}>
               Loading config...
@@ -177,7 +180,7 @@ function ModalContent({ pluginId, onClose }) {
             fields.length === 0 ? (
               <div style={{ textAlign:"center", color:"var(--muted)", padding:"20px 0" }}>
                 No editable fields found.<br />
-                <span style={{ fontSize:".8rem" }}>Switch to Raw YAML to edit manually.</span>
+                <span style={{ fontSize:".8rem" }}>Only documented public configuration fields can be edited.</span>
               </div>
             ) : (
               <div className="modal-form">
@@ -202,6 +205,7 @@ function ModalContent({ pluginId, onClose }) {
           ) : (
             <textarea
               dir="ltr"
+              readOnly={!editable || !hostAllows("plugins.config.write")}
               value={rawYaml}
               onChange={e => { setRawYaml(e.target.value); setSaveResult(null); }}
               spellCheck={false}
@@ -269,7 +273,7 @@ function ModalContent({ pluginId, onClose }) {
           <button
             type="button"
             onClick={handleSave}
-            disabled={saving || loading || !!error}
+            disabled={saving || loading || !!error || !editable || !hostAllows("plugins.config.write")}
             style={{
               height:40, padding:"0 22px", borderRadius:13,
               border:"1px solid rgba(37,99,235,.3)",

@@ -46,28 +46,35 @@ jobs:
           fetch-depth: 0
 
       - name: Verify pyproject.toml version matches the requested tag
+        env:
+          REQUESTED: ${{ github.event.inputs.version }}
         run: |
           set -euo pipefail
+          [[ "$GITHUB_REF" == "refs/heads/main" ]] || { echo "Release must run on main."; exit 1; }
+          [[ "$REQUESTED" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid release version."; exit 1; }
           PYPROJECT_VERSION=$(grep -Po '(?<=^version = ")[^"]+' pyproject.toml)
-          REQUESTED="${{ github.event.inputs.version }}"
           if [ "$PYPROJECT_VERSION" != "$REQUESTED" ]; then
             echo "::error::pyproject.toml version ($PYPROJECT_VERSION) does not match the requested tag ($REQUESTED). Refusing to tag - bump pyproject.toml first, or request the right version."
             exit 1
           fi
 
       - name: Refuse to overwrite an existing tag
+        env:
+          RELEASE_VERSION: ${{ github.event.inputs.version }}
         run: |
           set -euo pipefail
-          TAG="v${{ github.event.inputs.version }}"
+          TAG="v$RELEASE_VERSION"
           if git rev-parse "$TAG" >/dev/null 2>&1; then
             echo "::error::Tag $TAG already exists. Versions are never reused - bump pyproject.toml to a new version instead."
             exit 1
           fi
 
       - name: Create and push the tag
+        env:
+          RELEASE_VERSION: ${{ github.event.inputs.version }}
         run: |
           set -euo pipefail
-          TAG="v${{ github.event.inputs.version }}"
+          TAG="v$RELEASE_VERSION"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git tag -a "$TAG" -m "Release $TAG"
@@ -78,8 +85,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          RELEASE_VERSION: ${{ github.event.inputs.version }}
         run: |
           set -euo pipefail
-          TAG="v${{ github.event.inputs.version }}"
+          TAG="v$RELEASE_VERSION"
           gh workflow run publish.yml --ref "$TAG"
           echo "Dispatched publish.yml on $TAG - see the \"Publish to PyPI\" runs in the Actions tab."

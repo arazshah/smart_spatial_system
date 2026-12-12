@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from orchestrator.plugin_state import PluginStateStoreError
+from smart_spatial_system.application.services.public_settings import public_runtime
 
 
 class PluginRuntimeServiceError(RuntimeError):
@@ -301,7 +302,7 @@ class PluginRuntimeService:
         enabled_capability_names = self.enabled_capability_names()
         disabled_plugin_ids = sorted(self.disabled_plugin_ids())
 
-        return {
+        return public_runtime({
             "llm": {
                 "provider": os.getenv("LLM_PROVIDER", "not_configured"),
                 "base_url": os.getenv("OPENAI_BASE_URL") or os.getenv("LLM_BASE_URL"),
@@ -347,7 +348,7 @@ class PluginRuntimeService:
                 ),
             },
             "runtime_paths": self.runtime_paths_metadata(),
-        }
+        })
 
     def run_llm_smoke_test(
         self,

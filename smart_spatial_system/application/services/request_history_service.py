@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+from threading import RLock
 from typing import Any, Callable
+
+from smart_spatial_system.infrastructure.history_store import HistoryStore
 
 
 class RequestHistoryService:
@@ -14,6 +17,20 @@ class RequestHistoryService:
         self._history = history
         self._config_getter = config_getter
         self._project_service_getter = project_service_getter
+        path = getattr(config_getter(), 'history_path', None)
+        self._store = HistoryStore(path) if path is not None else None
+        self._lock = RLock()
+        if self._store is not None:
+            loaded = self._store.load()
+            limit = getattr(config_getter(), 'max_history_items', 1000)
+            if getattr(config_getter(), 'keep_history', True) and limit > 0:
+                self._history.update(dict(list(loaded.items())[-limit:]))
+
+    def persist(self) -> None:
+        with self._lock:
+            if self._store is not None:
+                self._store.save(self._history)
+
 
     def get_request(
         self,
@@ -60,7 +77,13 @@ class RequestHistoryService:
         if max_history_items == 0:
             return
 
-        self._history[request_id] = record
+        with self._lock:
+            updated = {**self._history, request_id: record}
+            updated = dict(list(updated.items())[-max_history_items:])
+            if self._store is not None:
+                self._store.save(updated)
+            self._history.clear()
+            self._history.update(updated)
 
         # Link this request to its project so the UI history stays persistent.
         project_id = str(record.get("project_id") or "").strip()

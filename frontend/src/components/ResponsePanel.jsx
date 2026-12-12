@@ -37,8 +37,8 @@ export default function ResponsePanel({ response }) {
   if (!response) {
     return (
       <section className="card muted-card">
-        <h2>پاسخ سیستم</h2>
-        <p>هنوز درخواستی اجرا نشده است.</p>
+        <h2>System response</h2>
+        <p>No requests have run yet.</p>
       </section>
     );
   }
@@ -48,7 +48,7 @@ export default function ResponsePanel({ response }) {
   return (
     <section className="card">
       <div className="card-header">
-        <h2>پاسخ سیستم</h2>
+        <h2>System response</h2>
         <span className={`status status-${response.status}`}>
           {response.status}
         </span>
@@ -93,7 +93,7 @@ export default function ResponsePanel({ response }) {
 
       {response.warnings?.length > 0 && (
         <div className="alert warning">
-          <strong>هشدارها</strong>
+          <strong>Warnings</strong>
           <ul>
             {response.warnings.map((item, index) => (
               <li key={index}>{item}</li>
@@ -104,7 +104,7 @@ export default function ResponsePanel({ response }) {
 
       {response.next_actions?.length > 0 && (
         <div className="alert info">
-          <strong>اقدام‌های پیشنهادی</strong>
+          <strong>Suggested actions</strong>
           <ul>
             {response.next_actions.map((item, index) => (
               <li key={index}>{item}</li>
@@ -113,10 +113,10 @@ export default function ResponsePanel({ response }) {
         </div>
       )}
 
-      <h3>خلاصه خروجی‌ها</h3>
+      <h3>Output summary</h3>
 
       {Object.keys(summary).length === 0 ? (
-        <p className="muted">خلاصه خروجی موجود نیست.</p>
+        <p className="muted">No output summary available.</p>
       ) : (
         <div className="summary-list">
           {Object.entries(summary).map(([name, item]) => (
@@ -126,7 +126,7 @@ export default function ResponsePanel({ response }) {
       )}
 
       <details>
-        <summary>JSON کامل پاسخ</summary>
+        <summary>Full response JSON</summary>
         <pre dir="ltr" className="json-box">
           {formatValue(response)}
         </pre>

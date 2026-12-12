@@ -24,7 +24,7 @@ export default function Sidebar({
 
         <div className="project-list">
           {projects.length === 0 ? (
-            <div className="empty-state compact">هنوز پروژه‌ای ساخته نشده است.</div>
+            <div className="empty-state compact">No projects created yet.</div>
           ) : (
             projects.map((project) => (
               <button

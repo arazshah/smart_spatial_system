@@ -1,0 +1,2212 @@
+{
+  "api": [
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Root  Get",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        }
+      },
+      "path": "/",
+      "progress": false,
+      "public": true,
+      "schema": {
+        "parameters": []
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Health Health Get",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        }
+      },
+      "path": "/health",
+      "progress": false,
+      "public": true,
+      "schema": {
+        "parameters": []
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Response List Projects Projects Get",
+                "type": "array"
+              }
+            }
+          },
+          "description": "Successful Response"
+        }
+      },
+      "path": "/projects",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": []
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "POST",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Create Project Projects Post",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/projects",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "additionalProperties": true,
+              "title": "Payload",
+              "type": "object"
+            }
+          }
+        },
+        "required": true
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Get Project Projects  Project Id  Get",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/projects/{project_id}",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "title": "Project Id",
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Response List Project Data Sources Projects  Project Id  Data Sources Get",
+                "type": "array"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/projects/{project_id}/data-sources",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "title": "Project Id",
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "POST",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Upload Raster Uploads Raster Post",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/uploads/raster",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "content": {
+          "multipart/form-data": {
+            "schema": {
+              "$ref": "#/components/schemas/Body_upload_raster_uploads_raster_post"
+            }
+          }
+        },
+        "required": true
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "POST",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Upload Vector Uploads Vector Post",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/uploads/vector",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "content": {
+          "multipart/form-data": {
+            "schema": {
+              "$ref": "#/components/schemas/Body_upload_vector_uploads_vector_post"
+            }
+          }
+        },
+        "required": true
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Response List Uploads Uploads Get",
+                "type": "array"
+              }
+            }
+          },
+          "description": "Successful Response"
+        }
+      },
+      "path": "/uploads",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": []
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Get Upload Metadata Uploads  Upload Id  Get",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/uploads/{upload_id}",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "upload_id",
+            "required": true,
+            "schema": {
+              "title": "Upload Id",
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": "binary attachment; Content-Type from extension; Range 206/416",
+      "path": "/uploads/{upload_id}/file",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "upload_id",
+            "required": true,
+            "schema": {
+              "title": "Upload Id",
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Get Data Source Data Sources  Upload Id  Get",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/data-sources/{upload_id}",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "upload_id",
+            "required": true,
+            "schema": {
+              "title": "Upload Id",
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "DELETE",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Delete Data Source Data Sources  Upload Id  Delete",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/data-sources/{upload_id}",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "upload_id",
+            "required": true,
+            "schema": {
+              "title": "Upload Id",
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "PATCH",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Update Data Source Data Sources  Upload Id  Patch",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/data-sources/{upload_id}",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "additionalProperties": true,
+              "title": "Payload",
+              "type": "object"
+            }
+          }
+        },
+        "required": true
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Preview Data Source Data Sources  Upload Id  Preview Get",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/data-sources/{upload_id}/preview",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "upload_id",
+            "required": true,
+            "schema": {
+              "title": "Upload Id",
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "POST",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Register Csv Table Source Data Sources Csv Table Post",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/data-sources/csv-table",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "additionalProperties": true,
+              "title": "Payload",
+              "type": "object"
+            }
+          }
+        },
+        "required": true
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "POST",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Register Wms Source Data Sources Wms Post",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/data-sources/wms",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "additionalProperties": true,
+              "title": "Payload",
+              "type": "object"
+            }
+          }
+        },
+        "required": true
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [
+        "connector-dependent network/database policy + server profiles"
+      ],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response List Connectors Connectors Get",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        }
+      },
+      "path": "/connectors",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": []
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [
+        "connector-dependent network/database policy + server profiles"
+      ],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "POST",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Preview Connector Connectors Preview Post",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/connectors/preview",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "additionalProperties": true,
+              "title": "Payload",
+              "type": "object"
+            }
+          }
+        },
+        "required": true
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [
+        "connector-dependent network/database policy + server profiles"
+      ],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "POST",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Connect Data Source Data Sources Connect Post",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/data-sources/connect",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "additionalProperties": true,
+              "title": "Payload",
+              "type": "object"
+            }
+          }
+        },
+        "required": true
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [
+        "postgis",
+        "reachable PostGIS + server profile"
+      ],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "POST",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Register Postgis Source Data Sources Postgis Post",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/data-sources/postgis",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "additionalProperties": true,
+              "title": "Payload",
+              "type": "object"
+            }
+          }
+        },
+        "required": true
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [
+        "connector-dependent network/database policy + server profiles"
+      ],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "POST",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Register Wfs Source Data Sources Wfs Post",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/data-sources/wfs",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "additionalProperties": true,
+              "title": "Payload",
+              "type": "object"
+            }
+          }
+        },
+        "required": true
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [
+        "connector-dependent network/database policy + server profiles"
+      ],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "POST",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Register Url Source Data Sources Url Post",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/data-sources/url",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "additionalProperties": true,
+              "title": "Payload",
+              "type": "object"
+            }
+          }
+        },
+        "required": true
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Response List Plugins Plugins Get",
+                "type": "array"
+              }
+            }
+          },
+          "description": "Successful Response"
+        }
+      },
+      "path": "/plugins",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": []
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Get Plugin Plugins  Plugin Id  Get",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/plugins/{plugin_id}",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "plugin_id",
+            "required": true,
+            "schema": {
+              "title": "Plugin Id",
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "PATCH",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Patch Plugin Plugins  Plugin Id  Patch",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/plugins/{plugin_id}",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "additionalProperties": true,
+              "title": "Payload",
+              "type": "object"
+            }
+          }
+        },
+        "required": true
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Get Plugin Config Plugins  Plugin Id  Config Get",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/plugins/{plugin_id}/config",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "plugin_id",
+            "required": true,
+            "schema": {
+              "title": "Plugin Id",
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "PUT",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Put Plugin Config Plugins  Plugin Id  Config Put",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/plugins/{plugin_id}/config",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "additionalProperties": true,
+              "title": "Payload",
+              "type": "object"
+            }
+          }
+        },
+        "required": true
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Get Runtime Settings Settings Runtime Get",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        }
+      },
+      "path": "/settings/runtime",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": []
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [
+        "configured LLM provider/network"
+      ],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "POST",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Llm Smoke Test Settings Llm Smoke Test Post",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        }
+      },
+      "path": "/settings/llm/smoke-test",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": []
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Response List Requests Requests Get",
+                "type": "array"
+              }
+            }
+          },
+          "description": "Successful Response"
+        }
+      },
+      "path": "/requests",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": []
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Get Request Requests  Request Id  Get",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/requests/{request_id}",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "title": "Request Id",
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Get Request Map Layers Requests  Request Id  Map Layers Get",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/requests/{request_id}/map-layers",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "title": "Request Id",
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Get Request Outputs Requests  Request Id  Outputs Get",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/requests/{request_id}/outputs",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "title": "Request Id",
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "POST",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Save Request Outputs Requests  Request Id  Outputs Save Post",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/requests/{request_id}/outputs/save",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "title": "Request Id",
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Response List Request Output Files Requests  Request Id  Outputs Files Get",
+                "type": "array"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/requests/{request_id}/outputs/files",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "title": "Request Id",
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": "binary attachment; Content-Type from extension; Range 206/416",
+      "path": "/requests/{request_id}/outputs/files/{filename}",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "filename",
+            "required": true,
+            "schema": {
+              "title": "Filename",
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": "binary attachment; Content-Type from extension; Range 206/416",
+      "path": "/requests/{request_id}/documents/{filename}",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "filename",
+            "required": true,
+            "schema": {
+              "title": "Filename",
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "GET",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Get Weights Weights Get",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        }
+      },
+      "path": "/weights",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": []
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "POST",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Save Weights Weights Save Post",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        }
+      },
+      "path": "/weights/save",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": []
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "POST",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Reload Weights Weights Reload Post",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        }
+      },
+      "path": "/weights/reload",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "parameters": []
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "POST",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Apply Weight Proposal Weights Proposals Apply Post",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/weights/proposals/apply",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "additionalProperties": true,
+              "title": "Body",
+              "type": "object"
+            }
+          }
+        },
+        "required": true
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [
+        "configured LLM provider/network"
+      ],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "POST",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Plan Intent Planner Intent Post",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/planner/intent",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "additionalProperties": true,
+              "title": "Payload",
+              "type": "object"
+            }
+          }
+        },
+        "required": true
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [
+        "capability-dependent: postgis/raster/pdf/h3/LLM/network; registry advertises unavailable plugins"
+      ],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "POST",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Query Endpoint Query Post",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/query",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "additionalProperties": true,
+              "title": "Body",
+              "type": "object"
+            }
+          }
+        },
+        "required": true
+      }
+    },
+    {
+      "cancel": false,
+      "dependencies": [],
+      "execution": "HTTP request completes with result; no background-job API",
+      "method": "POST",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Response Feedback Endpoint Feedback Post",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "path": "/feedback",
+      "progress": false,
+      "public": false,
+      "schema": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "additionalProperties": true,
+              "title": "Body",
+              "type": "object"
+            }
+          }
+        },
+        "required": true
+      }
+    }
+  ],
+  "client": [
+    {
+      "function": "getHealth",
+      "method": "GET",
+      "path": "/health"
+    },
+    {
+      "function": "getRuntimeSettings",
+      "method": "GET",
+      "path": "/settings/runtime"
+    },
+    {
+      "function": "listPlugins",
+      "method": "GET",
+      "path": "/plugins"
+    },
+    {
+      "function": "getPlugin",
+      "method": "GET",
+      "path": "/plugins/{plugin_id}"
+    },
+    {
+      "function": "updatePluginState",
+      "method": "PATCH",
+      "path": "/plugins/{plugin_id}"
+    },
+    {
+      "function": "runQuery",
+      "method": "POST",
+      "path": "/query"
+    },
+    {
+      "function": "submitFeedback",
+      "method": "POST",
+      "path": "/feedback"
+    },
+    {
+      "function": "listRequests",
+      "method": "GET",
+      "path": "/requests"
+    },
+    {
+      "function": "getRequest",
+      "method": "GET",
+      "path": "/requests/{request_id}"
+    },
+    {
+      "function": "getMapLayers",
+      "method": "GET",
+      "path": "/requests/{request_id}/map-layers"
+    },
+    {
+      "function": "getOutputManifest",
+      "method": "GET",
+      "path": "/requests/{request_id}/outputs"
+    },
+    {
+      "function": "listOutputFiles",
+      "method": "GET",
+      "path": "/requests/{request_id}/outputs/files"
+    },
+    {
+      "function": "getWeights",
+      "method": "GET",
+      "path": "/weights"
+    },
+    {
+      "function": "saveWeights",
+      "method": "POST",
+      "path": "/weights/save"
+    },
+    {
+      "function": "reloadWeights",
+      "method": "POST",
+      "path": "/weights/reload"
+    },
+    {
+      "function": "uploadRaster",
+      "method": "POST",
+      "path": "/uploads/raster"
+    },
+    {
+      "function": "uploadVector",
+      "method": "POST",
+      "path": "/uploads/vector"
+    },
+    {
+      "function": "uploadFileByKind",
+      "method": "POST",
+      "path": "/uploads/{raster|vector}"
+    },
+    {
+      "function": "listUploads",
+      "method": "GET",
+      "path": "/uploads"
+    },
+    {
+      "function": "createProject",
+      "method": "POST",
+      "path": "/projects"
+    },
+    {
+      "function": "listProjects",
+      "method": "GET",
+      "path": "/projects"
+    },
+    {
+      "function": "getProject",
+      "method": "GET",
+      "path": "/projects/{project_id}"
+    },
+    {
+      "function": "listProjectDataSources",
+      "method": "GET",
+      "path": "/projects/{project_id}/data-sources"
+    },
+    {
+      "function": "getDataSource",
+      "method": "GET",
+      "path": "/data-sources/{upload_id}"
+    },
+    {
+      "function": "previewDataSource",
+      "method": "GET",
+      "path": "/data-sources/{upload_id}/preview"
+    },
+    {
+      "function": "updateDataSource",
+      "method": "PATCH",
+      "path": "/data-sources/{upload_id}"
+    },
+    {
+      "function": "deleteDataSource",
+      "method": "DELETE",
+      "path": "/data-sources/{upload_id}"
+    },
+    {
+      "function": "registerPostGISSource",
+      "method": "POST",
+      "path": "/data-sources/postgis"
+    },
+    {
+      "function": "registerWFSSource",
+      "method": "POST",
+      "path": "/data-sources/wfs"
+    },
+    {
+      "function": "registerURLSource",
+      "method": "POST",
+      "path": "/data-sources/url"
+    },
+    {
+      "function": "listConnectors",
+      "method": "GET",
+      "path": "/connectors"
+    },
+    {
+      "function": "registerCSVTableSource",
+      "method": "POST",
+      "path": "/data-sources/csv-table"
+    },
+    {
+      "function": "registerWMSSource",
+      "method": "POST",
+      "path": "/data-sources/wms"
+    },
+    {
+      "function": "getPluginConfig",
+      "method": "GET",
+      "path": "/plugins/{plugin_id}/config"
+    },
+    {
+      "function": "updatePluginConfig",
+      "method": "PUT",
+      "path": "/plugins/{plugin_id}/config"
+    },
+    {
+      "function": "downloadOutputFile",
+      "method": "GET",
+      "path": "/requests/{request_id}/outputs/files/{filename}"
+    },
+    {
+      "function": "downloadDocument",
+      "method": "GET",
+      "path": "/requests/{request_id}/documents/{filename}"
+    },
+    {
+      "function": "downloadUpload",
+      "method": "GET",
+      "path": "/uploads/{upload_id}/file"
+    },
+    {
+      "function": "outputFileUrl",
+      "method": "NONE",
+      "path": "URL helper; no request"
+    },
+    {
+      "function": "configureApi",
+      "method": "NONE",
+      "path": "runtime host configuration"
+    },
+    {
+      "function": "isAuthError",
+      "method": "NONE",
+      "path": "401/403 predicate"
+    },
+    {
+      "function": "hostAllows",
+      "method": "NONE",
+      "path": "UI policy hint"
+    },
+    {
+      "function": "downloadArtifact",
+      "method": "GET",
+      "path": "validated output/document/upload file route"
+    }
+  ],
+  "contract_version": "1.0.0",
+  "package_version": "0.8.0",
+  "panels": [
+    {
+      "client_functions": [
+        "downloadArtifact"
+      ],
+      "component": "ArtifactLink",
+      "mounted_from_App": true,
+      "note": "direct client imports"
+    },
+    {
+      "client_functions": [],
+      "component": "DataSourcePreviewMap",
+      "mounted_from_App": true,
+      "note": "callbacks/data from App or parent; see parent API calls"
+    },
+    {
+      "client_functions": [
+        "submitFeedback"
+      ],
+      "component": "FeedbackPanel",
+      "mounted_from_App": false,
+      "note": "direct client imports"
+    },
+    {
+      "client_functions": [
+        "API_BASE_URL",
+        "outputFileUrl"
+      ],
+      "component": "InspectorPanel",
+      "mounted_from_App": true,
+      "note": "direct client imports"
+    },
+    {
+      "client_functions": [],
+      "component": "Layout",
+      "mounted_from_App": false,
+      "note": "callbacks/data from App or parent; see parent API calls"
+    },
+    {
+      "client_functions": [],
+      "component": "MapStage",
+      "mounted_from_App": true,
+      "note": "callbacks/data from App or parent; see parent API calls"
+    },
+    {
+      "client_functions": [
+        "getMapLayers"
+      ],
+      "component": "MapViewer",
+      "mounted_from_App": false,
+      "note": "direct client imports"
+    },
+    {
+      "client_functions": [],
+      "component": "Modal",
+      "mounted_from_App": true,
+      "note": "callbacks/data from App or parent; see parent API calls"
+    },
+    {
+      "client_functions": [
+        "getOutputManifest",
+        "outputFileUrl"
+      ],
+      "component": "OutputFilesPanel",
+      "mounted_from_App": false,
+      "note": "direct client imports"
+    },
+    {
+      "client_functions": [
+        "getPluginConfig",
+        "updatePluginConfig",
+        "hostAllows"
+      ],
+      "component": "PluginConfigModal",
+      "mounted_from_App": true,
+      "note": "direct client imports"
+    },
+    {
+      "client_functions": [
+        "hostAllows",
+        "getRuntimeSettings",
+        "listPlugins",
+        "updatePluginState"
+      ],
+      "component": "PluginManagerPanel",
+      "mounted_from_App": true,
+      "note": "direct client imports"
+    },
+    {
+      "client_functions": [],
+      "component": "ProjectPanel",
+      "mounted_from_App": false,
+      "note": "callbacks/data from App or parent; see parent API calls"
+    },
+    {
+      "client_functions": [],
+      "component": "ProjectSummary",
+      "mounted_from_App": false,
+      "note": "callbacks/data from App or parent; see parent API calls"
+    },
+    {
+      "client_functions": [],
+      "component": "QueryPanel",
+      "mounted_from_App": false,
+      "note": "callbacks/data from App or parent; see parent API calls"
+    },
+    {
+      "client_functions": [],
+      "component": "QueryProgressStepper",
+      "mounted_from_App": false,
+      "note": "callbacks/data from App or parent; see parent API calls"
+    },
+    {
+      "client_functions": [],
+      "component": "RealtimeProgressModal",
+      "mounted_from_App": false,
+      "note": "callbacks/data from App or parent; see parent API calls"
+    },
+    {
+      "client_functions": [],
+      "component": "RequestsPanel",
+      "mounted_from_App": false,
+      "note": "callbacks/data from App or parent; see parent API calls"
+    },
+    {
+      "client_functions": [],
+      "component": "ResponsePanel",
+      "mounted_from_App": false,
+      "note": "callbacks/data from App or parent; see parent API calls"
+    },
+    {
+      "client_functions": [],
+      "component": "SettingsPanel",
+      "mounted_from_App": true,
+      "note": "callbacks/data from App or parent; see parent API calls"
+    },
+    {
+      "client_functions": [],
+      "component": "Sidebar",
+      "mounted_from_App": false,
+      "note": "callbacks/data from App or parent; see parent API calls"
+    },
+    {
+      "client_functions": [],
+      "component": "TopQueryBar",
+      "mounted_from_App": true,
+      "note": "callbacks/data from App or parent; see parent API calls"
+    },
+    {
+      "client_functions": [],
+      "component": "UploadBrowser",
+      "mounted_from_App": false,
+      "note": "callbacks/data from App or parent; see parent API calls"
+    },
+    {
+      "client_functions": [
+        "uploadFileByKind"
+      ],
+      "component": "UploadPanel",
+      "mounted_from_App": false,
+      "note": "direct client imports"
+    },
+    {
+      "client_functions": [
+        "getWeights",
+        "reloadWeights",
+        "saveWeights",
+        "hostAllows"
+      ],
+      "component": "WeightsPanel",
+      "mounted_from_App": false,
+      "note": "direct client imports"
+    },
+    {
+      "client_functions": [],
+      "component": "WorkbenchDrawer",
+      "mounted_from_App": true,
+      "note": "callbacks/data from App or parent; see parent API calls"
+    },
+    {
+      "client_functions": [],
+      "component": "WorkbenchSidebar",
+      "mounted_from_App": true,
+      "note": "callbacks/data from App or parent; see parent API calls"
+    },
+    {
+      "client_functions": [
+        "outputFileUrl"
+      ],
+      "component": "WorkspaceTabs",
+      "mounted_from_App": false,
+      "note": "direct client imports"
+    }
+  ]
+}

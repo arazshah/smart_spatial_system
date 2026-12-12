@@ -1,3 +1,4 @@
+import ArtifactLink from "./ArtifactLink";
 import { useEffect, useState } from "react";
 import { getOutputManifest, outputFileUrl } from "../api/client";
 
@@ -28,15 +29,15 @@ export default function OutputFilesPanel({ response }) {
   return (
     <section className="card">
       <div className="card-header">
-        <h2>فایل‌های خروجی</h2>
+        <h2>Output files</h2>
         <span className="badge">Outputs</span>
       </div>
 
       {!requestId && (
-        <p className="muted">برای مشاهده فایل‌ها ابتدا query اجرا کنید.</p>
+        <p className="muted">Run a query to view output files.</p>
       )}
 
-      {loading && <p className="muted">در حال دریافت فایل‌های خروجی...</p>}
+      {loading && <p className="muted">Loading output files…</p>}
 
       {error && <div className="alert error">{error}</div>}
 
@@ -79,14 +80,12 @@ export default function OutputFilesPanel({ response }) {
                   </div>
                 </div>
 
-                <a
+                <ArtifactLink
                   className="download-link"
-                  href={outputFileUrl(manifest.request_id, file.filename)}
-                  target="_blank"
-                  rel="noreferrer"
+                  path={outputFileUrl(manifest.request_id, file.filename)}
                 >
-                  دانلود / مشاهده فایل
-                </a>
+                  Download file
+                </ArtifactLink>
               </div>
             ))}
           </div>

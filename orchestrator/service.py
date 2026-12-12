@@ -213,6 +213,8 @@ class OrchestratorServiceConfig:
     use_weighted_router: bool = True
     load_persisted_weights: bool = True
     weights_path: str | Path = "weights/router_weights.json"
+    plugin_state_path: str | Path = "config/plugin_state.json"
+    history_path: str | Path | None = None
 
     # Runtime root for generated local state.
     # If outputs/uploads/projects paths are not provided explicitly, they are
@@ -500,7 +502,7 @@ class OrchestratorService:
 
         self.plugin_state_store = PluginStateStore(
             PluginStateStoreConfig(
-                path="config/plugin_state.json",
+                path=self.config.plugin_state_path,
             )
         )
 
@@ -902,7 +904,7 @@ class OrchestratorService:
         user_context: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         try:
-            return self.feedback_proposal_service.submit_feedback(
+            result = self.feedback_proposal_service.submit_feedback(
                 request_id=request_id,
                 rating=rating,
                 issue_types=issue_types,
@@ -911,6 +913,8 @@ class OrchestratorService:
                 comment=comment,
                 user_context=user_context,
             )
+            self.request_history_service.persist()
+            return result
         except FeedbackProposalServiceError as exc:
             raise OrchestratorServiceError(str(exc)) from exc
 
@@ -1357,6 +1361,7 @@ class OrchestratorService:
                 metadata["outputs_persisted"] = True
                 metadata["output_manifest_file"] = "manifest.json"
 
+            self.request_history_service.persist()
             return manifest
 
         except Exception as exc:

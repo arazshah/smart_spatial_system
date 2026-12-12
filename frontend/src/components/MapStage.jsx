@@ -693,7 +693,7 @@ export default function MapStage({
       <header className="map-stage-header-pro">
         <div className="map-stage-title-block">
           <p>Map Workspace</p>
-          <h2>نقشه تحلیلی</h2>
+          <h2>Analysis map</h2>
         </div>
 
         <div className="map-stage-status-row">
@@ -871,7 +871,7 @@ export default function MapStage({
               <div className="map-loader-ring" />
               <div>
                 <strong>Analyzing spatial request</strong>
-                <p>در حال پردازش query و آماده‌سازی خروجی مکانی...</p>
+                <p>Processing query and preparing spatial outputs…</p>
               </div>
             </div>
           </div>
@@ -881,9 +881,9 @@ export default function MapStage({
           <div className="map-empty-overlay-pro">
             <div className="map-empty-card-pro">
               <div className="map-empty-icon-pro">⌖</div>
-              <h2>نقشه آماده است</h2>
+              <h2>Map ready</h2>
               <p>
-                پس از انتخاب داده و اجرای query، لایه‌های قابل نمایش اینجا ظاهر می‌شوند.
+                Map layers appear here after you select data and run a query.
               </p>
             </div>
           </div>

@@ -50,7 +50,7 @@ export default function TopQueryBar({
     const cleaned = query.trim();
 
     if (!cleaned) {
-      setError("لطفاً درخواست مکانی خود را بنویسید.");
+      setError("Enter your spatial request.");
       return;
     }
 
@@ -85,7 +85,7 @@ export default function TopQueryBar({
             }}
             onKeyDown={handleKeyDown}
             rows={2}
-            placeholder="درخواست مکانی خود را بنویسید؛ مثلاً: نقاط داخل فایل را روی نقشه نمایش بده"
+            placeholder="Describe your spatial request, for example: display the points in this file on the map"
             autoFocus
           />
 
@@ -156,7 +156,7 @@ export default function TopQueryBar({
         <div className="command-warning">
           <span>!</span>
           <p>
-            داده فعالی انتخاب نشده است. برای queryهای مکانی، از بخش Data یک منبع داده انتخاب کنید.
+            No active data selected. Choose a data source from Data for spatial queries.
           </p>
         </div>
       )}
@@ -172,23 +172,23 @@ export default function TopQueryBar({
         <div className="command-suggestions">
           <button
             type="button"
-            onClick={() => applySuggestion("نقاط داخل فایل را روی نقشه نمایش بده")}
+            onClick={() => applySuggestion("Display the points in the file on the map")}
           >
-            نمایش نقاط فایل
+            Display file points
           </button>
 
           <button
             type="button"
-            onClick={() => applySuggestion("لایه وکتور را بررسی کن و تعداد عارضه‌ها را گزارش بده")}
+            onClick={() => applySuggestion("Inspect the vector layer and report the feature count")}
           >
-            خلاصه‌سازی وکتور
+            Summarize vector
           </button>
 
           <button
             type="button"
-            onClick={() => applySuggestion("پوشش گیاهی را از تصویر استخراج کن و به پلیگون تبدیل کن")}
+            onClick={() => applySuggestion("Extract vegetation from the image and convert it to polygons")}
           >
-            استخراج پوشش گیاهی
+            Extract vegetation
           </button>
         </div>
       ) : null}

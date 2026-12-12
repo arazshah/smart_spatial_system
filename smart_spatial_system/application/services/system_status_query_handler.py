@@ -10,6 +10,9 @@ from __future__ import annotations
 import os
 from typing import Any, Callable
 
+from smart_spatial_system.application.services.execution_context import explicit_runtime_only
+from smart_spatial_system.application.services.public_settings import public_runtime
+
 JsonSafe = Callable[[Any], Any]
 
 
@@ -87,7 +90,7 @@ def _build_runtime_snapshot(context: Any) -> dict[str, Any]:
     config = getattr(context, "config", None)
     registry = getattr(context, "registry", None)
 
-    return {
+    return public_runtime({
         "llm": {
             "provider": os.getenv("LLM_PROVIDER", "not_configured"),
             "base_url": os.getenv("OPENAI_BASE_URL") or os.getenv("LLM_BASE_URL"),
@@ -129,7 +132,7 @@ def _build_runtime_snapshot(context: Any) -> dict[str, Any]:
                 None,
             ),
         },
-    }
+    })
 
 
 def _get_runtime_status(context: Any) -> dict[str, Any]:
@@ -137,22 +140,22 @@ def _get_runtime_status(context: Any) -> dict[str, Any]:
         runtime_diagnostics = getattr(context, "get_runtime_diagnostics", None)
 
         if callable(runtime_diagnostics):
-            return runtime_diagnostics()
+            return public_runtime(runtime_diagnostics())
 
         return _build_runtime_snapshot(context)
-    except Exception as exc:
+    except Exception:
         return {
-            "error": str(exc),
+            "error": "System diagnostics unavailable. Contact the server operator.",
         }
 
 
 def _get_health_status(context: Any) -> dict[str, Any]:
     try:
         return context.get_health()
-    except Exception as exc:
+    except Exception:
         return {
             "status": "unknown",
-            "error": str(exc),
+            "error": "System diagnostics unavailable. Contact the server operator.",
         }
 
 
@@ -174,6 +177,9 @@ def try_handle_system_status_query(
     This prevents general health/status questions from being routed into
     geospatial planning pipelines such as NDVI/raster workflows.
     """
+    if explicit_runtime_only.get() and not is_system_status_query(query):
+        return None
+
     if not is_system_status_query(query, llm_intent):
         return None
 

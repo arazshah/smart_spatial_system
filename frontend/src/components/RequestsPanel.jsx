@@ -13,14 +13,14 @@ export default function RequestsPanel({
       <div className="panel-card-header">
         <div>
           <h2>Requests History</h2>
-          <p>درخواست‌های قبلی پروژه را انتخاب و دوباره بررسی کنید.</p>
+          <p>Select previous project requests to inspect them again.</p>
         </div>
       </div>
 
       {!project ? (
-        <div className="empty-state compact">ابتدا یک پروژه فعال انتخاب کنید.</div>
+        <div className="empty-state compact">Select an active project first.</div>
       ) : projectRequests.length === 0 ? (
-        <div className="empty-state compact">هنوز درخواستی برای این پروژه ثبت نشده است.</div>
+        <div className="empty-state compact">No requests recorded for this project yet.</div>
       ) : (
         <div className="request-list">
           {projectRequests.map((item) => {
@@ -40,7 +40,7 @@ export default function RequestsPanel({
                 </div>
 
                 <div className="request-item-query">
-                  {item.query || item.question || "بدون متن درخواست"}
+                  {item.query || item.question || "No query text"}
                 </div>
               </button>
             );

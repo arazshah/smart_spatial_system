@@ -10,14 +10,17 @@ Run:
 
 from __future__ import annotations
 
+import os
+
 from dotenv import load_dotenv
 
-load_dotenv()
+# Hosted workers receive a fixed environment from the trusted process supervisor.
+if not os.environ.get("SMART_SPATIAL_CONTEXT_ROOT"):
+    load_dotenv()
 
 import logging
-import os
 import tomllib
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from importlib.metadata import PackageNotFoundError
 from importlib.metadata import version as package_version
@@ -27,6 +30,7 @@ from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.auth import require_api_key
+from api.host_integration import classify_operation
 from api.routers.data_source_connectors import router as data_source_connectors_router
 from api.routers.data_sources import router as data_sources_router
 from api.routers.plugins_settings import router as plugins_settings_router
@@ -143,6 +147,8 @@ def create_app(
     service: OrchestratorService | None = None,
     service_config: OrchestratorServiceConfig | None = None,
     api_config: APIConfig | None = None,
+    auth_dependency: Callable | None = None,
+    policy_dependency: Callable | None = None,
 ) -> FastAPI:
     """
     Create FastAPI app.
@@ -170,9 +176,15 @@ def create_app(
         service_config or OrchestratorServiceConfig()
     )
     app.state.api_key = final_api_config.api_key
-    warn_if_unauthenticated(final_api_config.api_key)
+    if auth_dependency is None:
+        warn_if_unauthenticated(final_api_config.api_key)
 
     protected = [Depends(require_api_key)]
+    if auth_dependency is not None:
+        protected.append(Depends(auth_dependency))
+    if policy_dependency is not None:
+        protected.append(Depends(classify_operation))
+        protected.append(Depends(policy_dependency))
 
     # "/" and "/health" stay open for monitoring/load-balancer liveness checks.
     app.include_router(system_router)

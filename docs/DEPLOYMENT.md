@@ -1,3 +1,7 @@
+# اتصال میزبان از نسخه 0.8.0
+
+برای استقرار عمومی workbench از [HOST_INTEGRATION.md](HOST_INTEGRATION.md) و [راهنمای مهاجرت](MIGRATION_0_7_TO_0_8.md) استفاده کنید. دستورالعمل‌های قدیمی VITE_API_KEY در اسناد تاریخی معتبر نیستند؛ backend service key تنها در gateway/server قرار می‌گیرد. API خام shared-key مدل چندکاربره نیست. wheel فقط backend است؛ frontend archive مستقل همان release را دریافت و checksum را بررسی کنید.
+
 # Deployment Guide
 
 This covers running Smart Spatial System outside of local development:

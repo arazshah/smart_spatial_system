@@ -3,38 +3,38 @@ import "../styles/query-progress-stepper.css";
 const DEFAULT_STEPS = [
   {
     key: "accepted",
-    label: "دریافت درخواست",
-    hint: "کوئری آماده اجراست",
+    label: "Receiving request",
+    hint: "Query ready",
   },
   {
     key: "planning",
-    label: "تحلیل اولیه",
-    hint: "درک هدف کاربر",
+    label: "Initial analysis",
+    hint: "Understanding intent",
   },
   {
     key: "resolving_inputs",
-    label: "آماده‌سازی داده",
-    hint: "بررسی ورودی‌ها",
+    label: "Preparing data",
+    hint: "Validating inputs",
   },
   {
     key: "routing",
-    label: "انتخاب مسیر",
-    hint: "یافتن پلاگین مناسب",
+    label: "Selecting route",
+    hint: "Finding a suitable plugin",
   },
   {
     key: "executing",
-    label: "اجرای تحلیل",
-    hint: "پردازش مکانی",
+    label: "Run analysis",
+    hint: "Spatial processing",
   },
   {
     key: "building_response",
-    label: "آماده‌سازی خروجی",
-    hint: "ساخت پاسخ و لایه‌ها",
+    label: "Preparing outputs",
+    hint: "Building response and layers",
   },
   {
     key: "completed",
-    label: "پایان",
-    hint: "نتیجه آماده است",
+    label: "Complete",
+    hint: "Result ready",
   },
 ];
 
@@ -56,10 +56,10 @@ function normalizeStatus(status) {
 function statusText(status) {
   const normalized = normalizeStatus(status);
 
-  if (normalized === "done") return "انجام شد";
-  if (normalized === "failed") return "ناموفق";
-  if (normalized === "running") return "در حال اجرا";
-  return "در انتظار";
+  if (normalized === "done") return "Done";
+  if (normalized === "failed") return "Failed";
+  if (normalized === "running") return "Running";
+  return "Pending";
 }
 
 function buildSteps(progress) {
@@ -165,10 +165,10 @@ export default function QueryProgressStepper({
   const message =
     progress?.message ||
     (overallStatus === "failed"
-      ? "فرآیند با خطا متوقف شد."
+      ? "The operation failed."
       : overallStatus === "done"
-        ? "فرآیند با موفقیت کامل شد."
-        : "آماده اجرای تحلیل مکانی.");
+        ? "The operation completed successfully."
+        : "Ready for spatial analysis.");
 
   return (
     <section
@@ -178,12 +178,12 @@ export default function QueryProgressStepper({
         `qps-shell--${overallStatus}`,
         className,
       ].filter(Boolean).join(" ")}
-      dir="rtl"
+      dir="ltr"
     >
       <div className="qps-top">
         <div className="qps-title-wrap">
-          <div className="qps-kicker">Real-time Progress</div>
-          <div className="qps-title">روند اجرای تحلیل</div>
+          <div className="qps-kicker">Execution overview</div>
+          <div className="qps-title">Analysis execution</div>
         </div>
 
         <div className="qps-status-pill">

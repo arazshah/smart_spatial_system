@@ -9,10 +9,10 @@ const QUERY_PRESETS = [
   {
     id: "ndvi",
     title: "NDVI Analysis",
-    subtitle: "محاسبه شاخص NDVI از تصویر raster",
+    subtitle: "Calculate NDVI from raster imagery",
     recommendedInput: "raster",
     query:
-      "از تصویر ورودی NDVI محاسبه کن و نتیجه را به همراه لایه قابل نمایش برگردان.",
+      "Calculate NDVI from the input image and return a map layer.",
     bandMap: {
       red: 1,
       nir: 2,
@@ -21,10 +21,10 @@ const QUERY_PRESETS = [
   {
     id: "vegetation_mask",
     title: "Vegetation Mask",
-    subtitle: "استخراج ماسک پوشش گیاهی",
+    subtitle: "Extract vegetation mask",
     recommendedInput: "raster",
     query:
-      "با استفاده از NDVI پوشش گیاهی را استخراج کن و ماسک vegetation تولید کن.",
+      "Extract vegetation using NDVI and produce a vegetation mask.",
     bandMap: {
       red: 1,
       nir: 2,
@@ -33,10 +33,10 @@ const QUERY_PRESETS = [
   {
     id: "vegetation_polygons",
     title: "Vegetation Polygons",
-    subtitle: "تبدیل ماسک پوشش گیاهی به پلیگون",
+    subtitle: "Convert vegetation mask to polygons",
     recommendedInput: "raster",
     query:
-      "پوشش گیاهی را از raster استخراج کن و نواحی vegetation را به polygon تبدیل کن.",
+      "Extract vegetation from the raster and convert vegetation areas to polygons.",
     bandMap: {
       red: 1,
       nir: 2,
@@ -45,25 +45,25 @@ const QUERY_PRESETS = [
   {
     id: "raster_to_vector",
     title: "Raster to Vector",
-    subtitle: "تبدیل raster طبقه‌بندی‌شده به vector",
+    subtitle: "Convert classified raster to vector",
     recommendedInput: "raster",
     query:
-      "raster ورودی را بر اساس مقدارهای معتبر به vector polygon تبدیل کن.",
+      "Convert valid raster values to vector polygons.",
     bandMap: {},
   },
   {
     id: "vector_inspection",
     title: "Vector Inspection",
-    subtitle: "بررسی و خلاصه‌سازی داده vector",
+    subtitle: "Inspect and summarize vector data",
     recommendedInput: "vector",
     query:
-      "لایه vector ورودی را بررسی کن، نوع هندسه‌ها، تعداد featureها و extent را گزارش بده.",
+      "Inspect the input vector layer and report geometry types, feature count and extent.",
     bandMap: {},
   },
   {
     id: "custom",
     title: "Custom Query",
-    subtitle: "درخواست سفارشی",
+    subtitle: "Custom query",
     recommendedInput: "any",
     query: "",
     bandMap: {},
@@ -195,7 +195,7 @@ export default function QueryPanel({
   function buildInputs() {
     if (inputMode === "selected_upload") {
       if (!uploadRef.trim()) {
-        throw new Error("ابتدا یک upload از پروژه انتخاب کنید.");
+        throw new Error("Select a project upload first.");
       }
 
       const item =
@@ -217,7 +217,7 @@ export default function QueryPanel({
 
     if (inputMode === "raster_ref") {
       if (!uploadRef.trim()) {
-        throw new Error("raster_ref خالی است.");
+        throw new Error("raster_ref is empty.");
       }
 
       return {
@@ -227,7 +227,7 @@ export default function QueryPanel({
 
     if (inputMode === "vector_ref") {
       if (!uploadRef.trim()) {
-        throw new Error("vector_ref خالی است.");
+        throw new Error("vector_ref is empty.");
       }
 
       return {
@@ -239,11 +239,11 @@ export default function QueryPanel({
       try {
         return JSON.parse(inputsText);
       } catch (err) {
-        throw new Error(`JSON ورودی‌ها معتبر نیست: ${err.message}`, { cause: err });
+        throw new Error(`Invalid inputs JSON: ${err.message}`, { cause: err });
       }
     }
 
-    throw new Error(`input mode نامعتبر است: ${inputMode}`);
+    throw new Error(`Invalid input mode: ${inputMode}`);
   }
 
   function buildBandMap() {
@@ -251,22 +251,22 @@ export default function QueryPanel({
       const value = JSON.parse(bandMapText || "{}");
 
       if (!value || typeof value !== "object" || Array.isArray(value)) {
-        throw new Error("band_map باید object باشد.");
+        throw new Error("band_map must be an object.");
       }
 
       return value;
     } catch (err) {
-      throw new Error(`JSON band_map معتبر نیست: ${err.message}`, { cause: err });
+      throw new Error(`Invalid band_map JSON: ${err.message}`, { cause: err });
     }
   }
 
   function buildPayload() {
     if (!project?.project_id) {
-      throw new Error("ابتدا یک پروژه فعال انتخاب کنید.");
+      throw new Error("Select an active project first.");
     }
 
     if (!query.trim()) {
-      throw new Error("متن درخواست خالی است.");
+      throw new Error("Query text is empty.");
     }
 
     const inputs = buildInputs();
@@ -313,10 +313,10 @@ export default function QueryPanel({
   const presetWarning =
     activePreset.recommendedInput === "raster" &&
     selectedUploadKind === "vector"
-      ? "این preset معمولاً به raster نیاز دارد، اما upload انتخاب‌شده vector است."
+      ? "This preset usually requires raster data, but the selected upload is a vector."
       : activePreset.recommendedInput === "vector" &&
         selectedUploadKind === "raster"
-      ? "این preset معمولاً به vector نیاز دارد، اما upload انتخاب‌شده raster است."
+      ? "This preset usually requires vector data, but the selected upload is a raster."
       : "";
 
   return (
@@ -325,8 +325,7 @@ export default function QueryPanel({
         <div>
           <h2>Professional Query Builder</h2>
           <p>
-            اجرای workflowهای مکانی با preset، ورودی پروژه‌محور و payload قابل
-            کنترل.
+            Run spatial workflows using presets, project inputs and an editable payload.
           </p>
         </div>
 
@@ -340,8 +339,8 @@ export default function QueryPanel({
           <div className="query-section-title">
             <span>1</span>
             <div>
-              <h3>انتخاب نوع تحلیل</h3>
-              <p>یک الگوی آماده انتخاب کنید یا query سفارشی بنویسید.</p>
+              <h3>Select analysis type</h3>
+              <p>Choose a preset or write a custom query.</p>
             </div>
           </div>
 
@@ -366,8 +365,8 @@ export default function QueryPanel({
           <div className="query-section-title">
             <span>2</span>
             <div>
-              <h3>متن درخواست</h3>
-              <p>درخواست مکانی را به زبان طبیعی وارد کنید.</p>
+              <h3>Query text</h3>
+              <p>Describe your spatial request in natural language.</p>
             </div>
           </div>
 
@@ -377,7 +376,7 @@ export default function QueryPanel({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               rows={5}
-              placeholder="مثلاً: پوشش گیاهی را از تصویر استخراج کن و پلیگون‌های آن را تولید کن"
+              placeholder="For example: extract vegetation from the image and generate polygons"
             />
           </label>
         </div>
@@ -386,8 +385,8 @@ export default function QueryPanel({
           <div className="query-section-title">
             <span>3</span>
             <div>
-              <h3>داده ورودی</h3>
-              <p>از uploadهای پروژه استفاده کنید یا ورودی دستی بدهید.</p>
+              <h3>Input data</h3>
+              <p>Use project uploads or provide manual inputs.</p>
             </div>
           </div>
 
@@ -398,10 +397,10 @@ export default function QueryPanel({
                 value={inputMode}
                 onChange={(event) => setInputMode(event.target.value)}
               >
-                <option value="selected_upload">انتخاب upload از پروژه</option>
-                <option value="raster_ref">raster_ref دستی</option>
-                <option value="vector_ref">vector_ref دستی</option>
-                <option value="json">JSON دستی</option>
+                <option value="selected_upload">Select project upload</option>
+                <option value="raster_ref">Manual raster_ref</option>
+                <option value="vector_ref">Manual vector_ref</option>
+                <option value="json">Manual JSON</option>
               </select>
             </label>
 
@@ -411,7 +410,7 @@ export default function QueryPanel({
                 <input
                   value={requestId}
                   onChange={(event) => setRequestId(event.target.value)}
-                  placeholder="اختیاری"
+                  placeholder="Optional"
                   dir="ltr"
                 />
                 <button
@@ -433,7 +432,7 @@ export default function QueryPanel({
                   value={uploadRef}
                   onChange={(event) => setUploadRef(event.target.value)}
                 >
-                  <option value="">-- انتخاب upload --</option>
+                  <option value="">-- Select upload --</option>
                   {projectUploads.map((item) => (
                     <option key={item.upload_id} value={item.upload_id}>
                       {item.kind} | {item.filename} | {item.upload_id}
@@ -489,7 +488,7 @@ export default function QueryPanel({
             className="ghost-button section-toggle"
             onClick={() => setShowAdvanced((value) => !value)}
           >
-            {showAdvanced ? "بستن تنظیمات پیشرفته" : "نمایش تنظیمات پیشرفته"}
+            {showAdvanced ? "Hide advanced settings" : "Show advanced settings"}
           </button>
 
           {showAdvanced && (
@@ -506,7 +505,7 @@ export default function QueryPanel({
               </label>
 
               <p className="field-hint">
-                برای NDVI معمولاً band_map شامل red و nir است. مثال:
+                For NDVI, band_map usually includes red and nir. Example:
                 <span dir="ltr"> {"{ red: 1, nir: 2 }"}</span>
               </p>
             </div>
@@ -517,7 +516,7 @@ export default function QueryPanel({
 
         <div className="query-actions">
           <button type="submit" disabled={loading || !project}>
-            {loading ? "در حال اجرای Query..." : "اجرای تحلیل مکانی"}
+            {loading ? "Running query…" : "Run spatial analysis"}
           </button>
 
           <button
@@ -525,7 +524,7 @@ export default function QueryPanel({
             className="ghost-button"
             onClick={() => setShowPreview((value) => !value)}
           >
-            {showPreview ? "بستن Preview" : "نمایش Payload"}
+            {showPreview ? "Close preview" : "Show payload"}
           </button>
         </div>
 
@@ -537,7 +536,7 @@ export default function QueryPanel({
               </pre>
             ) : (
               <div className="empty-state compact">
-                برای نمایش preview، ابتدا خطاهای فرم را برطرف کنید.
+                Fix the form errors to display the preview.
               </div>
             )}
           </div>

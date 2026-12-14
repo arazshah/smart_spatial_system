@@ -21,6 +21,24 @@ It is the application built on top of [geochat-platform](https://github.com/araz
 
 > **Status:** published and usable, still refactoring internally. Logic is moving out of `orchestrator/` into the layered `smart_spatial_system/` package (see [docs/ARCHITECTURE_TARGET.md](docs/ARCHITECTURE_TARGET.md)); the `orchestrator/*_service.py` modules are compatibility shims during that move. The public surface - the CLI, the HTTP API and the documented entry points below - is stable.
 
+## Start here
+
+- **Python:** run the rule-based Vienna accessibility example below. It runs locally without a service or an LLM key.
+- **QGIS:** see the [experimental QGIS 3 plugin release](https://github.com/arazshah/smart_spatial_system/releases/tag/qgis-plugin-v0.2.0) and the [installation and requirements guide](docs/QGIS_PLUGIN.md).
+- **Browser:** [s3geo.com](https://s3geo.com) is the public project site; the web platform lives in the [separate web repository](https://github.com/arazshah/s3geo).
+- **Contribute:** start with [CONTRIBUTING.md](CONTRIBUTING.md) and follow its QuerySpec → plan → plugin pipeline.
+
+### Run the rule-based Vienna example
+
+From a checkout of this repository, in a fresh Python 3.11+ environment:
+
+```bash
+python -m pip install -e .
+python examples/s3geo_accessibility_demo.py
+```
+
+Look for the executed plan and the ranked sites in the terminal. The demo uses bundled inputs and is separate from LLM-planned execution.
+
 ## Why this, not a general-purpose LLM agent with a GIS tool belt
 
 The natural alternative is: give an LLM function-calling access to some GIS

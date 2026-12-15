@@ -18,7 +18,7 @@ def main():
     installed = Path(smart_spatial_system.__file__).resolve()
     if installed.is_relative_to(root):
         raise RuntimeError("Smoke test must import the installed wheel outside the checkout.")
-    assert version("smart-spatial-system") == "0.8.0"
+    assert version("smart-spatial-system") == "0.9.0"
     with tempfile.TemporaryDirectory() as temporary:
         folder = Path(temporary)
         config = OrchestratorServiceConfig(
@@ -60,8 +60,18 @@ def main():
         )
         assert response.status_code == 200 and response.json()["status"] == "succeeded"
         assert OrchestratorService(config).get_request("wheel-smoke") is not None
+        from s3geo import analyze
+        from smart_spatial_system.adaptive.bootstrap import create_adaptive_service
+
+        adaptive = create_adaptive_service(svc, context_id="wheel-smoke")
+        vector = {"type": "FeatureCollection", "features": [{"type": "Feature",
+                  "geometry": {"type": "Point", "coordinates": [0, 0]},
+                  "properties": {"value": 20}}]}
+        outcome = analyze(adaptive, "sites value > 10", {"sites": vector})
+        assert outcome["result"]["success"], outcome
+        assert len(outcome["result"]["outputs"]["vectors"][0]["geojson"]["features"]) == 1
     print(
-        "Wheel smoke passed: installed imports, auth, project, upload, preview, packaged config, query and restart history."
+        "Wheel smoke passed: installed imports, auth, project, upload, preview, packaged config, query, restart history and adaptive vector analysis."
     )
 
 

@@ -65,8 +65,10 @@ from orchestrator.planning.llm_spec_generator import (
     query_spec_to_dict,
 )
 from orchestrator.planning.planner import DeterministicPlanner, PlannerConfig, PlanningError
+from smart_spatial_system.adaptive.library import analyze
 
 __all__ = [
+    "analyze",
     "query",
     "registry",
     "S3GeoResult",

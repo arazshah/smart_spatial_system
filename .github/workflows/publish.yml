@@ -103,4 +103,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file docs/MIGRATION_0_7_TO_0_8.md frontend-release/*
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file docs/MIGRATION_0_8_TO_0_9.md frontend-release/*

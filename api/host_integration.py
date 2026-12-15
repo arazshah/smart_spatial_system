@@ -19,7 +19,16 @@ async def classify_operation(request: Request) -> None:
     root = request.scope.get("root_path", "").rstrip("/")
     if root and path.startswith(root + "/"):
         path = path[len(root):]
-    if path == "/query":
+    if path == "/analysis-runs" or path.startswith("/analysis-runs/"):
+        if method == "GET":
+            operation = "analysis-runs.read"
+        elif path.endswith("/cancellation"):
+            operation = "analysis-runs.cancel"
+        elif path.endswith("/clarifications"):
+            operation = "analysis-runs.respond"
+        else:
+            operation = "analysis-runs.execute"
+    elif path == "/query":
         try:
             body = await request.json()
         except (json.JSONDecodeError, UnicodeDecodeError):

@@ -21,6 +21,7 @@ if not os.environ.get("SMART_SPATIAL_CONTEXT_ROOT"):
 import logging
 import tomllib
 from collections.abc import Callable, Mapping
+from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from importlib.metadata import PackageNotFoundError
 from importlib.metadata import version as package_version
@@ -149,6 +150,8 @@ def create_app(
     api_config: APIConfig | None = None,
     auth_dependency: Callable | None = None,
     policy_dependency: Callable | None = None,
+    adaptive_service: object | None = None,
+    adaptive_access_dependency: Callable | None = None,
 ) -> FastAPI:
     """
     Create FastAPI app.
@@ -157,11 +160,29 @@ def create_app(
     Production/dev can use default config.
     """
     final_api_config = api_config or APIConfig()
+    if adaptive_service is not None and adaptive_access_dependency is None:
+        raise ValueError("Adaptive execution requires an explicit access dependency.")
+
+    @asynccontextmanager
+    async def lifespan(app):
+        dispatcher = None
+        if adaptive_service is not None and callable(getattr(adaptive_service, "process_next", None)):
+            from smart_spatial_system.adaptive.dispatcher import AdaptiveDispatcher
+
+            dispatcher = AdaptiveDispatcher(adaptive_service)
+            app.state.adaptive_dispatcher = dispatcher
+            dispatcher.start()
+        try:
+            yield
+        finally:
+            if dispatcher is not None:
+                dispatcher.stop()
 
     app = FastAPI(
         title=final_api_config.title,
         version=final_api_config.version,
         description=final_api_config.description,
+        lifespan=lifespan,
     )
 
     app.add_middleware(
@@ -185,6 +206,10 @@ def create_app(
     if policy_dependency is not None:
         protected.append(Depends(classify_operation))
         protected.append(Depends(policy_dependency))
+    if adaptive_service is not None:
+        from smart_spatial_system.adaptive.access import guard_runtime_mutation
+
+        protected.append(Depends(guard_runtime_mutation))
 
     # "/" and "/health" stay open for monitoring/load-balancer liveness checks.
     app.include_router(system_router)
@@ -196,6 +221,14 @@ def create_app(
     app.include_router(requests_outputs_router, dependencies=protected)
     app.include_router(weights_router, dependencies=protected)
     app.include_router(query_planner_router, dependencies=protected)
+    if adaptive_service is not None:
+        from api.routers.analysis_runs import router as analysis_runs_router
+
+        app.state.adaptive_service = adaptive_service
+        app.include_router(
+            analysis_runs_router,
+            dependencies=[*protected, Depends(adaptive_access_dependency)],
+        )
 
     return app
 

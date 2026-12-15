@@ -1,3 +1,11 @@
+## 0.9.0 — 2026-12-15
+
+- افزودن orchestration تطبیقی opt-in وکتوری: هدف ثابت، ارزیابی مرحله، repair محدود، coverage، checkpoint و SQLite خصوصی.
+- افزودن `s3geo.analyze` و API اختیاری `/analysis-runs` با scope اجباری، events، clarification، cancellation و دانلود accepted artifacts.
+- جداسازی portهای planning/decision، اتصال اختیاری Jev، بودجه و calibration guard؛ حفظ مسیر legacy query.
+- راهنمای مهاجرت و تحویل S3Geo: `docs/MIGRATION_0_8_TO_0_9.md` و `docs/handoffs/s3geo-adaptive-0.9.0.fa.md`.
+- قابلیت جدید opt-in است؛ فعال‌سازی میزبان و ارزیابی واقعی مدل جدا از نصب بسته انجام می‌شوند.
+
 ## 0.8.0 — 2026-12-12
 
 - اتصال افزایشی فرانت‌اند کامل به gateway: base نسبی/runtime، cookie credentials، hook CSRF/header و 401/403 بدون redirect یا retry خودکار و با حفظ workspace.

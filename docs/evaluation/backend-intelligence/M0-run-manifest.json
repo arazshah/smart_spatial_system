@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-18T10:31:45.153483+00:00",
+  "git_revision": "954493d",
+  "provider": "chabokan",
+  "model": "openai/gpt-4o-mini",
+  "dataset_hash": "871fe25e6752b307b25de4003adf7b972ebded6f76d107832f85b1f9a003efc4",
+  "splits": {
+    "development": {
+      "count": 60,
+      "ids_hash": "d3051e19a26c7bd85cc9b8be1aca962d2c370fdc1c801b5563b9c50f2db99bdf"
+    },
+    "tuning": {
+      "count": 20,
+      "ids_hash": "d4ac523bec50ca7f12019f875c9c1b1336cbfcd3de164d62e5dfc72a8c78b0ee"
+    },
+    "holdout": {
+      "count": 40,
+      "ids_hash": "2c649a0742ffee8a075226d4a7ae0a000fc5b5df165ad77b836e224a7a2ea0d8"
+    }
+  },
+  "configuration": {
+    "base_url_host": "ai.chabokan.net",
+    "timeout_seconds": 60,
+    "temperature": 0.1,
+    "planning_enabled": true
+  },
+  "configuration_hash": "6c78fe2b5de49b12bdeb768b56303ca8f20e1b2d411b1146b318a3ffd6f77481",
+  "code_hashes": {
+    "scripts/evaluate_backend_intelligence.py": "11eeedb2dfec12b559ed78806bf6a6d091818c7ffb25abe430b7ce8a1b3206e1",
+    "scripts/run_m0_baseline.py": "6a29d84f38684c5bde531bc951338f869b0399f1689686c8bde10f7c3987f60f",
+    "orchestrator/llm_intent_planner.py": "3f0c13afaf310a18a04963e0d42f7d1c49ce2b5fa6bf730aaf347d0f4b466dbb",
+    "orchestrator/llm_client.py": "004b7060b54518c938af7bf3d5f10e5b0d4697e478d12d118421426037c858c5",
+    "orchestrator/service.py": "199b739526503ca3523f587735e581f5ec57a6ba42b3d6c493e6763f2638d995",
+    "smart_spatial_system/adaptive/goals.py": "a7eaf11b088ccb5910571fef3ded3748f8211759d50eab3da93fa268e87e2555",
+    "smart_spatial_system/adaptive/controller.py": "ab11235c4807e0f379ace23113aa24e946dd7baf36761d3447f21b956dcedb03",
+    "smart_spatial_system/adaptive/problem_contracts.py": "abf7f0a7645cfb9e3f4614dac4284ab55f27b51119653792c6c4c6a37640c2b8"
+  },
+  "python_version": "3.12.3",
+  "package_version": "0.9.0",
+  "evaluation_scope": {
+    "offline_paths": "all_120",
+    "llm_path": "development_60",
+    "holdout_llm_runs": 0
+  },
+  "commands": [
+    "OPENAI_API_KEY= AVALAI_API_KEY= LLM_API_KEY= LLM_PLANNING_ENABLED=false .venv/bin/python -m pytest -q",
+    "scripts.run_m0_baseline: rule_runner/legacy_runner/adaptive_runner",
+    "scripts.run_m0_baseline: llm_runner on development split"
+  ]
+}

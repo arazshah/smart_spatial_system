@@ -1,0 +1,490 @@
+{
+  "schema_version": 1,
+  "dataset_hash": "871fe25e6752b307b25de4003adf7b972ebded6f76d107832f85b1f9a003efc4",
+  "split": "development",
+  "model": "openai/gpt-4o-mini",
+  "results": {
+    "filter-ordinary-02": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 3863.287059999493,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "vector_filter"
+    },
+    "filter-ordinary-04": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 5152.233659999183,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "vector_filter"
+    },
+    "filter-ordinary-01": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 6585.299770000347,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "vector_filter"
+    },
+    "filter-ordinary-05": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 3913.6720039987267,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "vector_filter"
+    },
+    "filter-ordinary-03": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 8059.2711249992135,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "vector_filter"
+    },
+    "filter-ambiguous-04": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 3527.3646200002986,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "vector_filter"
+    },
+    "filter-ambiguous-01": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 11074.681305000922,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "vector_filter"
+    },
+    "filter-ambiguous-02": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 10644.130276999931,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "vector_filter"
+    },
+    "filter-ambiguous-03": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 14612.555042998792,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "vector_filter"
+    },
+    "filter-ambiguous-05": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 13277.559550999285,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "vector_filter"
+    },
+    "filter-edge-01": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 10357.617853000193,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "vector_filter"
+    },
+    "filter-edge-02": {
+      "action": "ask_user",
+      "requirement_ids": [],
+      "latency_ms": 9358.01689100117,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "unknown"
+    },
+    "filter-edge-04": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 5917.220854998959,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "vector_filter"
+    },
+    "filter-edge-05": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 5698.600974999863,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "geometry_validation"
+    },
+    "filter-edge-03": {
+      "action": "ask_user",
+      "requirement_ids": [],
+      "latency_ms": 10610.2284410008,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "unknown"
+    },
+    "nearest-ordinary-01": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 10193.877241999871,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "nearest-ordinary-02": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 10199.882722001348,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "nearest-ordinary-03": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 12087.276366999504,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "nearest-ambiguous-01": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 4226.700344999699,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "nearest-ordinary-04": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 13206.318735001332,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "nearest-ambiguous-03": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 3875.8427249995293,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "nearest-ordinary-05": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 13822.287703000256,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "nearest-ambiguous-02": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 7473.669269000311,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "nearest-edge-02": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 6636.59204599935,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "nearest-ambiguous-04": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 12333.921145000204,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "nearest-ambiguous-05": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 10386.85297200027,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "nearest-edge-04": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 3170.9061169985944,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "nearest-edge-01": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 11108.320430999811,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "nearest-edge-05": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 4218.395691999831,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "distance-ordinary-02": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 4211.165651000556,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "nearest-edge-03": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 10384.692992000055,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "distance-ordinary-01": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 8450.463551998837,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "distance-ordinary-03": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 6472.26218600008,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "distance-ordinary-04": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 11609.820925999884,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "distance-ambiguous-01": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 8625.435104000644,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "distance-ordinary-05": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 10609.48358799942,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "distance-ambiguous-02": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 14065.178217999346,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "distance-ambiguous-03": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 11184.365522000007,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "distance-edge-01": {
+      "action": "ask_user",
+      "requirement_ids": [],
+      "latency_ms": 5464.813782999045,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "unknown"
+    },
+    "distance-ambiguous-04": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 11339.757009000095,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "nearest_neighbor"
+    },
+    "distance-ambiguous-05": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 10707.737363998604,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "vector_filter"
+    },
+    "distance-edge-02": {
+      "action": "ask_user",
+      "requirement_ids": [],
+      "latency_ms": 3437.704649000807,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "unknown"
+    },
+    "distance-edge-03": {
+      "action": "ask_user",
+      "requirement_ids": [],
+      "latency_ms": 5866.0358779998205,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "unknown"
+    },
+    "distance-edge-04": {
+      "action": "ask_user",
+      "requirement_ids": [],
+      "latency_ms": 10632.854759998736,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "unknown"
+    },
+    "distance-edge-05": {
+      "action": "plan_only",
+      "requirement_ids": [],
+      "latency_ms": 12786.703736999698,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "geometry_validation"
+    },
+    "ranking-ordinary-01": {
+      "action": "ask_user",
+      "requirement_ids": [],
+      "latency_ms": 10817.397808999885,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "unknown"
+    },
+    "ranking-ordinary-02": {
+      "action": "ask_user",
+      "requirement_ids": [],
+      "latency_ms": 10195.085960998767,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "unknown"
+    },
+    "ranking-ordinary-05": {
+      "action": "ask_user",
+      "requirement_ids": [],
+      "latency_ms": 4707.601924999835,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "unknown"
+    },
+    "ranking-ordinary-04": {
+      "action": "ask_user",
+      "requirement_ids": [],
+      "latency_ms": 7241.613841999424,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "unknown"
+    },
+    "ranking-ordinary-03": {
+      "action": "ask_user",
+      "requirement_ids": [],
+      "latency_ms": 10379.21606999953,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "unknown"
+    },
+    "ranking-ambiguous-02": {
+      "action": "ask_user",
+      "requirement_ids": [],
+      "latency_ms": 7673.961853999572,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "unknown"
+    },
+    "ranking-ambiguous-01": {
+      "action": "ask_user",
+      "requirement_ids": [],
+      "latency_ms": 14576.387421999243,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "unknown"
+    },
+    "ranking-ambiguous-04": {
+      "action": "ask_user",
+      "requirement_ids": [],
+      "latency_ms": 9192.464839999957,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "unknown"
+    },
+    "ranking-ambiguous-03": {
+      "action": "ask_user",
+      "requirement_ids": [],
+      "latency_ms": 11116.767741999865,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "unknown"
+    },
+    "ranking-edge-03": {
+      "action": "ask_user",
+      "requirement_ids": [],
+      "latency_ms": 8343.63164000024,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "unknown"
+    },
+    "ranking-edge-01": {
+      "action": "ask_user",
+      "requirement_ids": [],
+      "latency_ms": 10876.976948999072,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "unknown"
+    },
+    "ranking-ambiguous-05": {
+      "action": "ask_user",
+      "requirement_ids": [],
+      "latency_ms": 16119.929657999819,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "unknown"
+    },
+    "ranking-edge-02": {
+      "action": "ask_user",
+      "requirement_ids": [],
+      "latency_ms": 11595.099743000901,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "unknown"
+    },
+    "ranking-edge-04": {
+      "action": "ask_user",
+      "requirement_ids": [],
+      "latency_ms": 7161.730094001541,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "unknown"
+    },
+    "ranking-edge-05": {
+      "action": "ask_user",
+      "requirement_ids": [],
+      "latency_ms": 14873.916866999934,
+      "cost_usd": null,
+      "repair_success": null,
+      "intent_name": "unknown"
+    }
+  },
+  "run_manifest_ref": "M0-run-manifest.json",
+  "run_manifest_sha256": "4d6b94073e5dc3804d8a2e08e9d36d62ba79016b64b24aa8716620d10fd86694"
+}

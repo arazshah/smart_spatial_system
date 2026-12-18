@@ -1,0 +1,57 @@
+{
+  "$defs": {
+    "EvidenceRef": {
+      "properties": {
+        "artifact_id": {
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "artifact_version": {
+          "title": "Artifact Version",
+          "type": "string"
+        },
+        "content_hash": {
+          "title": "Content Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "artifact_version",
+        "content_hash"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "requirement_id": {
+      "title": "Requirement Id",
+      "type": "string"
+    },
+    "outcome": {
+      "enum": [
+        "satisfied",
+        "unmet",
+        "unsupported",
+        "unknown"
+      ],
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/EvidenceRef"
+      },
+      "title": "Evidence",
+      "type": "array"
+    }
+  },
+  "required": [
+    "requirement_id",
+    "outcome"
+  ],
+  "title": "OutcomeAssessment",
+  "type": "object",
+  "$id": "https://smart-spatial-system.local/schemas/outcome_v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

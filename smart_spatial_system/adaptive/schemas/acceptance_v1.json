@@ -1,0 +1,85 @@
+{
+  "$defs": {
+    "AcceptanceCheck": {
+      "properties": {
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string",
+          "minLength": 1
+        },
+        "criterion": {
+          "title": "Criterion",
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset_ref": {
+          "title": "Dataset Ref",
+          "type": "string",
+          "minLength": 1
+        },
+        "method_ref": {
+          "title": "Method Ref",
+          "type": "string",
+          "minLength": 1
+        },
+        "output_ref": {
+          "title": "Output Ref",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "requirement_id",
+        "criterion",
+        "dataset_ref",
+        "method_ref",
+        "output_ref"
+      ],
+      "title": "AcceptanceCheck",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "type": "integer"
+    },
+    "goal_id": {
+      "title": "Goal Id",
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "title": "Revision",
+      "type": "integer"
+    },
+    "checks": {
+      "additionalProperties": {
+        "items": {
+          "$ref": "#/$defs/AcceptanceCheck"
+        },
+        "type": "array"
+      },
+      "title": "Checks",
+      "type": "object"
+    },
+    "requirement_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Requirement Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "goal_id",
+    "revision",
+    "checks",
+    "requirement_ids"
+  ],
+  "title": "AcceptanceContract",
+  "type": "object",
+  "$id": "https://smart-spatial-system.local/schemas/acceptance_v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

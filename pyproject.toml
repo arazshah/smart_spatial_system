@@ -86,7 +86,7 @@ llm = []
 mcp = ["mcp>=2.3,<3"]
 # H3 hexagon aggregation (plugins/spatial_pattern_analysis.py: aggregate_to_h3)
 h3 = ["h3>=4"]
-dev = ["pytest", "ruff"]
+dev = ["pytest", "ruff", "jsonschema"]
 
 [project.urls]
 Homepage = "https://github.com/arazshah/smart_spatial_system"
@@ -104,6 +104,7 @@ exclude = ["tests*"]
 [tool.setuptools.package-data]
 "config.plugins" = ["*.yaml", "*.yml", "*.json"]
 "templates.reports" = ["*.html"]
+"smart_spatial_system.adaptive" = ["schemas/*.json"]
 
 [tool.ruff]
 line-length = 100

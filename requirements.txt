@@ -34,3 +34,4 @@ h3>=4               # aggregate_to_h3 (spatial_pattern_analysis)
 # Development
 pytest
 ruff
+jsonschema

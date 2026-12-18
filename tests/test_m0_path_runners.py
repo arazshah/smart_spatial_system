@@ -50,7 +50,9 @@ def test_rule_baseline_records_clarification_without_fabricated_requirement_cove
     assert result["latency_ms"] >= 0
 
 
-def test_existing_adaptive_and_legacy_paths_do_not_invent_requirement_coverage():
+def test_existing_adaptive_and_legacy_paths_do_not_invent_requirement_coverage(monkeypatch):
+    for name in ("OPENAI_API_KEY", "AVALAI_API_KEY", "LLM_API_KEY"):
+        monkeypatch.delenv(name, raising=False)
     manifest = json.loads((Path(__file__).parent / "fixtures/backend_intelligence/manifest.json").read_text())
     case = next(s for s in manifest["scenarios"] if s["operation"] == "filter" and s["kind"] == "ordinary")
     for runner in (adaptive_runner, legacy_runner):

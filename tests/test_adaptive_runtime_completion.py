@@ -45,6 +45,40 @@ def test_plain_filter_goal_executes_without_model(tmp_path):
     assert run["state"] == "succeeded"
 
 
+def test_explicit_plan_with_weaker_threshold_cannot_certify_text_goal(tmp_path):
+    service = make_service(tmp_path)
+    from test_adaptive_execution import filter_spec
+
+    plan = filter_spec(10)
+    plan["raw_query"] = "sites value > 100"
+    run = service.submit("sites value > 100", {"sites": fc([20])}, query_spec=plan)
+    for _ in range(5):
+        run = service.process_next(run["run_id"])
+        if run["state"] in {"blocked", "succeeded", "waiting_for_input"}:
+            break
+    assert run["state"] != "succeeded"
+    assert run.get("invocations", 0) == 0
+
+
+def test_ambiguous_text_with_extra_clause_waits_even_with_explicit_spec(tmp_path):
+    service = make_service(tmp_path)
+    run = service.submit("sites value > 10 and help", {"sites": fc([20])},
+                         query_spec=filter_spec(10))
+    run = service.process_next(run["run_id"])
+    assert run["state"] == "waiting_for_input"
+    assert run.get("invocations", 0) == 0
+
+
+def test_generic_filter_spec_must_use_named_layer(tmp_path):
+    service = make_service(tmp_path)
+    plan = filter_spec(10)
+    plan["operations"][0]["inputs"] = {"vector": "other"}
+    run = service.submit("filter sites", {"sites": fc([20]), "other": fc([20])},
+                         query_spec=plan)
+    run = service.process_next(run["run_id"])
+    assert run["state"] == "waiting_for_input"
+
+
 def test_plain_clarification_names_missing_intent(tmp_path):
     service = make_service(tmp_path)
     run = service.submit("help", {"sites": fc([1])})

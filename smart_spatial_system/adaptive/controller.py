@@ -34,6 +34,7 @@ from .evaluation import (
 )
 from .execution import PrivateArtifactStore, StepExecutionPort, canonical, fingerprint, json_value
 from .goals import resolve_intent
+from .intent import interpret_request
 from .store import ConflictError
 
 TERMINAL_STATES = frozenset({"succeeded", "partially_succeeded", "failed", "blocked", "cancelled"})
@@ -98,6 +99,46 @@ def _normalize_goal(query, goal):
     return goal
 
 
+def _problem_from_goal(goal):
+    from .problem_contracts import ProblemContract, RequirementContract
+
+    raw = goal.get("problem_contract")
+    if raw:
+        return ProblemContract(
+            raw["schema_version"], raw["goal_id"], raw["revision"], raw["original_query"],
+            tuple(RequirementContract(**item) for item in raw["requirements"]),
+            tuple(raw.get("assumptions", ())), tuple(raw.get("ambiguities", ())),
+            tuple(raw.get("requested_outputs", ())),
+        )
+    query = goal["original_query"]
+    reqs = tuple(RequirementContract(
+        id=item["requirement_id"], source_span=(0, len(query)), subject="declared_output",
+        predicate=item["text"], unit=None, method=None, mandatory=item.get("mandatory", True),
+    ) for item in goal["requirements"])
+    return ProblemContract(1, goal["goal_id"], goal["revision"], query, reqs)
+
+
+def _simple_filter_spec(problem, query):
+    if len(problem.requirements) != 1:
+        return None
+    requirement = problem.requirements[0]
+    match = re.fullmatch(r"\s*([\w\u200c]+)\s+(gt|gte|lt|lte)\s+([-+]?\d+(?:\.\d+)?)\s*", requirement.predicate)
+    if not match or requirement.method != "filter_attribute":
+        return None
+    field, operator, value = match.groups()
+    return {
+        "raw_query": query,
+        "goal": "filter_vectors",
+        "entities": [{"ref": requirement.subject, "kind": "vector"}],
+        "operations": [{
+            "op": "filter_attribute", "inputs": {"vector": requirement.subject},
+            "params": {"where": {"field": field, "op": operator, "value": float(value)}},
+            "output": "filtered",
+        }],
+        "outputs": [{"kind": "vector", "source": "filtered"}],
+    }
+
+
 class AdaptiveRunService:
     def __init__(
         self,
@@ -143,6 +184,7 @@ class AdaptiveRunService:
                 fcntl.flock(stream, fcntl.LOCK_UN)
 
     def submit(self, query, inputs, goal=None, query_spec=None, idempotency_key=None):
+        supplied_spec = query_spec is not None
         if not isinstance(query, str) or not query.strip() or not isinstance(inputs, dict):
             raise ValueError("A query and named vector inputs are required")
         if self.data_context is not None:
@@ -164,28 +206,69 @@ class AdaptiveRunService:
             }
         )
         manifest = self.artifacts.put(inputs)
+        candidate = None
         if query_spec is None and goal is None:
             candidate, _ = resolve_intent(query, inputs)
             if candidate is not None:
                 query_spec = candidate
+        if query_spec is None and goal is None and candidate is None and self.planning_provider is None:
+            parsed = interpret_request(query, self.data_context.profile(inputs))
+            if not parsed.ambiguities and all(not item.unresolved_slots for item in parsed.requirements):
+                candidate = _simple_filter_spec(parsed, query)
+                query_spec = candidate
         spec = query_spec_to_dict(_spec(query_spec)) if query_spec is not None else None
         normalized_goal = _normalize_goal(query, goal)
-        if goal is None and spec is not None:
-            # A caller-supplied executable spec establishes requested products,
-            # not a claim that arbitrary free text has been semantically solved.
+        problem = interpret_request(query, self.data_context.profile(inputs)) if goal is None else None
+        if goal is None and (not supplied_spec or not problem.ambiguities):
+            normalized_goal["problem_contract"] = _plain(problem)
             normalized_goal["requirements"] = [
                 {
-                    "requirement_id": "output_" + str(index),
-                    "text": "Produce declared output",
-                    "mandatory": True,
-                    "constraints": {"output_source": out["source"], "output_kind": out["kind"]},
+                    "requirement_id": requirement.id,
+                    "text": requirement.source_text,
+                    "mandatory": requirement.mandatory,
+                    "constraints": {},
+                    "predicate": requirement.predicate,
+                    "method": requirement.method,
+                    "unresolved_slots": list(requirement.unresolved_slots),
                 }
-                for index, out in enumerate(spec.get("outputs") or [])
+                for requirement in problem.requirements
             ]
+            normalized_goal["interpretation_ambiguities"] = list(problem.ambiguities)
+        elif goal is None and spec is not None:
+            generic_match = re.fullmatch(r"\s*filter\s+([\w\u200c]+)\s*", query, re.IGNORECASE)
+            generic_filter = bool(generic_match and generic_match.group(1) in inputs and
+                                  len(spec.get("operations") or []) == 1 and
+                                  len(spec.get("outputs") or []) == 1 and
+                                  spec["operations"][0]["op"] == "filter_attribute" and
+                                  generic_match.group(1) in spec["operations"][0].get("inputs", {}).values() and
+                                  spec["outputs"][0]["source"] == spec["operations"][0]["output"])
+            if problem.ambiguities and not generic_filter:
+                normalized_goal["problem_contract"] = _plain(problem)
+                normalized_goal["interpretation_ambiguities"] = list(problem.ambiguities)
+                normalized_goal["requirements"] = [
+                    {"requirement_id": item.id, "text": item.source_text,
+                     "mandatory": item.mandatory, "constraints": {},
+                     "predicate": item.predicate, "method": item.method,
+                     "unresolved_slots": list(item.unresolved_slots)}
+                    for item in problem.requirements]
+            else:
+                normalized_goal["requirements"] = [
+                {"requirement_id": "output_" + str(index), "text": query,
+                 "mandatory": True,
+                 "constraints": {"output_source": out["source"], "output_kind": out["kind"],
+                                 **({"where": producer["params"]["where"],
+                                     "operation": "filter_attribute"}
+                                    if (producer := next((op for op in spec["operations"]
+                                         if op["output"] == out["source"]), None))
+                                    and producer["op"] == "filter_attribute"
+                                    and "where" in producer.get("params", {}) else {})}}
+                for index, out in enumerate(spec.get("outputs") or [])
+                ]
         payload = {
             "query": query,
             "inputs": manifest,
             "goal": normalized_goal,
+            "goal_origin": "user" if goal is not None else ("interpreted_text" if normalized_goal.get("problem_contract") else "structured_query_spec"),
             "query_spec": spec,
             "policy": _plain(self.policy),
         }
@@ -194,6 +277,76 @@ class AdaptiveRunService:
 
     def get(self, run_id):
         return self.store.get_run(run_id)
+
+    def revise_goal(self, run_id, expected_revision, amendment):
+        """Atomically accept a user amendment and invalidate old execution state."""
+        if not isinstance(amendment, dict) or set(amendment) != {"requirements", "query_spec"}:
+            raise ValueError("Goal amendment requires requirements and query_spec")
+        with self._runner_lock() as acquired:
+            if not acquired:
+                raise ConflictError("An invocation is active")
+            run = self.get(run_id)
+            if run["revision"] != expected_revision or run.get("active_attempt"):
+                raise ConflictError("Stale or active run")
+            if run["state"] in TERMINAL_STATES or run["state"] == "cancel_requested":
+                raise ConflictError("Run is terminal")
+            self._check_payload(amendment)
+            old_goal = self._current_goal(run)
+            goal = _normalize_goal(run["payload"]["query"], {
+                "goal_id": old_goal["goal_id"], "revision": old_goal["revision"] + 1,
+                "original_query": old_goal["original_query"],
+                "requirements": amendment["requirements"],
+                "measurement": old_goal.get("measurement") or {},
+            })
+            if run["payload"].get("goal_origin") == "interpreted_text":
+                from .problem_contracts import ProblemContract, RequirementContract
+
+                layers = self.artifacts.get(run["payload"]["inputs"])
+                profile = self.data_context.profile(layers)
+                amendment_query = " ".join(item["text"] for item in goal["requirements"])
+                requirements = []
+                offset = 0
+                for item in goal["requirements"]:
+                    text = item["text"]
+                    parsed = interpret_request(text, profile)
+                    if len(parsed.requirements) != 1 or parsed.ambiguities:
+                        raise ValueError("Goal amendment has unresolved semantic requirements")
+                    requirement = parsed.requirements[0]
+                    requirements.append(RequirementContract(
+                        item["requirement_id"], (offset, offset + len(text)), requirement.subject,
+                        requirement.predicate, requirement.unit, requirement.method,
+                        item.get("mandatory", True), requirement.unresolved_slots))
+                    offset += len(text) + 1
+                goal["problem_contract"] = _plain(ProblemContract(
+                    1, goal["goal_id"], goal["revision"], amendment_query, tuple(requirements)))
+            spec, plan = self._compile(amendment["query_spec"])
+            validate_goal_plan(goal, spec)
+            if goal.get("problem_contract"):
+                from .acceptance import bind_acceptance
+
+                bind_acceptance(_problem_from_goal(goal), spec, {})
+            data = query_spec_to_dict(spec)
+            plan_revision = run.get("plan_revision", 0) + 1
+            records = [
+                ("goals", str(goal["revision"]), goal),
+                ("plans", str(plan_revision), {"plan_revision": plan_revision,
+                    "query_spec": data, "hash": fingerprint(data)}),
+                ("acceptance", str(goal["revision"]), {"goal_revision": goal["revision"],
+                    "plan_revision": plan_revision, "requirements": [
+                        {"requirement_id": item["requirement_id"],
+                         "constraints": item.get("constraints") or {}, "status": "unmet"}
+                        for item in goal["requirements"]]}),
+                ("invalidations", str(goal["revision"]), {"goal_revision": goal["revision"],
+                    "prior_plan_revision": run.get("plan_revision", 0),
+                    "invalidated_outputs": sorted(run.get("accepted", {}))}),
+            ]
+            return self.store.commit_step(
+                run_id, expected_revision, "running", epoch=run["epoch"], records=records,
+                goal=goal, query_spec=data, plan_revision=plan_revision,
+                accepted={}, active_attempt=None, retry_counts={}, question=None,
+                runtime_versions=self._runtime_versions(plan),
+                coverage={item["requirement_id"]: "unmet" for item in goal["requirements"]},
+            )
 
     def _transition(self, run, state, **updates):
         return self.store.transition(
@@ -222,6 +375,10 @@ class AdaptiveRunService:
 
     def _plan(self, run):
         payload = run["payload"]
+        if payload["goal"].get("interpretation_ambiguities"):
+            return self._transition(run, "waiting_for_input", reason="request_ambiguous",
+                                    question={"question_id": "plan", "kind": "clarification",
+                                              "text": "؛ ".join(payload["goal"]["interpretation_ambiguities"])})
         candidate = payload.get("query_spec")
         if candidate is None and self.planning_provider is not None:
             try:
@@ -235,9 +392,32 @@ class AdaptiveRunService:
                 goal = self._goal_contract(payload["goal"])
                 run = self._reserve_model(run, {"goal": payload["goal"], "context": context})
                 candidate = self.planning_provider.propose(goal, context, None)
+                if candidate is not None:
+                    # Preserve compatibility for explicit legacy goals. Text-derived
+                    # contracts take the strict independent binding path.
+                    if payload["goal"].get("problem_contract"):
+                        from .acceptance import bind_acceptance
+
+                        bind_acceptance(_problem_from_goal(payload["goal"]), candidate, {})
             except Exception:
                 return self._transition(run, "blocked", reason="planning_provider_unavailable")
         if candidate is None:
+            parsed = _problem_from_goal(payload["goal"])
+            if not parsed.ambiguities and all(not item.unresolved_slots for item in parsed.requirements):
+                candidate = _simple_filter_spec(parsed, payload["query"])
+                if candidate is not None:
+                    candidate = query_spec_to_dict(_spec(candidate))
+                    spec, plan = self._compile(candidate)
+                    data = query_spec_to_dict(spec)
+                    return self.store.commit_step(
+                        run["run_id"], run["revision"], "running", epoch=run["epoch"],
+                        records=[("plans", "1", {"plan_revision": 1, "query_spec": data, "hash": fingerprint(data)})],
+                        query_spec=data, plan_revision=1, accepted={}, invocations=0,
+                        patch_count=0, retry_counts={}, active_attempt=None,
+                        plan_hashes=[fingerprint(data)], runtime_versions=self._runtime_versions(plan),
+                        created_at=time.time(),
+                        coverage={r["requirement_id"]: "unmet" for r in payload["goal"]["requirements"]},
+                    )
             return self._transition(
                 run,
                 "waiting_for_input",
@@ -245,13 +425,16 @@ class AdaptiveRunService:
                 question={
                     "question_id": "plan",
                     "kind": "query_spec",
-                    "text": resolve_intent(payload["query"], self.artifacts.get(payload["inputs"]))[
-                        1
-                    ],
+                "text": ("؛ ".join(payload["goal"].get("interpretation_ambiguities", [])) or
+                         resolve_intent(payload["query"], self.artifacts.get(payload["inputs"]))[1]),
                 },
             )
         try:
             spec, plan = self._compile(candidate)
+            if payload.get("goal_origin") == "interpreted_text":
+                from .acceptance import bind_acceptance
+
+                bind_acceptance(_problem_from_goal(payload["goal"]), spec, {})
             validate_goal_plan(payload["goal"], spec)
             self.artifacts.get(payload["inputs"])
         except (ValueError, LookupError, OSError):
@@ -352,10 +535,77 @@ class AdaptiveRunService:
                 for node in plan.nodes
                 if node.id in state
             }
-            coverage = goal_coverage(self._current_goal(run), _spec(run["query_spec"]), outputs)
+            current_goal = self._current_goal(run)
+            spec = _spec(run["query_spec"])
+            try:
+                validate_goal_plan(current_goal, spec)
+            except ValueError:
+                return self._transition(run, "blocked", reason="goal_plan_binding_invalid",
+                                        coverage={item["requirement_id"]: "unmet"
+                                                  for item in current_goal["requirements"]})
+            if run["payload"].get("goal_origin") == "interpreted_text" and current_goal.get("problem_contract"):
+                problem = _problem_from_goal(current_goal)
+                from .acceptance import assess_coverage, bind_acceptance
+                from .problem_contracts import EvidenceRef, OutcomeAssessment
+
+                try:
+                    contract = bind_acceptance(problem, spec, {})
+                except ValueError:
+                    return self._transition(run, "blocked", reason="acceptance_binding_invalid",
+                                            coverage={item["requirement_id"]: "unmet"
+                                                      for item in current_goal["requirements"]})
+                stored = {item.get("attempt_id"): item for item in self.store.records(run["run_id"], "attempts")}
+                assessments = []
+                for requirement_id, binding in contract.bindings.items():
+                    op = next((item for item in spec.operations if item.output == binding.output_ref), None)
+                    if op is None:
+                        assessments.append(OutcomeAssessment(requirement_id, "unmet"))
+                        continue
+                    node = next(item for item in plan.nodes if item.metadata.get("logical_output") == op.output)
+                    accepted_item = run.get("accepted", {}).get(node.id)
+                    attempt = stored.get(accepted_item.get("assessment_ref")) if accepted_item else None
+                    passed = bool(attempt and attempt.get("acceptance_outcome") == "passed")
+                    evidence = ()
+                    if passed and binding.output_ref in outputs:
+                        evidence = (EvidenceRef(binding.output_ref, str(run.get("plan_revision", 1)), fingerprint(outputs[binding.output_ref])),)
+                    assessments.append(OutcomeAssessment(requirement_id, "satisfied" if passed else "unmet", evidence))
+                coverage = {key: value.outcome for key, value in assess_coverage(contract, assessments).items()}
+            else:
+                coverage = goal_coverage(current_goal, spec, outputs)
+                from .acceptance import AcceptanceBinding, AcceptanceContract, assess_coverage
+                from .problem_contracts import EvidenceRef, OutcomeAssessment
+
+                bindings = {}
+                outcomes = []
+                stored = {item.get("attempt_id"): item for item in self.store.records(run["run_id"], "attempts")}
+                for requirement in current_goal["requirements"]:
+                    requirement_id = requirement["requirement_id"]
+                    constraints = requirement.get("constraints") or {}
+                    output_ref = constraints.get("output_source")
+                    op = next((item for item in spec.operations if item.output == output_ref), None)
+                    if op is None:
+                        continue
+                    bindings[requirement_id] = AcceptanceBinding(
+                        requirement_id, requirement["text"], next(iter(op.inputs.values()), ""), op.op, op.output
+                    )
+                    node = next(item for item in plan.nodes if item.metadata.get("logical_output") == op.output)
+                    accepted_item = run.get("accepted", {}).get(node.id)
+                    attempt = stored.get(accepted_item.get("assessment_ref")) if accepted_item else None
+                    passed = bool(attempt and attempt.get("acceptance_outcome") == "passed")
+                    evidence = (EvidenceRef(op.output, str(run.get("plan_revision", 1)), fingerprint(outputs[op.output])),) if passed and op.output in outputs else ()
+                    outcomes.append(OutcomeAssessment(requirement_id, "satisfied" if passed else "unmet", evidence))
+                if bindings:
+                    contract = AcceptanceContract(current_goal["goal_id"], current_goal["revision"], bindings)
+                    coverage = {key: value.outcome for key, value in assess_coverage(contract, outcomes).items()}
+                elif all((item.get("constraints") or {}).get("output_source") is None for item in current_goal["requirements"]):
+                    # Preserve the documented legacy output contract when no
+                    # semantic constraints were supplied by its caller.
+                    coverage = goal_coverage(current_goal, spec, outputs)
             mandatory = [
                 r for r in self._current_goal(run)["requirements"] if r.get("mandatory", True)
             ]
+            coverage = {item["requirement_id"]: coverage.get(item["requirement_id"], "unmet")
+                        for item in current_goal["requirements"]}
             complete = bool(mandatory) and all(
                 coverage[r["requirement_id"]] == "satisfied" for r in mandatory
             )

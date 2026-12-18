@@ -97,6 +97,18 @@ class Clarification(BaseModel):
         return _bounded_object(value)
 
 
+class GoalRevision(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    expected_revision: int = Field(ge=0)
+    requirements: list[GoalRequirement] = Field(min_length=1, max_length=32)
+    query_spec: dict[str, Any]
+
+    @field_validator("query_spec")
+    @classmethod
+    def bounded_spec(cls, value):
+        return _bounded_object(value)
+
+
 def _service(request: Request):
     svc = request.app.state.adaptive_service
     scope = getattr(request.state, "adaptive_context_id", None)
@@ -173,6 +185,14 @@ def clarify(request: Request, run_id: str, body: Clarification):
     svc = _service(request)
     _call(svc.get, run_id)
     return _call(svc.clarify, run_id, **body.model_dump())
+
+
+@router.post("/{run_id}/goal-revisions", status_code=202)
+def revise_goal(request: Request, run_id: str, body: GoalRevision):
+    svc = _service(request)
+    amendment = {"requirements": [item.model_dump() for item in body.requirements],
+                 "query_spec": body.query_spec}
+    return _call(svc.revise_goal, run_id, body.expected_revision, amendment)
 
 
 @router.post("/{run_id}/cancellation", status_code=202)

@@ -47,5 +47,7 @@
     "OPENAI_API_KEY= AVALAI_API_KEY= LLM_API_KEY= LLM_PLANNING_ENABLED=false .venv/bin/python -m pytest -q",
     "scripts.run_m0_baseline: rule_runner/legacy_runner/adaptive_runner",
     "scripts.run_m0_baseline: llm_runner on development split"
-  ]
+  ],
+  "dependency_lock_sha256": "45621876b1833cb14d386faa105fc2c428c97fc7198a5f6a64e49224e2c0adac",
+  "pyproject_sha256": "18b70b44d41609d095c00f1307f094e42abe09b36c061b836b41bcad30ccf4b1"
 }

@@ -63,7 +63,8 @@ def test_empty_filter_is_accepted_and_evidenced():
         produces="vector",
         metadata={"logical_op": "filter_attribute"},
     )
-    assessment = evaluate_output(node, {"features": fc([1])}, fc([]), {})
+    assessment = evaluate_output(node, {"features": fc([1]),
+                                        "where": {"field": "value", "op": "gt", "value": 10}}, fc([]), {})
     assert assessment["status"] == "passed"
     assert assessment["metrics"]["output_feature_count"] == 0
 

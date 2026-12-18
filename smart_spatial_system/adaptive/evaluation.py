@@ -110,6 +110,8 @@ def evaluate_inputs(node, kwargs: dict, goal: dict) -> dict:
 
 def evaluate_output(node, kwargs: dict, output: Any, goal: dict) -> dict:
     value = json_value(output)
+    if isinstance(value, dict) and isinstance(value.get("features"), list) and "type" not in value:
+        value = {"type": "FeatureCollection", **value}
     if isinstance(value, dict) and value.get("success") is False:
         return _result("rejected", ["plugin_reported_failure"])
     rows = features(value)
@@ -126,8 +128,20 @@ def evaluate_output(node, kwargs: dict, output: Any, goal: dict) -> dict:
             if not isinstance(row, dict) or row.get("type") != "Feature":
                 return _result("rejected", ["invalid_feature"], metrics)
         op = node.metadata.get("logical_op")
+        if op == "filter_attribute":
+            source = features(kwargs.get("features"))
+            where = kwargs.get("where")
+            if source is None or not isinstance(where, dict):
+                return _result("inconclusive", ["filter_inputs_unverifiable"], metrics)
+            if source is not None and isinstance(where, dict):
+                from .validators.filtering import validate_filter
+
+                assessment = validate_filter({"source": {"features": source},
+                                              "output": {"features": rows}, "where": where})
+                if assessment.outcome != "passed":
+                    return _result(assessment.outcome, assessment.issues, metrics)
         if op in DISTANCE_OPS:
-            distance_field = kwargs.get("distance_field") or "_nearest_distance"
+            distance_field = kwargs.get("distance_field") or ("_distance" if op == "distance_to" else "_nearest_distance")
             distances = [(r.get("properties") or {}).get(distance_field) for r in rows]
             numeric = [
                 d for d in distances if isinstance(d, (float, int)) and not isinstance(d, bool)
@@ -141,7 +155,64 @@ def evaluate_output(node, kwargs: dict, output: Any, goal: dict) -> dict:
                 return _result("rejected", ["distance_value_missing"], metrics)
             if numeric:
                 metrics.update(distance_min=min(numeric), distance_max=max(numeric))
+            if op in {"spatial_nearest", "nearest_neighbor", "filter_by_distance", "distance_to"}:
+                from .validators.distance import validate_distance
+
+                source = features(kwargs.get("source_features"))
+                target = features(kwargs.get("target_features"))
+                if source is None or target is None:
+                    return _result("inconclusive", ["distance_inputs_unverifiable"], metrics)
+                if source is not None and target is not None:
+                    if op == "distance_to" and kwargs.get("mode", "nearest") != "nearest":
+                        return _result("inconclusive", ["distance_mode_unverified"], metrics)
+                    assessment = validate_distance({
+                        "source": {"features": source}, "target": {"features": target},
+                        "output": {"features": rows}, "k": kwargs.get("k", 1),
+                        "max_distance": kwargs.get("max_distance", kwargs.get("max_distance_m")),
+                        "distance_field": distance_field,
+                    })
+                    if assessment.outcome != "passed":
+                        return _result(assessment.outcome, assessment.issues, metrics)
+        if op == "rank_features":
+            from .validators.ranking import validate_ranking
+
+            source = features(kwargs.get("features"))
+            if source is None:
+                return _result("inconclusive", ["ranking_input_unverifiable"], metrics)
+            if source is not None:
+                assessment = validate_ranking({
+                    "source": {"features": source}, "output": {"features": rows},
+                    "score_field": kwargs.get("score_field", "score"),
+                    "descending": kwargs.get("descending", True),
+                    "limit": kwargs.get("limit"), "missing_policy": "last",
+                })
+                if assessment.outcome != "passed":
+                    return _result(assessment.outcome, assessment.issues, metrics)
+        if op == "score_features":
+            from .validators.ranking import validate_scoring
+
+            source = features(kwargs.get("features"))
+            if source is None:
+                return _result("inconclusive", ["scoring_input_unverifiable"], metrics)
+            if source is not None:
+                spec = kwargs.get("scoring_spec") or {"factors": kwargs.get("factors")}
+                assessment = validate_scoring({"source": {"features": source},
+                                               "output": {"features": rows},
+                                               "scoring_spec": spec})
+                if assessment.outcome != "passed":
+                    return _result(assessment.outcome, assessment.issues, metrics)
+    if node.metadata.get("logical_op") not in {
+        "filter_attribute", "spatial_nearest", "nearest_neighbor", "distance_to",
+        "filter_by_distance", "score_features", "rank_features"
+    }:
+        return _result("inconclusive", ["semantic_validator_unavailable"], metrics)
     return _result(metrics=metrics)
+
+
+def canonical_feature(value):
+    import json
+
+    return json.dumps(json_value(value), sort_keys=True, ensure_ascii=False, allow_nan=False)
 
 
 def validate_goal_plan(goal: dict, spec) -> None:
@@ -175,7 +246,7 @@ def validate_goal_plan(goal: dict, spec) -> None:
             op.op == "filter_attribute" and op.params.get("where") == constraints["where"]
             for op in ancestors
         ):
-            raise ValueError("Goal predicate differs from planned predicate")
+            raise ValueError("goal predicate differs from planned predicate")
         if constraints.get("operation") and not any(
             op.op == constraints["operation"] for op in ancestors
         ):

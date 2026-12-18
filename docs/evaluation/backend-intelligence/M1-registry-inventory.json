@@ -1,0 +1,620 @@
+{
+  "module_count": 64,
+  "plugin_count": 64,
+  "capability_count": 102,
+  "skipped": [],
+  "capabilities": [
+    {
+      "capability": "aggregate_points_to_polygons",
+      "plugin_id": "vector_aggregation",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "aggregate_table",
+      "plugin_id": "vector_aggregation",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "aggregate_to_h3",
+      "plugin_id": "spatial_pattern_analysis",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "assess_scientific_requirements",
+      "plugin_id": "scientific_remote_sensing",
+      "output_kind": "json",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "buffer_vector_features",
+      "plugin_id": "buffer_analysis",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "build_chart",
+      "plugin_id": "chart_builder",
+      "output_kind": "json",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "build_connection_lines",
+      "plugin_id": "connection_lines",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "build_report",
+      "plugin_id": "report_builder",
+      "output_kind": "report",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "calculate_accessibility_2sfca",
+      "plugin_id": "network_accessibility",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "calculate_ahp_weights",
+      "plugin_id": "decision_analysis",
+      "output_kind": "json",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "calculate_area_perimeter",
+      "plugin_id": "area_perimeter_calc",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "calculate_attribute_statistics",
+      "plugin_id": "attribute_statistics",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "calculate_band_math",
+      "plugin_id": "band_math",
+      "output_kind": "raster",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "calculate_convex_hull",
+      "plugin_id": "vector_geometry_tools",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "calculate_distances",
+      "plugin_id": "distance_calculator",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "calculate_field",
+      "plugin_id": "field_calculator",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "calculate_focal_statistics",
+      "plugin_id": "raster_surface",
+      "output_kind": "raster",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "calculate_hillshade",
+      "plugin_id": "raster_surface",
+      "output_kind": "raster",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "calculate_hotspots",
+      "plugin_id": "spatial_pattern_analysis",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "calculate_kernel_density",
+      "plugin_id": "spatial_statistics",
+      "output_kind": "raster",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "calculate_ndvi",
+      "plugin_id": "ndvi_calculator",
+      "output_kind": "raster",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "calculate_od_cost_matrix",
+      "plugin_id": "network_accessibility",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "calculate_raster_statistics",
+      "plugin_id": "raster_statistics",
+      "output_kind": "json",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "calculate_scientific_index",
+      "plugin_id": "scientific_remote_sensing",
+      "output_kind": "raster",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "calculate_service_area",
+      "plugin_id": "network_routing",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "calculate_slope_aspect",
+      "plugin_id": "slope_aspect",
+      "output_kind": "json",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "calculate_spatial_autocorrelation",
+      "plugin_id": "spatial_pattern_analysis",
+      "output_kind": "json",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "calculate_spectral_index",
+      "plugin_id": "spectral_indices",
+      "output_kind": "raster",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "calculate_zonal_statistics",
+      "plugin_id": "zonal_statistics",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "check_topology",
+      "plugin_id": "vector_geometry_tools",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "classify_breaks",
+      "plugin_id": "attribute_prep",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "clip_features",
+      "plugin_id": "vector_overlay",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "clip_mask_raster",
+      "plugin_id": "raster_clip_mask",
+      "output_kind": "raster",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "cluster_features",
+      "plugin_id": "spatial_statistics",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "deduplicate_features",
+      "plugin_id": "attribute_prep",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "detect_outliers",
+      "plugin_id": "attribute_prep",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "detect_raster_change",
+      "plugin_id": "raster_surface",
+      "output_kind": "raster",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "display_vector_layer",
+      "plugin_id": "core_vector",
+      "output_kind": "map_layer",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "dissolve_features",
+      "plugin_id": "dissolve_aggregator",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "enrich_feature_properties",
+      "plugin_id": "feature_enrichment",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "enrich_real_estate_spatial_context",
+      "plugin_id": "real_estate_spatial_enrichment",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "enrich_risk",
+      "plugin_id": "risk_enrichment",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "erase_features",
+      "plugin_id": "vector_overlay",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "explode_multipart",
+      "plugin_id": "vector_geometry_tools",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "export_raster_copy",
+      "plugin_id": "data_writer_exporter",
+      "output_kind": "raster",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "export_raster_geotiff",
+      "plugin_id": "geo_exporter",
+      "output_kind": "file",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "export_table",
+      "plugin_id": "tabular_exporter",
+      "output_kind": "file",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "export_vector_file",
+      "plugin_id": "geo_exporter",
+      "output_kind": "file",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "export_vector_geojson",
+      "plugin_id": "data_writer_exporter",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "extract_centroids",
+      "plugin_id": "centroid_extractor",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "fetch_dem",
+      "plugin_id": "dem_fetcher",
+      "output_kind": "raster",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "fetch_osm_features",
+      "plugin_id": "osm_overpass_fetcher",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "fetch_postgis_layer",
+      "plugin_id": "postgis_connector",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "fetch_postgis_sql_layer",
+      "plugin_id": "postgis_connector",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "fetch_wfs_features",
+      "plugin_id": "wms_wfs_fetcher",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "fetch_wms_map",
+      "plugin_id": "wms_wfs_fetcher",
+      "output_kind": "raster",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "filter_features",
+      "plugin_id": "spatial_query_filter",
+      "output_kind": "vector",
+      "m1_semantic_gate": "filter"
+    },
+    {
+      "capability": "filter_points_in_polygon",
+      "plugin_id": "spatial_predicate",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "find_nearest_neighbors",
+      "plugin_id": "nearest_neighbor",
+      "output_kind": "vector",
+      "m1_semantic_gate": "distance"
+    },
+    {
+      "capability": "find_shortest_path",
+      "plugin_id": "network_routing",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "generate_contours",
+      "plugin_id": "raster_surface",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "generate_grid",
+      "plugin_id": "grid_generator",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "generate_ring_buffers",
+      "plugin_id": "ring_buffer_analysis",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "geocode_place",
+      "plugin_id": "geocoding_resolver",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "inspect_vector",
+      "plugin_id": "core_vector",
+      "output_kind": "json",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "interpolate_idw",
+      "plugin_id": "spatial_pattern_analysis",
+      "output_kind": "raster",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "intersect_features",
+      "plugin_id": "spatial_intersection",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "join_feature_properties",
+      "plugin_id": "feature_enrichment",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "load_csv_points",
+      "plugin_id": "csv_xy_loader",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "load_geojson_url",
+      "plugin_id": "geojson_url_loader",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "load_local_raster",
+      "plugin_id": "local_raster_loader",
+      "output_kind": "raster",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "load_local_vector",
+      "plugin_id": "local_vector_loader",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "map_schema",
+      "plugin_id": "attribute_prep",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "mosaic_rasters",
+      "plugin_id": "raster_tools",
+      "output_kind": "raster",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "ndvi_processor",
+      "plugin_id": "ndvi_enterprise_plugin",
+      "output_kind": "raster",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "normalize_persian_text",
+      "plugin_id": "attribute_prep",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "query_database_postgis",
+      "plugin_id": "postgis_connector",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "rank_features",
+      "plugin_id": "feature_scoring",
+      "output_kind": "vector",
+      "m1_semantic_gate": "ranking"
+    },
+    {
+      "capability": "rank_topsis",
+      "plugin_id": "decision_analysis",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "raster_to_points",
+      "plugin_id": "raster_surface",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "raster_to_vector",
+      "plugin_id": "raster_to_vector",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "reclassify_raster",
+      "plugin_id": "raster_reclassify",
+      "output_kind": "raster",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "render_pdf",
+      "plugin_id": "pdf_renderer",
+      "output_kind": "pdf",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "render_static_map",
+      "plugin_id": "static_map_renderer",
+      "output_kind": "json",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "repair_geometries",
+      "plugin_id": "geometry_validator",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "reproject_raster",
+      "plugin_id": "raster_tools",
+      "output_kind": "raster",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "reverse_geocode_point",
+      "plugin_id": "geocoding_resolver",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "sample_features",
+      "plugin_id": "attribute_prep",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "sample_raster_at_points",
+      "plugin_id": "raster_tools",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "score_features",
+      "plugin_id": "feature_scoring",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "score_real_estate_properties",
+      "plugin_id": "real_estate_scoring",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "search_stac",
+      "plugin_id": "stac_search",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "simplify_geometries",
+      "plugin_id": "vector_geometry_tools",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "spatial_join_features",
+      "plugin_id": "spatial_join",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "summarize_vector_layer",
+      "plugin_id": "core_vector",
+      "output_kind": "json",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "threshold_raster",
+      "plugin_id": "raster_threshold",
+      "output_kind": "raster",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "transform_vector_crs",
+      "plugin_id": "crs_transformer",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "union_features",
+      "plugin_id": "vector_overlay",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "validate_geometries",
+      "plugin_id": "geometry_validator",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "voronoi_thiessen",
+      "plugin_id": "vector_geometry_tools",
+      "output_kind": "vector",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "weighted_overlay",
+      "plugin_id": "raster_tools",
+      "output_kind": "raster",
+      "m1_semantic_gate": "not_certified_in_m1"
+    },
+    {
+      "capability": "write_postgis_layer",
+      "plugin_id": "postgis_writer",
+      "output_kind": "json",
+      "m1_semantic_gate": "not_certified_in_m1"
+    }
+  ]
+}

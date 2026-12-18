@@ -10,7 +10,7 @@
 
 **مشخصات:** [الزام‌ها و معیارهای پذیرش](../specs/2026-12-15-backend-spatial-intelligence-completion.fa.md)؛ جزئیات فایل، رابط و آزمون هر وظیفه در پنج سند `backend-intelligence/` برنامهٔ اصلی است.
 
-**وضعیت جاری:** M0 تکمیل و تأیید شد؛ [گزارش M0](../../evaluation/backend-intelligence/M0-report.fa.md) و [وضعیت تجمعی](../../evaluation/backend-intelligence/status.fa.md). مرحلهٔ بعد M1 است.
+**وضعیت جاری:** M0 و M1 تکمیل و تأیید شدند؛ [گزارش M0](../../evaluation/backend-intelligence/M0-report.fa.md)، [گزارش M1](../../evaluation/backend-intelligence/M1-report.fa.md) و [وضعیت تجمعی](../../evaluation/backend-intelligence/status.fa.md). مرحلهٔ بعد M2 است.
 
 ## قیود و وضعیت مبنا
 

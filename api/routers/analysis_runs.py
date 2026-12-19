@@ -64,6 +64,7 @@ class Submission(BaseModel):
     query: str = Field(min_length=1, max_length=20000)
     inputs: dict[str, Any]
     goal: GoalSubmission | None = None
+    conversation_id: str | None = Field(default=None, min_length=1, max_length=128, pattern=r"^[A-Za-z0-9_-]+$")
 
     @field_validator("goal")
     @classmethod
@@ -95,6 +96,21 @@ class Clarification(BaseModel):
     @classmethod
     def bounded_answer(cls, value):
         return _bounded_object(value)
+
+
+class ConversationPreferences(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    conversation_id: str = Field(min_length=1, max_length=128, pattern=r"^[A-Za-z0-9_-]+$")
+    preferences: dict[str, str] = Field(default_factory=dict)
+    opt_out: bool = False
+
+    @field_validator("preferences")
+    @classmethod
+    def bounded_preferences(cls, value):
+        allowed = {"preferred_unit", "preferred_language", "preferred_output_format"}
+        if set(value) - allowed or len(value) > 3 or any(not item or len(item) > 80 for item in value.values()):
+            raise ValueError("Invalid preferences")
+        return value
 
 
 class GoalRevision(BaseModel):
@@ -134,7 +150,8 @@ def submit(
     body: Submission,
     idempotency_key: str | None = Header(default=None, max_length=200),
 ):
-    options = {"query": body.query, "inputs": body.inputs, "idempotency_key": idempotency_key}
+    options = {"query": body.query, "inputs": body.inputs, "idempotency_key": idempotency_key,
+               "conversation_id": body.conversation_id}
     if body.goal is not None:
         options["goal"] = _bounded_object(body.goal.model_dump())
     return _call(_service(request).submit, **options)
@@ -200,3 +217,21 @@ def cancel(request: Request, run_id: str):
     svc = _service(request)
     _call(svc.get, run_id)
     return _call(svc.cancel, run_id)
+
+
+@router.put("/conversations/preferences")
+def save_preferences(request: Request, body: ConversationPreferences):
+    svc = _service(request)
+    return _call(svc.save_preferences, body.conversation_id, body.preferences, opt_out=body.opt_out) or {"saved": not body.opt_out}
+
+
+@router.get("/conversations/{conversation_id}/preferences")
+def get_preferences(request: Request, conversation_id: str):
+    svc = _service(request)
+    return _call(svc.get_preferences, conversation_id)
+
+
+@router.delete("/conversations/{conversation_id}/preferences")
+def delete_preferences(request: Request, conversation_id: str):
+    svc = _service(request)
+    return {"deleted": _call(svc.delete_preferences, conversation_id)}

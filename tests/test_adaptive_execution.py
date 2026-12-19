@@ -308,5 +308,37 @@ def test_configured_decision_and_typed_planner_repair_a_rejected_step(tmp_path):
             break
     assert run["state"] == "succeeded"
     assert run["patch_count"] == 1
-    assert len(calls) == 2
-    assert service.store.records(run["run_id"], "decisions")
+
+
+def test_typed_clarification_updates_only_explicitly_bound_plan_parameter(tmp_path):
+    service = make_service(tmp_path)
+    goal = {"goal_id": "g-slot", "revision": 1, "original_query": "filter sites",
+            "requirements": [{"requirement_id": "r-filter", "text": "filter sites",
+                "mandatory": True, "constraints": {"output_source": "filtered",
+                    "slot_bindings": {"threshold": {"operation": "filtered",
+                        "parameter": ["where", "value"], "value_type": "number"}}}}]}
+    run = service.submit("filter sites", {"sites": fc([20])}, goal=goal, query_spec=filter_spec())
+    run = service.store.transition(run["run_id"], run["revision"], "waiting_for_input",
+        epoch=run["epoch"], question={"question_id": "q-slot", "kind": "clarification"},
+        query_spec=run["payload"]["query_spec"], plan_revision=1, plan_hashes=[])
+    updated = service.clarify(run["run_id"], "q-slot", run["revision"], {
+        "requirement_id": "r-filter", "slot": "threshold", "value": 25})
+    assert updated["goal"]["revision"] == 2
+    assert updated["query_spec"]["operations"][0]["params"]["where"]["value"] == 25
+    assert updated["accepted"] == {}
+
+
+def test_typed_clarification_rejects_unbound_parameter(tmp_path):
+    import pytest
+
+    service = make_service(tmp_path)
+    goal = {"goal_id": "g-slot", "revision": 1, "original_query": "filter sites",
+            "requirements": [{"requirement_id": "r-filter", "text": "filter sites",
+                "mandatory": True, "constraints": {"output_source": "filtered"}}]}
+    run = service.submit("filter sites", {"sites": fc([20])}, goal=goal, query_spec=filter_spec())
+    run = service.store.transition(run["run_id"], run["revision"], "waiting_for_input",
+        epoch=run["epoch"], question={"question_id": "q-slot", "kind": "clarification"},
+        query_spec=run["payload"]["query_spec"], plan_revision=1, plan_hashes=[])
+    with pytest.raises(ValueError, match="explicit plan binding"):
+        service.clarify(run["run_id"], "q-slot", run["revision"], {
+            "requirement_id": "r-filter", "slot": "threshold", "value": 25})

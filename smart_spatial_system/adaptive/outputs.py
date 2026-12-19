@@ -104,6 +104,30 @@ def compose_result(run, outputs, manifests, observations):
     }
     if public["reports"]:
         result["report"] = public["reports"][0]["data"]
+    from .reporting import compose_grounded_result
+
+    claims = []
+    for artifact in artifacts:
+        value = outputs[artifact["source_node"]]
+        accepted_item = run["accepted"][artifact["source_node"]]
+        if (isinstance(value, dict) and value.get("type") == "FeatureCollection"
+                and accepted_item.get("assessment_ref")):
+            claims.append({
+                "text": f"{len(value.get('features', []))} accepted features",
+                "value": len(value.get("features", [])),
+                "unit": "features",
+                "evidence_ref": artifact["id"],
+                "assessment_ref": accepted_item["assessment_ref"],
+                "assessment": "passed",
+            })
+    grounded = compose_grounded_result(
+        run_id=run["run_id"], claims=claims, unknowns=[key for key, state in coverage.items() if state != "satisfied"],
+        artifacts=[artifact["id"] for artifact in artifacts],
+        assessments=[accepted.get("assessment_ref") for accepted in run.get("accepted", {}).values()
+                     if accepted.get("assessment_ref")],
+    )
+    result["claims"] = grounded["claims"]
+    result["unknowns"] = grounded["unknowns"]
     return assemble_response(source="adaptive", raw=result, request_id=run["run_id"])
 
 

@@ -224,7 +224,8 @@ def validate_goal_plan(goal: dict, spec) -> None:
     ):
         raise ValueError("Goal measurement method mismatch")
     outputs = {out.source for out in spec.outputs}
-    known = {"output_source", "output_kind", "where", "fields", "operation"}
+    known = {"output_source", "output_kind", "where", "fields", "operation",
+             "slot_bindings", "clarified_slots"}
     for requirement in goal.get("requirements", []):
         constraints = requirement.get("constraints") or {}
         if set(constraints) - known:

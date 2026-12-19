@@ -177,8 +177,24 @@ class AdaptiveRunService:
             raise ValueError("dataset registry scope must match run context")
         self.decision_provider = decision_provider
         self.planning_provider = planning_provider
+        from .conversation_store import ScopedConversationStore
+
+        self.conversation_memory = ScopedConversationStore(
+            str(store.path) + ".conversation-memory.sqlite"
+        )
         self._owner = "adaptive:" + context_id
         self._lock_path = Path(str(store.path) + ".adaptive-runner.lock")
+
+    def save_preferences(self, conversation_id, preferences, *, opt_out=False):
+        self.conversation_memory.save(
+            self.context_id, conversation_id, preferences, opt_out=opt_out
+        )
+
+    def get_preferences(self, conversation_id):
+        return self.conversation_memory.load_context(self.context_id, conversation_id)
+
+    def delete_preferences(self, conversation_id):
+        return self.conversation_memory.delete(self.context_id, conversation_id)
 
     @contextmanager
     def _runner_lock(self):
@@ -193,7 +209,7 @@ class AdaptiveRunService:
             finally:
                 fcntl.flock(stream, fcntl.LOCK_UN)
 
-    def submit(self, query, inputs, goal=None, query_spec=None, idempotency_key=None):
+    def submit(self, query, inputs, goal=None, query_spec=None, idempotency_key=None, conversation_id=None):
         supplied_spec = query_spec is not None
         if not isinstance(query, str) or not query.strip() or not isinstance(inputs, dict):
             raise ValueError("A query and named vector inputs are required")
@@ -214,6 +230,7 @@ class AdaptiveRunService:
                 "inputs": inputs,
                 "goal": _plain(goal),
                 "query_spec": _plain(query_spec),
+                "conversation_id": conversation_id,
             }
         )
         manifest = self.artifacts.put(inputs)
@@ -282,6 +299,7 @@ class AdaptiveRunService:
             "goal_origin": "user" if goal is not None else ("interpreted_text" if normalized_goal.get("problem_contract") else "structured_query_spec"),
             "query_spec": spec,
             "policy": _plain(self.policy),
+            "conversation_id": conversation_id,
         }
         run = self.store.create_run(payload, idempotency_key=idempotency_key)
         return run
@@ -1014,7 +1032,26 @@ class AdaptiveRunService:
         )
 
     def _reject(self, run, node, assessment, stage):
+        from .repair import assess_patch
+
         observation_id = str(uuid.uuid4())
+        previous = [
+            item for item in self.store.records(run["run_id"], "observations")
+            if item.get("step_id") == node.id
+            and item.get("plan_revision") == run.get("plan_revision")
+        ]
+        issue = assessment.get("reason_codes", ["unknown_issue"])[0]
+        no_progress = False
+        if previous and run.get("patch_count", 0) > 0:
+            old_assessment = previous[-1].get("assessment", {})
+            old_issue = (old_assessment.get("reason_codes") or ["unknown_issue"])[0]
+            patch_assessment = assess_patch(
+                {"goal_revision": self._current_goal(run)["revision"]},
+                {"issues": [old_issue]},
+                {"goal_revision": self._current_goal(run)["revision"], "issues": [issue]},
+                {"issue_classes": [issue]},
+            )
+            no_progress = patch_assessment.action == "STOP"
         records = [
             ("assessments", observation_id, assessment),
             (
@@ -1058,11 +1095,11 @@ class AdaptiveRunService:
         return self.store.commit_step(
             run["run_id"],
             run["revision"],
-            "waiting_for_input",
+            "blocked" if no_progress else "waiting_for_input",
             epoch=run["epoch"],
             records=records,
             probe_count=probe_count,
-            reason=assessment["reason_codes"][0],
+            reason="no_issue_progress" if no_progress else issue,
             rejected_step=node.id,
             question={"question_id": observation_id, "kind": "repair_plan"},
         )
@@ -1176,6 +1213,76 @@ class AdaptiveRunService:
         if (run.get("question") or {}).get("question_id") != question_id:
             raise ConflictError("Unknown clarification question")
         self._check_payload(answer)
+        if isinstance(answer, dict) and "slot" in answer:
+            from .dialogue import apply_answer, build_question
+
+            requirement_id = answer.get("requirement_id")
+            goal = _plain(self._current_goal(run))
+            requirement = next((item for item in goal["requirements"]
+                                if item["requirement_id"] == requirement_id), None)
+            if requirement is None or not isinstance(answer["slot"], str):
+                raise ValueError("Clarification target is invalid")
+            constraints = dict(requirement.get("constraints") or {})
+            problem = {"goal_id": goal["goal_id"], "revision": goal["revision"],
+                       "slots": constraints}
+            question = build_question({"slot": answer["slot"],
+                                       "requirement_id": requirement_id}, problem)
+            amended = apply_answer(question, expected_revision,
+                                   {"value": answer.get("value"), "unit": answer.get("unit")},
+                                   problem)
+            requirement["constraints"] = dict(constraints)
+            requirement["constraints"].setdefault("clarified_slots", {})[answer["slot"]] = answer["value"]
+            goal["revision"] = amended["revision"]
+            if run.get("query_spec") is None:
+                raise ValueError("Structured slot answer requires an existing plan")
+            raw_spec = json.loads(canonical(run["query_spec"]))
+            slot = answer["slot"]
+            binding = (requirement.get("constraints") or {}).get("slot_bindings", {}).get(slot)
+            if not isinstance(binding, dict) or set(binding) != {"operation", "parameter", "value_type"}:
+                raise ValueError("Clarified slot has no explicit plan binding; provide a revised plan")
+            operations = [op for op in raw_spec.get("operations", [])
+                          if op.get("output") == binding["operation"]]
+            if len(operations) != 1:
+                raise ValueError("Clarification operation binding is ambiguous")
+            params = operations[0].get("params", {})
+            path = binding["parameter"]
+            if isinstance(path, str):
+                path = [path]
+            if not isinstance(path, list) or not path or any(not isinstance(part, str) for part in path):
+                raise ValueError("Clarification parameter binding is invalid")
+            target = params
+            for part in path[:-1]:
+                if part not in target or not isinstance(target[part], dict):
+                    raise ValueError("Clarification parameter binding is missing")
+                target = target[part]
+            parameter = path[-1]
+            if parameter not in target:
+                raise ValueError("Clarification parameter binding is missing")
+            expected_type = binding["value_type"]
+            value = answer["value"]
+            if ((expected_type == "number" and (isinstance(value, bool) or not isinstance(value, (int, float))))
+                    or (expected_type == "string" and not isinstance(value, str))):
+                raise ValueError("Clarification value type does not match binding")
+            target[parameter] = value
+            spec, plan = self._compile(raw_spec)
+            validate_goal_plan(goal, spec)
+            revision = run.get("plan_revision", 1) + 1
+            data = query_spec_to_dict(spec)
+            return self.store.commit_step(
+                run_id, run["revision"], "running", epoch=run["epoch"],
+                records=[("goals", str(goal["revision"]), goal),
+                         ("clarifications", question_id,
+                          {"requirement_id": requirement_id, "slot": answer["slot"],
+                           "value": answer["value"], "goal_revision": goal["revision"]}),
+                         ("plans", str(revision), {"plan_revision": revision,
+                          "query_spec": data, "hash": fingerprint(data),
+                          "parent": run.get("plan_revision")})],
+                goal=goal, query_spec=data, plan_revision=revision, accepted={},
+                runtime_versions=self._runtime_versions(plan),
+                plan_hashes=[*run.get("plan_hashes", []), fingerprint(data)],
+                question=None, reason=None,
+                coverage={item["requirement_id"]: "unmet" for item in goal["requirements"]},
+            )
         if isinstance(answer, dict) and isinstance(answer.get("text"), str):
             candidate, question = resolve_intent(
                 answer["text"], self.artifacts.get(run["payload"]["inputs"])
@@ -1283,6 +1390,8 @@ class AdaptiveRunService:
 
     def _auto_repair(self, run):
         from .contracts import PlanPatch
+        from .decision_policy import choose_next_action
+        from .evidence import build_evidence, provider_projection
         from .providers import DecisionRequest
 
         question = run.get("question") or {}
@@ -1291,11 +1400,52 @@ class AdaptiveRunService:
             return run
         if run.get("patch_count", 0) >= self.policy.max_patches:
             return self._transition(run, "blocked", reason="patch_budget_exhausted")
-        evidence = {
-            "observation_id": observation_id,
-            "reason_codes": [run.get("reason")],
-            "step_id": run.get("rejected_step"),
-        }
+        assessments = self.store.records(run["run_id"], "assessments")
+        packet = build_evidence(
+            run={**run, "observation_id": observation_id,
+                 "goal_revision": self._current_goal(run)["revision"]},
+            assessments=assessments[-20:],
+            profiles=self.data_context.profile(self.artifacts.get(run["payload"]["inputs"])).get("layers", []),
+            affected_requirements=[item["requirement_id"] for item in self._current_goal(run)["requirements"]],
+        )
+        evidence = provider_projection(packet)
+        evidence["observation_id"] = observation_id
+        evidence["step_id"] = run.get("rejected_step")
+        observations = self.store.records(run["run_id"], "observations")
+        current_observation = next((item for item in reversed(observations)
+                                    if item.get("observation_id") == observation_id), None)
+        current_assessment = (current_observation or {}).get("assessment")
+        policy_input = dict(current_assessment or {})
+        if not policy_input:
+            policy_input = {"status": "rejected", "reason_codes": [run.get("reason") or "evidence_missing"]}
+        if run.get("reason") == "coverage_unknown":
+            policy_input["status"] = "unknown"
+            policy_input.setdefault("reason_codes", []).append("coverage_unknown")
+        policy_decision = choose_next_action(
+            policy_input,
+            allow_partial=self.policy.allow_partial,
+        )
+        deterministic_id = str(uuid.uuid4())
+        run = self.store.commit_step(
+            run["run_id"], run["revision"], run["state"], epoch=run["epoch"],
+            records=[("decisions", deterministic_id, {
+                "action": policy_decision.action, "provider": policy_decision.provider,
+                "rationale": policy_decision.rationale, "evidence_ref": observation_id,
+                "goal_revision": self._current_goal(run)["revision"],
+                "plan_revision": run.get("plan_revision"),
+            })],
+        )
+        if policy_decision.action == "STOP":
+            return self._transition(run, "blocked", reason=policy_decision.rationale)
+        if policy_decision.action == "ASK_USER":
+            return self._transition(run, "waiting_for_input", reason=policy_decision.rationale,
+                                    question={"question_id": observation_id,
+                                              "kind": "clarification",
+                                              "evidence_ref": observation_id})
+        if policy_decision.action == "PARTIAL":
+            if not self.policy.allow_partial:
+                return self._transition(run, "blocked", reason="partial_not_allowed")
+            return self._transition(run, "partially_succeeded", reason=policy_decision.rationale)
         context = {
             "input_layers": self.data_context.profile(self.artifacts.get(run["payload"]["inputs"]))[
                 "layers"
@@ -1308,6 +1458,8 @@ class AdaptiveRunService:
             "goal_revision": self._current_goal(run)["revision"],
             "available_inputs": sorted(self.artifacts.get(run["payload"]["inputs"])),
             "allowed_capabilities": sorted(ALLOWED_OPS),
+            "preferences": self.get_preferences(run["payload"]["conversation_id"])
+            if run.get("payload", {}).get("conversation_id") else {},
         }
         try:
             run = self._reserve_model(run, {"context": context, "evidence": evidence})
@@ -1327,6 +1479,11 @@ class AdaptiveRunService:
                 return self._transition(current, "cancelled", reason="cancelled_after_decision")
             if time.time() - run.get("submitted_at", time.time()) > self.policy.deadline_seconds:
                 return self._transition(current, "blocked", reason="deadline_exceeded")
+            model_action = {"PATCH_PLAN": "PATCH", "ASK_USER": "ASK_USER"}.get(decision.selected)
+            model_policy = choose_next_action(
+                {"status": "needs_decision", "reason_codes": [policy_decision.rationale]},
+                allow_partial=self.policy.allow_partial, model_suggestion=model_action,
+            )
             run = self.store.commit_step(
                 run["run_id"],
                 run["revision"],
@@ -1337,7 +1494,12 @@ class AdaptiveRunService:
             )
             if not decision.can_act(observation_id=observation_id, hard_checks_passed=True):
                 return run
-            if decision.selected != "PATCH_PLAN":
+            if model_policy.action == "ASK_USER":
+                return self._transition(run, "waiting_for_input", reason="model_requested_clarification",
+                                        question={"question_id": observation_id,
+                                                  "kind": "clarification",
+                                                  "evidence_ref": observation_id})
+            if model_policy.action != "PATCH":
                 return run
             run = self._reserve_model(
                 run, {"context": context, "evidence": evidence, "goal": self._current_goal(run)}

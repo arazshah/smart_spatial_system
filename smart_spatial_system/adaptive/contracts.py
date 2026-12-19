@@ -116,6 +116,7 @@ class DecisionRecord:
     provider: str = "deterministic"
     model_version: str = ""
     probabilities: Mapping[str, float] = field(default_factory=dict)
+    rationale: str = ""
 
     def __post_init__(self):
         object.__setattr__(self, "probabilities", freeze(self.probabilities))

@@ -18,6 +18,15 @@ class FakeAdaptive:
     def result(self, run_id):
         raise ValueError("Run is not terminal")
 
+    def save_preferences(self, conversation_id, preferences, *, opt_out=False):
+        self.saved = (conversation_id, preferences, opt_out)
+
+    def get_preferences(self, conversation_id):
+        return {"preferred_unit": "hectare"} if conversation_id == "c1" else {}
+
+    def delete_preferences(self, conversation_id):
+        return int(conversation_id == "c1")
+
 
 def test_adaptive_routes_disabled_by_default():
     app = create_app(service=object())
@@ -74,6 +83,23 @@ def test_adaptive_authorization_denies_before_submission():
     assert (
         TestClient(app).post("/analysis-runs", json={"query": "x", "inputs": {}}).status_code == 403
     )
+
+
+def test_scoped_conversation_preferences_api():
+    async def access(request: Request):
+        request.state.adaptive_context_id = "private"
+
+    service = FakeAdaptive()
+    client = TestClient(create_app(service=object(), adaptive_service=service,
+        adaptive_access_dependency=access))
+    saved = client.put("/analysis-runs/conversations/preferences", json={
+        "conversation_id": "c1", "preferences": {"preferred_unit": "hectare"}})
+    assert saved.status_code == 200
+    assert service.saved == ("c1", {"preferred_unit": "hectare"}, False)
+    assert client.get("/analysis-runs/conversations/c1/preferences").json() == {"preferred_unit": "hectare"}
+    assert client.delete("/analysis-runs/conversations/c1/preferences").json() == {"deleted": 1}
+    assert client.put("/analysis-runs/conversations/preferences", json={
+        "conversation_id": "c1", "preferences": {"api_key": "secret"}}).status_code == 422
 
 
 def test_adaptive_operations_have_explicit_policy_hints():

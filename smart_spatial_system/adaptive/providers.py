@@ -363,6 +363,11 @@ _SAFE_SCALARS = frozenset(
 _SAFE_LISTS = frozenset(
     {"available_inputs", "allowed_capabilities", "available_operations", "reason_codes"}
 )
+_SAFE_METRICS = frozenset({
+    "feature_count", "missing_count", "null_count", "invalid_count", "valid_count",
+    "duplicate_count", "input_feature_count", "output_feature_count", "unmatched_count",
+    "precision", "coverage_fraction", "extent_area", "geometry_count", "batch_count",
+})
 
 
 def safe_provider_context(value: Mapping[str, Any], *, _depth: int = 0) -> dict:
@@ -384,7 +389,23 @@ def safe_provider_context(value: Mapping[str, Any], *, _depth: int = 0) -> dict:
         elif key == "current_plan":
             result[key] = safe_plan_metadata(item)
         elif key == "metrics":
+            if not isinstance(item, Mapping) or set(item) - _SAFE_METRICS:
+                raise ValueError("Unknown provider metric")
             result[key] = safe_provider_context(item, _depth=_depth + 1)
+        elif key == "affected_requirements":
+            if not isinstance(item, (list, tuple)) or len(item) > 100 or any(
+                not isinstance(v, str) or not v.replace("_", "").replace("-", "").isalnum()
+                for v in item
+            ):
+                raise ValueError("Invalid affected requirement identifiers")
+            result[key] = list(item)
+        elif key == "preferences":
+            allowed = {"preferred_unit", "preferred_language", "preferred_output_format"}
+            if not isinstance(item, Mapping) or set(item) - allowed or any(
+                not isinstance(v, str) or not v or len(v) > 80 for v in item.values()
+            ):
+                raise ValueError("Invalid preferences")
+            result[key] = dict(item)
         elif key in _SAFE_LISTS:
             if not isinstance(item, (list, tuple)) or len(item) > 100:
                 raise ValueError("Invalid metadata list")
@@ -396,7 +417,7 @@ def safe_provider_context(value: Mapping[str, Any], *, _depth: int = 0) -> dict:
             ):
                 raise ValueError("Invalid metadata identifier")
             result[key] = list(item)
-        elif key in _SAFE_SCALARS:
+        elif key in _SAFE_SCALARS or key in _SAFE_METRICS:
             if item is not None and not isinstance(item, (str, int, float, bool)):
                 raise ValueError("Invalid metadata scalar")
             if isinstance(item, str) and len(item) > 120:

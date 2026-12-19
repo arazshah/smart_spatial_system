@@ -226,3 +226,16 @@ class StepExecutionPort:
             result.error,
             result.structured_error,
         )
+
+    @staticmethod
+    def iter_dataset_batches(reference, *, dataset_registry, batch_size=128):
+        """Yield integrity-checked FeatureCollections without loading a snapshot whole."""
+        ref = dataset_registry.resolve_dataset(reference)
+        cursor = 0
+        while cursor < ref.count:
+            batch = dataset_registry.read_batch(ref, cursor=cursor, limit=batch_size)
+            yield {"type": "FeatureCollection", "features": list(batch.features),
+                   "metadata": dataset_registry.metadata(ref)}
+            if batch.next_cursor is None:
+                break
+            cursor = batch.next_cursor

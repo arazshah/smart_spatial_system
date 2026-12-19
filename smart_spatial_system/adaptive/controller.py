@@ -1,7 +1,7 @@
 """Bounded, durable product control around the existing spatial DAG runtime.
 
-No network/SQL/code generation is executed here. The first rollout accepts
-materialized vector inputs and certified pure vector operations only.
+No network/SQL/code generation is executed here. Bounded dataset references
+are executed only by operations with an explicit streaming-safe contract.
 """
 
 from __future__ import annotations
@@ -32,7 +32,14 @@ from .evaluation import (
     goal_coverage,
     validate_goal_plan,
 )
-from .execution import PrivateArtifactStore, StepExecutionPort, canonical, fingerprint, json_value
+from .execution import (
+    PrivateArtifactStore,
+    StepExecutionPort,
+    StepOutcome,
+    canonical,
+    fingerprint,
+    json_value,
+)
 from .goals import resolve_intent
 from .intent import interpret_request
 from .store import ConflictError
@@ -165,6 +172,9 @@ class AdaptiveRunService:
         from .context import DataContextService
 
         self.data_context = data_context or DataContextService()
+        dataset_registry = getattr(self.data_context, "dataset_registry", None)
+        if dataset_registry is not None and dataset_registry.scope != context_id:
+            raise ValueError("dataset registry scope must match run context")
         self.decision_provider = decision_provider
         self.planning_provider = planning_provider
         self._owner = "adaptive:" + context_id
@@ -188,13 +198,14 @@ class AdaptiveRunService:
         if not isinstance(query, str) or not query.strip() or not isinstance(inputs, dict):
             raise ValueError("A query and named vector inputs are required")
         if self.data_context is not None:
-            inputs = self.data_context.resolve(inputs)
+            inputs = self.data_context.prepare(inputs)
         for name, value in inputs.items():
             if (
                 not isinstance(name, str)
                 or not name
                 or name.startswith("$")
-                or features(value) is None
+                or (features(value) is None and not (
+                    isinstance(value, dict) and set(value) == {"dataset_ref"}))
             ):
                 raise ValueError("Only named, materialized vector inputs are supported")
         self._check_payload(
@@ -514,6 +525,208 @@ class AdaptiveRunService:
                 return run
             return self._step(run)
 
+    def _execute_dataset_filter_batches(self, node, inputs, state, dataset_name, ref, registry,
+                                        goal, first_batch, deadline_at):
+        output_features = []
+        batch_assessments = []
+        input_count = output_count = output_bytes = batch_count = 0
+        metadata = registry.metadata(ref)
+        cursor = 0
+        while cursor < ref.count:
+            if time.time() >= deadline_at:
+                return (StepOutcome(False, None, [], "dataset step deadline exceeded"),
+                        {"status": "rejected", "reason_codes": ["dataset_step_deadline_exceeded"],
+                         "metrics": {"batch_count": batch_count}})
+            if batch_count >= 256:
+                return (StepOutcome(False, None, [], "dataset step batch budget exceeded"),
+                        {"status": "rejected", "reason_codes": ["dataset_step_budget_exceeded"],
+                         "metrics": {"batch_count": batch_count}})
+            batch = first_batch if cursor == 0 else registry.read_batch(ref, cursor=cursor, limit=256)
+            batch_fc = {"type": "FeatureCollection", "features": list(batch.features), "metadata": metadata}
+            batch_inputs = dict(inputs)
+            batch_inputs[dataset_name] = batch_fc
+            kwargs = self.port.arguments(node, initial_inputs=batch_inputs, state=state)
+            input_assessment = evaluate_inputs(node, kwargs, goal)
+            if input_assessment["status"] != "passed":
+                return (StepOutcome(False, None, [], "batch input rejected"), input_assessment)
+            outcome = self.port.execute(node, initial_inputs=batch_inputs, state=state)
+            if not outcome.success:
+                return (outcome, {"status": "rejected", "reason_codes": ["capability_execution_failed"],
+                                  "metrics": {"batch_count": batch_count}})
+            assessment = evaluate_output(node, kwargs, outcome.output, goal)
+            batch_assessments.append(assessment)
+            if assessment["status"] != "passed":
+                return (StepOutcome(False, None, outcome.trace, "batch output rejected"), assessment)
+            normalized = json_value(outcome.output)
+            features = normalized.get("features") if isinstance(normalized, dict) else None
+            if not isinstance(features, list):
+                return (StepOutcome(False, None, outcome.trace, "batch output is not a FeatureCollection"),
+                        {"status": "rejected", "reason_codes": ["invalid_batch_output"], "metrics": {}})
+            size = len(canonical(features))
+            if output_bytes + size > 64_000_000:
+                return (StepOutcome(False, None, outcome.trace, "dataset output byte budget exceeded"),
+                        {"status": "rejected", "reason_codes": ["dataset_output_budget_exceeded"],
+                         "metrics": {"output_bytes": output_bytes}})
+            output_bytes += size
+            output_features.extend(features)
+            input_count += len(batch.features)
+            output_count += len(features)
+            batch_count += 1
+            cursor = batch.next_cursor if batch.next_cursor is not None else ref.count
+        aggregate = {"status": "passed", "reason_codes": [], "metrics": {
+            "batch_count": batch_count, "input_feature_count": input_count,
+            "output_feature_count": output_count, "output_bytes": output_bytes,
+            "batch_assessments": [item.get("metrics", {}) for item in batch_assessments]}}
+        return StepOutcome(True, {"type": "FeatureCollection", "features": output_features,
+                                  "metadata": metadata}, [], None), aggregate
+
+    def _assess_requested_method(self, run, node, inputs):
+        spec = _spec(run["query_spec"])
+        logical_output = node.metadata.get("logical_output") or node.id
+        operation = next((item for item in spec.operations if item.output == logical_output), None)
+        if operation is None or operation.op not in {
+            "spatial_nearest", "distance", "direct_distance", "geodesic_distance",
+            "network_distance", "travel_time",
+        }:
+            return None
+        goal = self._current_goal(run)
+        measurement = goal.get("measurement") or {}
+        requested = measurement.get("method")
+        if operation.params.get("method") and not requested:
+            return {"status": "unknown", "reason_codes": ["method_not_bound_to_goal"], "metrics": {}}
+        if not requested:
+            return {"status": "unknown", "reason_codes": ["method_selection_required"], "metrics": {}}
+        aliases = {"planar": "direct_distance", "direct": "direct_distance",
+                   "walking": "travel_time", "driving": "travel_time"}
+        requested = aliases.get(str(requested).lower(), str(requested).lower())
+        declared_method = operation.params.get("method")
+        if declared_method:
+            declared_method = aliases.get(str(declared_method).lower(), str(declared_method).lower())
+            if declared_method != requested:
+                return {"status": "unknown", "reason_codes": ["method_spec_conflict"], "metrics": {}}
+        compatible_methods = {
+            "spatial_nearest": {"direct_distance", "geodesic_distance"},
+            "distance": {"direct_distance", "geodesic_distance"},
+            "direct_distance": {"direct_distance"},
+            "geodesic_distance": {"geodesic_distance"},
+            "network_distance": {"network_distance"},
+            "travel_time": {"travel_time"},
+        }
+        if requested not in compatible_methods.get(operation.op, set()):
+            return {"status": "infeasible", "reason_codes": ["method_operation_mismatch"], "metrics": {}}
+        from .feasibility import assess_feasibility
+        from .methods import distance_method_catalog
+
+        catalog = distance_method_catalog()
+        contract = next((item for item in catalog if item.id == requested), None)
+        if contract is None:
+            return {"status": "unknown", "reason_codes": ["method_contract_unknown"], "metrics": {}}
+        if not contract.execution_supported:
+            return {"status": "unknown", "reason_codes": ["method_executor_unavailable"],
+                    "metrics": {"method_id": contract.id}}
+        if contract.crs_kind == "network":
+            return {"status": "unknown", "reason_codes": ["network_topology_not_assessed"], "metrics": {}}
+        registry = getattr(self.data_context, "dataset_registry", None)
+        if registry is None:
+            return {"status": "unknown", "reason_codes": ["method_profile_unavailable"], "metrics": {}}
+        from .profiling import profile_dataset
+
+        profiles, extents, crss, crs_by_input = [], [], set(), {}
+        for name, value in inputs.items():
+            ref = (registry.resolve_dataset(value["dataset_ref"])
+                   if isinstance(value, dict) and set(value) == {"dataset_ref"}
+                   else registry.latest(name))
+            profile = profile_dataset(ref, registry, {"mode": "exact"})
+            profiles.append({"geometry_types": list(profile.geometry_types), "crs": profile.crs,
+                             "feature_count": profile.total_count})
+            crs_by_input[name] = profile.crs
+            if profile.extent:
+                extents.append(profile.extent)
+            if profile.crs:
+                crss.add(profile.crs)
+        extent = ((min(item[0] for item in extents), min(item[1] for item in extents),
+                   max(item[2] for item in extents), max(item[3] for item in extents)) if extents else None)
+        if len(crss) > 1:
+            return {"status": "unknown", "reason_codes": ["input_crs_mismatch"], "metrics": {}}
+        if contract.crs_kind in {"projected", "geographic"}:
+            role_crss = []
+            for role in ("source", "target"):
+                input_name = operation.inputs.get(role)
+                if isinstance(input_name, str) and input_name.startswith("$inputs."):
+                    input_name = input_name.removeprefix("$inputs.")
+                role_crs = crs_by_input.get(input_name)
+                if not role_crs:
+                    return {"status": "unknown", "reason_codes": ["input_crs_unknown"], "metrics": {}}
+                role_crss.append(role_crs)
+            if role_crss[0] != role_crss[1]:
+                return {"status": "unknown", "reason_codes": ["input_crs_mismatch"], "metrics": {}}
+        for crs_param, input_role in (("source_crs", "source"), ("target_crs", "target")):
+            declared_crs = operation.params.get(crs_param)
+            input_name = operation.inputs.get(input_role)
+            actual_input_crs = crs_by_input.get(input_name)
+            if declared_crs and (not actual_input_crs or str(declared_crs) != actual_input_crs):
+                return {"status": "unknown", "reason_codes": ["execution_crs_mismatch"], "metrics": {}}
+        result = assess_feasibility({"operation": contract.operation, "extent": extent,
+                                     "crs": next(iter(crss), None),
+                                     "network_available": False},
+                                    profiles, [contract])
+        return {"status": "passed" if result.status == "feasible" else result.status,
+                "reason_codes": list(result.reasons), "metrics": {"method_id": contract.id}}
+
+    def _assess_requested_time(self, run, inputs):
+        measurement = self._current_goal(run).get("measurement") or {}
+        if not measurement.get("requires_current"):
+            return None
+        from datetime import datetime
+
+        from .provenance import assess_temporal_compatibility, provenance_from_wire
+
+        try:
+            as_of = datetime.fromisoformat(str(measurement.get("as_of", "")).replace("Z", "+00:00"))
+        except ValueError:
+            return {"status": "unknown", "reason_codes": ["requested_time_unknown"], "metrics": {}}
+        registry = getattr(self.data_context, "dataset_registry", None)
+        if registry is None:
+            return {"status": "unknown", "reason_codes": ["dataset_provenance_unavailable"], "metrics": {}}
+        for name, value in inputs.items():
+            ref = (registry.resolve_dataset(value["dataset_ref"])
+                   if isinstance(value, dict) and set(value) == {"dataset_ref"}
+                   else registry.latest(name))
+            result = assess_temporal_compatibility(
+                {"as_of": as_of, "requires_current": True},
+                provenance_from_wire(registry.provenance(ref)))
+            if result.status != "feasible":
+                return {"status": result.status, "reason_codes": list(result.reasons),
+                        "metrics": {"dataset_id": ref.id}}
+        return {"status": "passed", "reason_codes": [], "metrics": {"inputs_checked": len(inputs)}}
+
+    def _run_uncertainty(self, inputs):
+        from .uncertainty import propagate_uncertainty
+
+        registry = getattr(self.data_context, "dataset_registry", None)
+        if registry is None:
+            return _plain(propagate_uncertainty({}, {}, {}))
+        missing = total_cells = 0
+        exact = True
+        try:
+            from .profiling import profile_dataset
+
+            for name, value in inputs.items():
+                ref = (registry.resolve_dataset(value["dataset_ref"])
+                       if isinstance(value, dict) and set(value) == {"dataset_ref"}
+                       else registry.latest(name))
+                if ref.count > 10_000:
+                    exact = False
+                    continue
+                profile = profile_dataset(ref, registry, {"mode": "exact"})
+                total_cells += profile.total_count * len(profile.fields)
+                missing += sum(profile.null_counts.values()) + sum(profile.missing_counts.values())
+        except (ValueError, LookupError, OSError):
+            exact = False
+        return _plain(propagate_uncertainty(
+            {"missing_count": missing if exact else None,
+             "total_count": total_cells if exact else None}, {}, {}))
+
     def _step(self, run):
         try:
             _, plan = self._compile(run["query_spec"])
@@ -568,7 +781,9 @@ class AdaptiveRunService:
                     evidence = ()
                     if passed and binding.output_ref in outputs:
                         evidence = (EvidenceRef(binding.output_ref, str(run.get("plan_revision", 1)), fingerprint(outputs[binding.output_ref])),)
-                    assessments.append(OutcomeAssessment(requirement_id, "satisfied" if passed else "unmet", evidence))
+                    assessments.append(OutcomeAssessment(
+                        requirement_id, "satisfied" if passed else "unmet", evidence,
+                        uncertainty=attempt.get("uncertainty") if attempt else None))
                 coverage = {key: value.outcome for key, value in assess_coverage(contract, assessments).items()}
             else:
                 coverage = goal_coverage(current_goal, spec, outputs)
@@ -593,7 +808,9 @@ class AdaptiveRunService:
                     attempt = stored.get(accepted_item.get("assessment_ref")) if accepted_item else None
                     passed = bool(attempt and attempt.get("acceptance_outcome") == "passed")
                     evidence = (EvidenceRef(op.output, str(run.get("plan_revision", 1)), fingerprint(outputs[op.output])),) if passed and op.output in outputs else ()
-                    outcomes.append(OutcomeAssessment(requirement_id, "satisfied" if passed else "unmet", evidence))
+                    outcomes.append(OutcomeAssessment(
+                        requirement_id, "satisfied" if passed else "unmet", evidence,
+                        uncertainty=attempt.get("uncertainty") if attempt else None))
                 if bindings:
                     contract = AcceptanceContract(current_goal["goal_id"], current_goal["revision"], bindings)
                     coverage = {key: value.outcome for key, value in assess_coverage(contract, outcomes).items()}
@@ -622,25 +839,79 @@ class AdaptiveRunService:
                 coverage=coverage,
                 reason=None if complete else "unmet_requirements",
             )
+        try:
+            temporal_assessment = self._assess_requested_time(run, inputs)
+        except (ValueError, LookupError, OSError):
+            temporal_assessment = {"status": "unknown", "reason_codes": ["dataset_provenance_unavailable"],
+                                   "metrics": {}}
+        if temporal_assessment is not None and temporal_assessment["status"] != "passed":
+            return self._transition(run, "blocked", reason="temporal_compatibility_not_certified",
+                                    coverage={item["requirement_id"]: "unmet"
+                                              for item in self._current_goal(run)["requirements"]})
+        try:
+            method_assessment = self._assess_requested_method(run, node, inputs)
+        except (ValueError, LookupError, OSError):
+            method_assessment = {"status": "unknown", "reason_codes": ["method_profile_unavailable"],
+                                 "metrics": {}}
+        if method_assessment is not None and method_assessment["status"] != "passed":
+            return self._transition(run, "blocked", reason="method_feasibility_not_certified",
+                                    coverage={item["requirement_id"]: "unmet"
+                                              for item in self._current_goal(run)["requirements"]})
+        dataset_inputs = [(name, value["dataset_ref"]) for name, value in inputs.items()
+                          if isinstance(value, dict) and set(value) == {"dataset_ref"}]
+        if dataset_inputs:
+            if len(dataset_inputs) != 1 or node.capability_name != "filter_features":
+                return self._transition(run, "blocked", reason="dataset_operation_not_streaming_safe")
+            dataset_name, dataset_ref = dataset_inputs[0]
+            if not any(reference == f"$inputs.{dataset_name}" for reference in node.inputs.values()):
+                return self._transition(run, "blocked", reason="dataset_reference_not_bound_to_step")
+            registry = getattr(self.data_context, "dataset_registry", None)
+            if registry is None:
+                return self._transition(run, "blocked", reason="dataset_registry_unavailable")
+            try:
+                dataset_ref = registry.resolve_dataset(dataset_ref)
+            except (ValueError, LookupError, OSError):
+                return self._transition(run, "blocked", reason="dataset_reference_invalid")
+            if dataset_ref.count > 256 * 256:
+                return self._transition(run, "blocked", reason="dataset_step_budget_exceeded")
+            try:
+                first = registry.read_batch(dataset_ref, cursor=0, limit=256)
+            except (ValueError, LookupError, OSError):
+                return self._transition(run, "blocked", reason="dataset_batch_integrity_failure")
+            execution_inputs = dict(inputs)
+            execution_inputs[dataset_name] = {"type": "FeatureCollection",
+                                              "features": list(first.features),
+                                              "metadata": registry.metadata(dataset_ref)}
+        else:
+            execution_inputs = inputs
         if run.get("invocations", 0) >= self.policy.max_invocations:
             return self._transition(run, "blocked", reason="invocation_budget_exhausted")
         try:
-            kwargs = self.port.arguments(node, initial_inputs=inputs, state=state)
+            kwargs = self.port.arguments(node, initial_inputs=execution_inputs, state=state)
         except (ValueError, LookupError, RuntimeError):
             return self._transition(run, "blocked", reason="input_resolution_failed")
         assessment = evaluate_inputs(node, kwargs, self._current_goal(run))
         if assessment["status"] != "passed":
             return self._reject(run, node, assessment, "preconditions")
+        if dataset_inputs and any(kwargs.get(key) is not None for key in ("sort_by", "limit", "offset")):
+            return self._transition(run, "blocked", reason="dataset_filter_requires_global_ordering")
         attempt_id = str(uuid.uuid4())
         run = self._transition(
             run, "running", active_attempt=attempt_id, invocations=run.get("invocations", 0) + 1
         )
         started = time.monotonic()
         try:
-            outcome = self.port.execute(node, initial_inputs=inputs, state=state)
-            if outcome.success:
-                assessment = evaluate_output(node, kwargs, outcome.output, self._current_goal(run))
+            if dataset_inputs:
+                outcome, assessment = self._execute_dataset_filter_batches(
+                    node, inputs, state, dataset_name, dataset_ref, registry,
+                    self._current_goal(run), first,
+                    run.get("submitted_at", run.get("created_at", time.time())) +
+                    self.policy.deadline_seconds)
             else:
+                outcome = self.port.execute(node, initial_inputs=inputs, state=state)
+            if outcome.success and not dataset_inputs:
+                assessment = evaluate_output(node, kwargs, outcome.output, self._current_goal(run))
+            elif not outcome.success:
                 assessment = {
                     "status": "rejected",
                     "reason_codes": ["capability_execution_failed"],
@@ -655,6 +926,8 @@ class AdaptiveRunService:
                 "metrics": {},
             }
             manifest = None
+        if isinstance(assessment, dict):
+            assessment["uncertainty"] = self._run_uncertainty(inputs)
         current = self.get(run["run_id"])
         observation = {
             "observation_id": attempt_id,
@@ -670,6 +943,7 @@ class AdaptiveRunService:
             "artifact": manifest,
             "execution_outcome": "succeeded" if outcome and outcome.success else "failed",
             "acceptance_outcome": assessment["status"],
+            "uncertainty": assessment.get("uncertainty"),
         }
         records = [
             ("attempts", attempt_id, record),

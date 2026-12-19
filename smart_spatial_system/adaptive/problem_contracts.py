@@ -169,8 +169,66 @@ class OutcomeAssessment:
     requirement_id: str
     outcome: str
     evidence: tuple[EvidenceRef, ...] = field(default_factory=tuple)
+    uncertainty: Mapping | None = None
 
     def __post_init__(self) -> None:
         if not self.requirement_id or self.outcome not in {"satisfied", "unmet", "unsupported", "unknown"}:
             raise ValueError("invalid outcome")
+        object.__setattr__(self, "evidence", tuple(self.evidence))
+        if self.uncertainty is not None:
+            if not isinstance(self.uncertainty, Mapping):
+                raise ValueError("uncertainty assessment must be a mapping")
+            if self.uncertainty.get("provider_confidence") is not None:
+                raise ValueError("provider confidence is not scientific uncertainty")
+            dimensions = self.uncertainty.get("dimensions", {})
+            if set(dimensions) != {"understanding", "data", "method", "computation"}:
+                raise ValueError("uncertainty dimensions incomplete")
+            frozen_dimensions = {}
+            for dimension in dimensions.values():
+                if not isinstance(dimension, Mapping) or dimension.get("status") not in {"quantified", "unknown"}:
+                    raise ValueError("invalid uncertainty dimension")
+                value = dimension.get("value")
+                if dimension["status"] == "unknown" and value is not None:
+                    raise ValueError("unknown uncertainty cannot carry a numeric value")
+                if dimension["status"] == "quantified" and value is None:
+                    raise ValueError("quantified uncertainty requires a numeric value")
+                if value is not None and (type(value) not in (int, float)
+                                          or not 0 <= value <= 1):
+                    raise ValueError("uncertainty value must be in [0, 1]")
+            for name, dimension in dimensions.items():
+                copied = dict(dimension)
+                if "evidence" in copied:
+                    copied["evidence"] = tuple(copied["evidence"])
+                frozen_dimensions[name] = MappingProxyType(copied)
+            missing = self.uncertainty.get("missing")
+            if not isinstance(missing, Mapping) or set(missing) != {"count", "denominator", "fraction"}:
+                raise ValueError("missing-data aggregate incomplete")
+            count, denominator, fraction = missing["count"], missing["denominator"], missing["fraction"]
+            if count is None or denominator is None:
+                if count is not None or denominator is not None or fraction is not None:
+                    raise ValueError("unknown missing-data aggregate is inconsistent")
+            elif (type(count) is not int or type(denominator) is not int or denominator <= 0
+                  or not 0 <= count <= denominator or type(fraction) not in (int, float)
+                  or not 0 <= fraction <= 1 or abs(fraction - count / denominator) > 1e-12):
+                raise ValueError("missing-data aggregate is inconsistent")
+            object.__setattr__(self, "uncertainty", MappingProxyType({
+                "dimensions": MappingProxyType(frozen_dimensions),
+                "missing": MappingProxyType(dict(missing)),
+                "provider_confidence": None,
+            }))
+
+
+@dataclass(frozen=True)
+class UncertaintyDimension:
+    value: float | None
+    status: str
+    evidence: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        if self.status not in {"quantified", "unknown"}:
+            raise ValueError("invalid uncertainty status")
+        if self.status == "unknown" and self.value is not None:
+            raise ValueError("unknown uncertainty cannot carry a numeric value")
+        if self.value is not None and (type(self.value) not in (int, float) or not 0 <= self.value <= 1):
+            raise ValueError("uncertainty value must be in [0, 1]")
         object.__setattr__(self, "evidence", tuple(self.evidence))

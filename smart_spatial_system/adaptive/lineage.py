@@ -1,4 +1,15 @@
-"""Bind execution roles to original data identities, across transparent transformations."""
+"""Bind execution roles and persist transformation ancestry."""
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class TransformationLineage:
+    operation: str
+    original_content_hash: str
+    output_content_hash: str
+    affected_features: int
+    relative_area_change: float | None
 
 
 def input_bindings(plan):

@@ -76,6 +76,7 @@ def compose_result(run, outputs, manifests, observations):
             "observation_id": item.get("observation_id"),
             "plan_revision": item.get("plan_revision"),
             "reason_codes": (item.get("assessment") or {}).get("reason_codes", []),
+            "uncertainty": (item.get("assessment") or {}).get("uncertainty"),
         }
         for item in observations
     ]

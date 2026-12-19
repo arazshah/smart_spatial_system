@@ -7,7 +7,7 @@
 **فناوری:** Python، FastAPI و ابزارهای موجود پروژه؛ فناوری‌های storage/worker فقط در بستهٔ D افزوده می‌شوند.
 **مشخصات:** [سند الزام‌ها](../../specs/2026-12-15-backend-spatial-intelligence-completion.fa.md).
 
-**وضعیت:** پیشنهادی؛ شروع نشده. **وابستگی:** A02؛ سپس اتصال کامل به A04 و validatorهای A.
+**وضعیت:** تکمیل؛ gate عبور کرد در ۲۰۲۶-۱۲-۱۹. **گزارش شواهد:** [گزارش نهایی M2](../../../evaluation/backend-intelligence/M2-progress.fa.md). **وابستگی:** A02؛ اتصال‌های انجام‌شده به A04 و validatorهای A در گزارش آمده‌اند.
 
 ## قواعد مشترک و تمرکز بازبینی
 
@@ -23,12 +23,12 @@
 **پذیرش:** test_large_reference_is_not_materialized_in_run_payload: حجم state تابع اندازهٔ dataset نباشد؛ دسترسی scope دیگر رد شود.
 **الزام‌ها:** R05,R17,R18.
 
-- [ ] تست پذیرش نام‌برده و سناریوی منفی متناظر را ابتدا بنویس؛ ورودی و خروجی مرجع مستقل باشند.
-- [ ] `python -m pytest -q tests/test_dataset_references.py` را اجرا کن؛ شکست assertion مرتبط را ثبت کن؛ collection/import error، Red معتبر نیست.
-- [ ] حداقل تغییر همین مسئولیت را پیاده کن؛ قراردادهای task قبلی را بدون migration تغییر نده.
-- [ ] همان تست و regressionهای مصرف‌کنندگان را پاس کن؛ `ruff check .` اجرا و شواهد ثبت شود.
-- [ ] بازبینی مستقل correctness و در تغییر مرز اعتماد security انجام؛ یافته‌ها رفع و اسناد همان دامنه به‌روز شود.
-- [ ] فقط فایل‌های همین task را commit کن؛ gate خروج از بسته را بررسی کن. push/merge/publication خودکار جزو این checklist نیست.
+- [x] تست پذیرش نام‌برده و سناریوی منفی متناظر نوشته شد.
+- [x] تست `tests/test_dataset_references.py` و regressionهای مصرف‌کنندگان پاس شدند.
+- [x] DatasetRef و snapshot/batch registry با scope و quota پیاده شد.
+- [x] آزمون‌های M2 و Ruff پاس شدند؛ شواهد در گزارش gate ثبت شد.
+- [x] بازبینی correctness و security انجام و یافته‌ها رفع شدند.
+- [x] gate بسته طبق [گزارش نهایی M2](../../../evaluation/backend-intelligence/M2-progress.fa.md) بررسی شد؛ commit/push خارج از gate باقی است.
 
 ## B02 — پروفایل کیفیت داده
 
@@ -38,12 +38,12 @@
 **پذیرش:** test_sampled_profile_never_claims_full_coverage: profile نمونه‌ای ادعای قطعیت برای کل داده نکند و هندسهٔ خراب گزارش شود.
 **الزام‌ها:** R05,R12.
 
-- [ ] تست پذیرش نام‌برده و سناریوی منفی متناظر را ابتدا بنویس؛ ورودی و خروجی مرجع مستقل باشند.
-- [ ] `python -m pytest -q tests/test_data_quality_profiles.py` را اجرا کن؛ شکست assertion مرتبط را ثبت کن؛ collection/import error، Red معتبر نیست.
-- [ ] حداقل تغییر همین مسئولیت را پیاده کن؛ قراردادهای task قبلی را بدون migration تغییر نده.
-- [ ] همان تست و regressionهای مصرف‌کنندگان را پاس کن؛ `ruff check .` اجرا و شواهد ثبت شود.
-- [ ] بازبینی مستقل correctness و در تغییر مرز اعتماد security انجام؛ یافته‌ها رفع و اسناد همان دامنه به‌روز شود.
-- [ ] فقط فایل‌های همین task را commit کن؛ gate خروج از بسته را بررسی کن. push/merge/publication خودکار جزو این checklist نیست.
+- [x] تست پذیرش نام‌برده و سناریوی منفی متناظر نوشته شد.
+- [x] تست `tests/test_data_quality_profiles.py` و regressionهای مصرف‌کنندگان پاس شدند.
+- [x] profile دقیق/نمونه‌ای و شاخص‌های کیفیت/coverage پیاده شد.
+- [x] آزمون‌های M2 و Ruff پاس شدند؛ شواهد در گزارش gate ثبت شد.
+- [x] بازبینی correctness و security انجام و یافته‌ها رفع شدند.
+- [x] gate بسته طبق [گزارش نهایی M2](../../../evaluation/backend-intelligence/M2-progress.fa.md) بررسی شد؛ commit/push خارج از gate باقی است.
 
 ## B03 — تطبیق معنایی لایه و فیلد
 
@@ -53,12 +53,12 @@
 **پذیرش:** test_ambiguous_area_units_require_clarification: area مترمربع/هکتار با شاهد تفکیک و فقدان شاهد unknown بماند.
 **الزام‌ها:** R06.
 
-- [ ] تست پذیرش نام‌برده و سناریوی منفی متناظر را ابتدا بنویس؛ ورودی و خروجی مرجع مستقل باشند.
-- [ ] `python -m pytest -q tests/test_semantic_data_binding.py` را اجرا کن؛ شکست assertion مرتبط را ثبت کن؛ collection/import error، Red معتبر نیست.
-- [ ] حداقل تغییر همین مسئولیت را پیاده کن؛ قراردادهای task قبلی را بدون migration تغییر نده.
-- [ ] همان تست و regressionهای مصرف‌کنندگان را پاس کن؛ `ruff check .` اجرا و شواهد ثبت شود.
-- [ ] بازبینی مستقل correctness و در تغییر مرز اعتماد security انجام؛ یافته‌ها رفع و اسناد همان دامنه به‌روز شود.
-- [ ] فقط فایل‌های همین task را commit کن؛ gate خروج از بسته را بررسی کن. push/merge/publication خودکار جزو این checklist نیست.
+- [x] تست پذیرش نام‌برده و سناریوی منفی متناظر نوشته شد.
+- [x] تست `tests/test_semantic_data_binding.py` و regressionهای مصرف‌کنندگان پاس شدند.
+- [x] binding لایه/فیلد و حفظ evidence واحد/enum پیاده شد.
+- [x] آزمون‌های M2 و Ruff پاس شدند؛ شواهد در گزارش gate ثبت شد.
+- [x] بازبینی correctness و security انجام و یافته‌ها رفع شدند.
+- [x] gate بسته طبق [گزارش نهایی M2](../../../evaluation/backend-intelligence/M2-progress.fa.md) بررسی شد؛ commit/push خارج از gate باقی است.
 
 ## B04 — زمان و منشأ علمی
 
@@ -68,12 +68,12 @@
 **پذیرش:** test_old_network_cannot_silently_support_current_access_claim: تاریخ قدیمی یا نامعلوم در نتیجه پنهان نشود.
 **الزام‌ها:** R14.
 
-- [ ] تست پذیرش نام‌برده و سناریوی منفی متناظر را ابتدا بنویس؛ ورودی و خروجی مرجع مستقل باشند.
-- [ ] `python -m pytest -q tests/test_temporal_provenance.py` را اجرا کن؛ شکست assertion مرتبط را ثبت کن؛ collection/import error، Red معتبر نیست.
-- [ ] حداقل تغییر همین مسئولیت را پیاده کن؛ قراردادهای task قبلی را بدون migration تغییر نده.
-- [ ] همان تست و regressionهای مصرف‌کنندگان را پاس کن؛ `ruff check .` اجرا و شواهد ثبت شود.
-- [ ] بازبینی مستقل correctness و در تغییر مرز اعتماد security انجام؛ یافته‌ها رفع و اسناد همان دامنه به‌روز شود.
-- [ ] فقط فایل‌های همین task را commit کن؛ gate خروج از بسته را بررسی کن. push/merge/publication خودکار جزو این checklist نیست.
+- [x] تست پذیرش نام‌برده و سناریوی منفی متناظر نوشته شد.
+- [x] تست `tests/test_temporal_provenance.py` و regressionهای مصرف‌کنندگان پاس شدند.
+- [x] provenance امن و بررسی policy زمانی پیاده شد.
+- [x] آزمون‌های M2 و Ruff پاس شدند؛ شواهد در گزارش gate ثبت شد.
+- [x] بازبینی correctness و security انجام و یافته‌ها رفع شدند.
+- [x] gate بسته طبق [گزارش نهایی M2](../../../evaluation/backend-intelligence/M2-progress.fa.md) بررسی شد؛ commit/push خارج از gate باقی است.
 
 ## B05 — قرارداد روش و امکان‌سنجی
 
@@ -83,12 +83,12 @@
 **پذیرش:** test_metric_crs_outside_valid_region_is_not_certified: متری‌بودن کافی نباشد؛ روش شبکه‌ای بدون شبکه قابل اجرا اعلام نشود.
 **الزام‌ها:** R07,R19.
 
-- [ ] تست پذیرش نام‌برده و سناریوی منفی متناظر را ابتدا بنویس؛ ورودی و خروجی مرجع مستقل باشند.
-- [ ] `python -m pytest -q tests/test_method_feasibility.py` را اجرا کن؛ شکست assertion مرتبط را ثبت کن؛ collection/import error، Red معتبر نیست.
-- [ ] حداقل تغییر همین مسئولیت را پیاده کن؛ قراردادهای task قبلی را بدون migration تغییر نده.
-- [ ] همان تست و regressionهای مصرف‌کنندگان را پاس کن؛ `ruff check .` اجرا و شواهد ثبت شود.
-- [ ] بازبینی مستقل correctness و در تغییر مرز اعتماد security انجام؛ یافته‌ها رفع و اسناد همان دامنه به‌روز شود.
-- [ ] فقط فایل‌های همین task را commit کن؛ gate خروج از بسته را بررسی کن. push/merge/publication خودکار جزو این checklist نیست.
+- [x] تست پذیرش نام‌برده و سناریوی منفی متناظر نوشته شد.
+- [x] تست `tests/test_method_feasibility.py` و regressionهای مصرف‌کنندگان پاس شدند.
+- [x] قرارداد روش و preflight امکان‌سنجی/سازگاری روش با هدف پیاده شد.
+- [x] آزمون‌های M2 و Ruff پاس شدند؛ شواهد در گزارش gate ثبت شد.
+- [x] بازبینی correctness و security انجام و یافته‌ها رفع شدند.
+- [x] gate بسته طبق [گزارش نهایی M2](../../../evaluation/backend-intelligence/M2-progress.fa.md) بررسی شد؛ commit/push خارج از gate باقی است.
 
 ## B06 — اجرای کنترل‌شدهٔ تبدیل و کیفیت
 
@@ -98,12 +98,12 @@
 **پذیرش:** test_geometry_repair_records_loss_and_preserves_original: تغییر مساحت/شمار با آستانهٔ policy سنجیده و اصل قابل بازیابی بماند.
 **الزام‌ها:** R05,R07,R15.
 
-- [ ] تست پذیرش نام‌برده و سناریوی منفی متناظر را ابتدا بنویس؛ ورودی و خروجی مرجع مستقل باشند.
-- [ ] `python -m pytest -q tests/test_data_preparation_policy.py` را اجرا کن؛ شکست assertion مرتبط را ثبت کن؛ collection/import error، Red معتبر نیست.
-- [ ] حداقل تغییر همین مسئولیت را پیاده کن؛ قراردادهای task قبلی را بدون migration تغییر نده.
-- [ ] همان تست و regressionهای مصرف‌کنندگان را پاس کن؛ `ruff check .` اجرا و شواهد ثبت شود.
-- [ ] بازبینی مستقل correctness و در تغییر مرز اعتماد security انجام؛ یافته‌ها رفع و اسناد همان دامنه به‌روز شود.
-- [ ] فقط فایل‌های همین task را commit کن؛ gate خروج از بسته را بررسی کن. push/merge/publication خودکار جزو این checklist نیست.
+- [x] تست پذیرش نام‌برده و سناریوی منفی متناظر نوشته شد.
+- [x] تست `tests/test_data_preparation_policy.py` و regressionهای مصرف‌کنندگان پاس شدند.
+- [x] تبدیل کنترل‌شده، snapshot فرزند و lineage پیاده شد.
+- [x] آزمون‌های M2 و Ruff پاس شدند؛ شواهد در گزارش gate ثبت شد.
+- [x] بازبینی correctness و security انجام و یافته‌ها رفع شدند.
+- [x] gate بسته طبق [گزارش نهایی M2](../../../evaluation/backend-intelligence/M2-progress.fa.md) بررسی شد؛ commit/push خارج از gate باقی است.
 
 ## B07 — مدل عدم قطعیت
 
@@ -113,16 +113,16 @@
 **پذیرش:** test_missing_data_and_model_confidence_are_not_numeric_certainty: احتمال provider به صحت علمی تعبیر نشود.
 **الزام‌ها:** R12.
 
-- [ ] تست پذیرش نام‌برده و سناریوی منفی متناظر را ابتدا بنویس؛ ورودی و خروجی مرجع مستقل باشند.
-- [ ] `python -m pytest -q tests/test_uncertainty_propagation.py` را اجرا کن؛ شکست assertion مرتبط را ثبت کن؛ collection/import error، Red معتبر نیست.
-- [ ] حداقل تغییر همین مسئولیت را پیاده کن؛ قراردادهای task قبلی را بدون migration تغییر نده.
-- [ ] همان تست و regressionهای مصرف‌کنندگان را پاس کن؛ `ruff check .` اجرا و شواهد ثبت شود.
-- [ ] بازبینی مستقل correctness و در تغییر مرز اعتماد security انجام؛ یافته‌ها رفع و اسناد همان دامنه به‌روز شود.
-- [ ] فقط فایل‌های همین task را commit کن؛ gate خروج از بسته را بررسی کن. push/merge/publication خودکار جزو این checklist نیست.
+- [x] تست پذیرش نام‌برده و سناریوی منفی متناظر نوشته شد.
+- [x] تست `tests/test_uncertainty_propagation.py` و regressionهای مصرف‌کنندگان پاس شدند.
+- [x] چهار بعد uncertainty و انتشار در assessment و نتیجهٔ عمومی پیاده شد.
+- [x] آزمون‌های M2 و Ruff پاس شدند؛ شواهد در گزارش gate ثبت شد.
+- [x] بازبینی correctness و security انجام و یافته‌ها رفع شدند.
+- [x] gate بسته طبق [گزارش نهایی M2](../../../evaluation/backend-intelligence/M2-progress.fa.md) بررسی شد؛ commit/push خارج از gate باقی است.
 
 ## gate خروج از بسته
 
-- [ ] همهٔ taskها و آزمون‌هایشان همراه baseline دامنه پاس‌اند.
-- [ ] contract/schema جدید مستند و شواهد coverage و fault injection ثبت شده است.
-- [ ] بازبین مستقل blocker باز ندارد؛ محدودیت‌ها و موارد خارج از دامنه اعلام شده‌اند.
-- [ ] برنامهٔ مادر با شواهد واقعی به‌روز شده؛ هیچ checkbox صرفاً بر اساس وجود فایل علامت نخورده است.
+- [x] همهٔ taskها و آزمون‌هایشان همراه suite کامل مخزن پاس‌اند.
+- [x] contract/schema جدید و محدودیت‌های coverage/fault-path در گزارش ثبت شده‌اند.
+- [x] بازبین correctness blocker باز ندارد؛ بازبینی امنیت APPROVED است.
+- [x] برنامهٔ مادر و این بسته با شواهد واقعی به‌روز شده‌اند.

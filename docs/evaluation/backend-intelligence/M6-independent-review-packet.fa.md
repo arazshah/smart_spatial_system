@@ -52,9 +52,9 @@
 - Dataset manifest v6: `tests/fixtures/backend_intelligence/m6-e05-v6-final.json`; whole-manifest SHA-256 پس از افزودن Holdout=`0054eea32fe1668a4a6ca29a52250f44411a55877719832e542f32500cfbc0e3`; Tuning split SHA-256=`6a5531adcdcad07372f916d4d013cc43705c8d1cd43b57cdc2c270c01e43525f`; Holdout/reference-label SHA-256=`1b68651e75c94d9a1bfe1ec9b10b191dee95dc42c1f54d18f2b1138c184a6bb5`.
 - برچسب‌های مرجع: رکوردهای `cases` همان manifest فوق با `expected_action`; hash split بالا قبل از اجرا در Freeze ثبت شده. Reviewer باید برچسب‌گذاری را از prompt/model جداگانه ممیزی کند و برای tuning از Holdout استفاده نکند.
 - خروجی یک‌باره Holdout: `M6-v6-holdout-final.json`. معیار انگلیسی طبق Freeze: حداقل 120 نمونه و صفر FA پاس؛ Recall حد عددی ندارد و observed=0.95. تصمیم runtime policy provider benchmark را جایگزین نمی‌کند.
-- Wheel v9: `/tmp/s3geo-m6-v9-wheel/smart_spatial_system-0.9.0-py3-none-any.whl`, SHA-256=`80dc194fee8f5fe650d792f5ebdcde5840089880049f38503d9aca5f2352bd64`. نصب مستقل: `/tmp/s3geo-m6-venv9`. آزمون رفتاری از بیرون checkout: `cd /tmp && /tmp/s3geo-m6-venv9/bin/python /home/araz/Projects/Career/smart_spatial_system/scripts/verify_s3geo_wheel.py` (23 گروه؛ شامل AnalysisApplication مجازشده).
+- Wheel v9: the v0.9.0 wheel built for this verification, SHA-256=`80dc194fee8f5fe650d792f5ebdcde5840089880049f38503d9aca5f2352bd64`. نصب مستقل: an independent temporary venv outside the checkout. آزمون رفتاری از بیرون checkout: run `scripts/verify_s3geo_wheel.py` with the isolated environment Python and a working directory outside the checkout (23 گروه؛ شامل AnalysisApplication مجازشده).
 - regression cache: `tests/test_s3geo_public_api.py`; QGIS bridge fix: `qgis_plugin/s3geo_processing/chat/mcp_bridge.py`; QGIS test command با QGIS سیستم: `PYTHONPATH="$PWD/.venv/lib/python3.12/site-packages" /usr/bin/python3 -m pytest -q tests/test_qgis_chat_in_qgis.py` (5 passed).
-- Wheel v9 extras: `/tmp/s3geo-m6-extras-venv9`, نصب `[postgis,raster,pdf,mcp,h3]`؛ H3/raster/PDF و MCP stdio (82 tools) پاس شدند و psycopg driver بدون server واقعی تست شد.
+- Wheel v9 extras: an independent temporary venv with optional extras, نصب `[postgis,raster,pdf,mcp,h3]`؛ H3/raster/PDF و MCP stdio (82 tools) پاس شدند و psycopg driver بدون server واقعی تست شد.
 - machine-readable Wheel/extras/ParsPack evidence: `docs/evaluation/backend-intelligence/M6-s3geo-wheel-v9-behavior.json`.
 - بازبین باید آخرین source را از workspace بررسی و hash Wheel را مستقل بازتولید کند. Wheel v9 پس از fix principal propagation ساخته شد.
 - Policy E2E fixture: `tests/test_adaptive_integration.py::test_injected_planner_initial_and_typed_repair_execute_real_plugin`; انتظار/مشاهدهٔ نهایی `waiting_for_input`, `patch_count=0` در confidence `0.4 < 0.9`. این آزمون runtime policy است؛ provider fixture آن را به ارزیابی زندهٔ Jev تبدیل نمی‌کند.
@@ -72,8 +72,9 @@ docker compose -f docker-compose.m6-local.yml up -d
 curl --fail http://127.0.0.1:8000/health
 docker compose -f docker-compose.m6-local.yml down
 python -m build --wheel
-python -m venv /tmp/s3geo-review-venv
-/tmp/s3geo-review-venv/bin/pip install dist/*.whl
+review_venv="$(mktemp -d)"
+python -m venv "$review_venv"
+"$review_venv/bin/pip" install dist/*.whl
 ```
 
 آزمون Jev واقعی هزینه‌بر است؛ پیش از اجرای آن، هویت مدل، hash پرامپت/داده، Ledger تجمعی، سقف و مانده را بررسی کنید. از اجرای holdout برای خطایابی یا tuning خودداری کنید.

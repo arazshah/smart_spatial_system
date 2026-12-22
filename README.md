@@ -2,24 +2,24 @@
 
 [![PyPI](https://img.shields.io/pypi/v/smart-spatial-system)](https://pypi.org/project/smart-spatial-system/)
 [![CI](https://github.com/arazshah/smart_spatial_system/actions/workflows/ci.yml/badge.svg)](https://github.com/arazshah/smart_spatial_system/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/arazshah/smart_spatial_system/blob/main/LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://github.com/arazshah/smart_spatial_system/blob/main/pyproject.toml)
 
 **Ask a geospatial question in plain language and get map layers, tables, reports and files back.**
 
 **[s3geo.com](https://s3geo.com)** — project site, plugin catalog and case-study index.
 
-**Used in research:** six case studies have been built on s3geo so far (Vienna, Tehran, İstanbul, Urmia real estate, Cairo, Lake Urmia). Most compare an LLM-planned analysis against one written by hand on real OpenStreetMap data; Cairo and Lake Urmia are satellite-raster pipelines (NDVI and open-water/salt-crust change) that together found 13 defects fixed in `0.5.7`–`0.5.8`. The İstanbul study is included in full in [`examples/istanbul_health_access/`](examples/istanbul_health_access/README.md). See [Case studies and papers](#case-studies-and-papers-written-with-s3geo).
+**Used in research:** six case studies have been built on s3geo so far (Vienna, Tehran, İstanbul, Urmia real estate, Cairo, Lake Urmia). Most compare an LLM-planned analysis against one written by hand on real OpenStreetMap data; Cairo and Lake Urmia are satellite-raster pipelines (NDVI and open-water/salt-crust change) that together found 13 defects fixed in `0.5.7`–`0.5.8`. The İstanbul study is included in full in [`examples/istanbul_health_access/`](https://github.com/arazshah/smart_spatial_system/blob/main/examples/istanbul_health_access/README.md). See [Case studies and papers](#case-studies-and-papers-written-with-s3geo).
 
-Smart Spatial System is a plugin-based GeoAI backend with a React workbench. A question such as *"rank these candidate properties by distance to metro stations, malls and main roads"* is turned into a structured `QuerySpec`, planned as a DAG of spatial operations, executed by plugins against uploaded files or PostGIS, and returned as map-ready outputs with a full execution trace.
+Smart Spatial System is a plugin-based GeoAI backend with a React workbench. A question such as *"rank these candidate properties by distance to metro stations, malls and main roads"* is turned into a structured `QuerySpec`, planned as a DAG of spatial operations, executed by plugins against uploaded files or PostGIS, and returned as map-ready outputs with a full execution trace. Version 0.10 adds an opt-in adaptive analysis API, deterministic GIS policy checks, runtime and budget controls, and expanded S3Geo access to planning, orchestration, storage and adaptive workflows. Existing query paths remain available.
 
-![Running the Vienna accessibility ranking end to end through s3geo: the planned DAG, then the ranked output](docs/assets/demo.gif)
+![Running the Vienna accessibility ranking end to end through s3geo: the planned DAG, then the ranked output](https://raw.githubusercontent.com/arazshah/smart_spatial_system/main/docs/assets/demo.gif)
 
-Real, unedited terminal output from [`examples/s3geo_accessibility_demo.py`](examples/s3geo_accessibility_demo.py) — the same deterministic ranking as `accessibility_analysis.py`, called entirely through `import s3geo` (no server, no LLM key needed for this rule-based path). Run it yourself after installing below.
+Real, unedited terminal output from [`examples/s3geo_accessibility_demo.py`](https://github.com/arazshah/smart_spatial_system/blob/main/examples/s3geo_accessibility_demo.py) — the same deterministic ranking as `accessibility_analysis.py`, called entirely through `import s3geo` (no server, no LLM key needed for this rule-based path). Run it yourself after installing below.
 
 It is the application built on top of [geochat-platform](https://github.com/arazshah/geochat-platform): plugins are written with `geochat_sdk` and executed through `geochat_kernel`.
 
-> **Status:** published and usable, still refactoring internally. Logic is moving out of `orchestrator/` into the layered `smart_spatial_system/` package (see [docs/ARCHITECTURE_TARGET.md](docs/ARCHITECTURE_TARGET.md)); the `orchestrator/*_service.py` modules are compatibility shims during that move. The public surface - the CLI, the HTTP API and the documented entry points below - is stable.
+> **Status:** published and usable, still refactoring internally. Logic is moving out of `orchestrator/` into the layered `smart_spatial_system/` package (see [docs/ARCHITECTURE_TARGET.md](https://github.com/arazshah/smart_spatial_system/blob/main/docs/ARCHITECTURE_TARGET.md)); the `orchestrator/*_service.py` modules are compatibility shims during that move. The public surface - the CLI, the HTTP API and the documented entry points below - is stable.
 
 ## Why this, not a general-purpose LLM agent with a GIS tool belt
 
@@ -27,13 +27,13 @@ The natural alternative is: give an LLM function-calling access to some GIS
 functions and let it decide what to call. This project deliberately doesn't
 stop there, for reasons that turned out to matter in practice, not just in
 theory - see [`smart-spatial-vienna-accessibility`](https://github.com/arazshah/smart-spatial-vienna-accessibility)'s
-case study and [`CHANGELOG.md`](CHANGELOG.md)'s `0.2.1`-`0.2.4` entries for
+case study and [`CHANGELOG.md`](https://github.com/arazshah/smart_spatial_system/blob/main/CHANGELOG.md)'s `0.2.1`-`0.2.4` entries for
 five real bugs this surfaced and fixed:
 
 - **A deterministic path exists alongside the LLM path**, built from the same
   operation catalog (`OP_CATALOG`). The same analysis can be run by rule and
   by LLM, so "is the LLM's plan reliable" is a measurable question (Plan
-  Agreement Rate, Rank Stability - see [docs/CASE_STUDIES.md](docs/CASE_STUDIES.md)), not
+  Agreement Rate, Rank Stability - see [docs/CASE_STUDIES.md](https://github.com/arazshah/smart_spatial_system/blob/main/docs/CASE_STUDIES.md)), not
   a leap of faith.
 - **Every LLM-generated plan is validated before execution**, not just before
   syntax errors: missing input roles, an unchained multi-factor scoring step,
@@ -58,12 +58,12 @@ natural-language question
   → outputs              map layers · tables · documents (PDF/HTML) · files · trace
 ```
 
-Design decisions are recorded as ADRs in [`docs/`](docs): single kernel pipeline, artifact-based responses, a multilingual semantic layer (English and Persian questions, language-neutral concepts inside), and a service-oriented modular backend.
+Design decisions are recorded as ADRs in [`docs/`](https://github.com/arazshah/smart_spatial_system/tree/main/docs): single kernel pipeline, artifact-based responses, a multilingual semantic layer (English and Persian questions, language-neutral concepts inside), and a service-oriented modular backend.
 
 ## What is in the box
 
 - **100 capabilities in 63 plugin modules** (`orchestrator/plugin_modules.py::DEFAULT_SAFE_PLUGIN_MODULES`): vector overlay and geometry tools, spatial statistics (hot spots, Moran's I, IDW, density, clustering), decision analysis (AHP, TOPSIS), raster surface and terrain tools, network routing and accessibility, charts and static maps, and data connectors (CSV, GeoJSON URL, PostGIS, WMS/WFS, OpenStreetMap, DEM, STAC). Raster uploads load through `local_raster_loader`, and `geocoding_resolver` ships but is not registered by default.
-- **MCP server** (`smart-spatial-api mcp`, extra `[mcp]`): every capability is an MCP tool; tools that touch files, URLs or databases are hidden until the operator opts in. See [docs/MCP_SERVER.md](docs/MCP_SERVER.md).
+- **MCP server** (`smart-spatial-api mcp`, extra `[mcp]`): every capability is an MCP tool; tools that touch files, URLs or databases are hidden until the operator opts in. See [docs/MCP_SERVER.md](https://github.com/arazshah/smart_spatial_system/blob/main/docs/MCP_SERVER.md).
 - **Data sources:** raster and vector uploads, CSV tables, WMS, WFS, PostGIS and remote URLs, grouped into projects.
 - **Workflows:** multi-amenity accessibility scoring (rule-based, reproducible), real-estate site ranking with a generated PDF report, and NDVI analysis.
 - **Learning router:** capability weights adjust from user feedback, with reviewable weight proposals.
@@ -90,35 +90,41 @@ docs/                    architecture, ADRs, API contracts, phase reports
 
 Runtime data (outputs, uploads, projects) is written to `var/` by default, or to `SMART_SPATIAL_RUNTIME_DIR`, and is not committed.
 
-## Install
+## Install from PyPI
 
 Requires Python 3.11+.
 
 ```bash
-pip install "smart-spatial-system[raster,pdf]"
+pip install smart-spatial-system
+# Optional capabilities used by the examples below:
+pip install "smart-spatial-system[raster,pdf,postgis]"
 ```
 
 Extras are optional and independent: `raster` (`rasterio` - NDVI, spectral
 indices, zonal statistics), `pdf` (`weasyprint` - PDF reports), `postgis`
-(`psycopg`), `dev` (`pytest`, `ruff`). Leaving one out does not break the
-install: the affected plugins are simply not registered, and the rest of
-the system runs normally.
+(`psycopg`), `mcp` (MCP server), `h3` (hexagonal aggregation), and `dev`
+(`pytest`, `ruff`). Leaving one out does not break the install: the affected
+plugins are unavailable, and the rest of the system runs normally.
 
-Run the API:
+### Run the installed API
 
 ```bash
 smart-spatial-api serve --port 8000     # http://127.0.0.1:8000/docs
 ```
 
+This installs the Python library and API command. It does not install or run
+the React workbench. For the API and workbench together, use the Docker Compose
+instructions under [Run from a source checkout](#run-from-a-source-checkout).
+
 > **Set `SMART_SPATIAL_API_KEY` before exposing this beyond localhost.**
 > With it unset every endpoint except `/` and `/health` is open, and the
 > server logs a warning saying so at startup. See
-> [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+> [docs/DEPLOYMENT.md](https://github.com/arazshah/smart_spatial_system/blob/main/docs/DEPLOYMENT.md).
 
 ## Use it
 
 Two ways in, both first-class: import the library, or call the HTTP API.
-Complete runnable versions of all of these are in [`examples/`](examples).
+Complete runnable versions of all of these are in [`examples/`](https://github.com/arazshah/smart_spatial_system/tree/main/examples).
 
 ### As a library
 
@@ -251,30 +257,49 @@ LLM key), and the errors above - `s3geo.LLMSpecGenerationError`,
 
 ### Over HTTP
 
-```python
-import json, urllib.request
+After starting the API, this request runs the two-band in-memory NDVI example
+through `POST /query`; it needs no file upload or database:
 
-body = {"query": "Display the sites on the map", "inputs": {"vector": sites_geojson}}
+```python
+import json
+import urllib.request
+
+body = {
+    "query": "از تصویر ماهواره‌ای NDVI بگیر و مناطقی که NDVI آنها بیشتر از 0.3 است را به پلیگون تبدیل کن",
+    "inputs": {
+        "raster": {
+            "data": [[[1, 1, 1], [1, 1, 1]], [[2, 1, 4], [1, 3, 0.5]]],
+            "metadata": {
+                "transform": [10, 0, 100, 0, -10, 200],
+                "crs": "EPSG:3857",
+                "nodata": -9999,
+            },
+        }
+    },
+    "band_map": {"red": 1, "nir": 2},
+    "request_id": "local-ndvi-example",
+}
 req = urllib.request.Request("http://127.0.0.1:8000/query",
                              data=json.dumps(body).encode(), method="POST")
 req.add_header("Content-Type", "application/json")
-req.add_header("X-API-Key", "...")          # when the server requires a key
-response = json.loads(urllib.request.urlopen(req).read())
+response = json.loads(urllib.request.urlopen(req, timeout=60).read())
+print("success:", response["success"])
 
 for layer in response["layers"]:
     print(layer["name"], layer["summary"]["feature_count"])
 ```
 
-`inputs` is required and must be an object even when empty - it is where
-the data the question refers to is passed in, keyed by role (`vector`,
-`raster`, or a named layer). `python examples/query_via_http.py` runs this
-against a live server.
+When `SMART_SPATIAL_API_KEY` is configured, send its value in the
+`X-API-Key` header. `inputs` is required and must be an object; pass data
+under its role (`vector`, `raster`, or a named layer). The runnable
+[`query_via_http.py` example](https://github.com/arazshah/smart_spatial_system/blob/main/examples/query_via_http.py)
+also shows a file-backed request.
 
 Questions are understood in English and Persian. A question is answered by
 the LLM-backed planner when an LLM key is configured, and by the rule-based
 paths otherwise.
 
-## Running from a checkout
+## Run from a source checkout
 
 For development on the system itself, or to use the React workbench:
 
@@ -285,7 +310,10 @@ cd smart_spatial_system
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.lock      # pinned; requirements.txt for latest upstream
 
-cp .env.example .env                  # add your LLM key
+# Create local env files only when absent; these commands preserve existing settings.
+[ -f .env ] || cp .env.example .env
+[ -f frontend/.env ] || cp frontend/.env.example frontend/.env
+# Edit .env to add an optional provider key, then start the backend:
 uvicorn api.main:app --reload         # http://127.0.0.1:8000/docs
 ```
 
@@ -293,7 +321,6 @@ Frontend:
 
 ```bash
 cd frontend
-cp .env.example .env
 npm install && npm run dev            # http://localhost:5173
 ```
 
@@ -303,9 +330,15 @@ Docker Compose (backend + frontend, PostGIS optional):
 docker compose up --build
 ```
 
-PostGIS demo data (Tehran OpenStreetMap): see [data/README.md](data/README.md).
+Docker Compose builds and runs the API and React workbench as services;
+`pip install smart-spatial-system` installs only the Python package and CLI.
+The API is available at `http://localhost:8000` and the workbench at
+`http://localhost:8080`.
+
+PostGIS demo data (Tehran OpenStreetMap): see
+[the data guide](https://github.com/arazshah/smart_spatial_system/blob/main/data/README.md).
 Full deployment guide - environment variables, authentication, CORS, PostGIS:
-[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+[docs/DEPLOYMENT.md](https://github.com/arazshah/smart_spatial_system/blob/main/docs/DEPLOYMENT.md).
 
 ## API at a glance
 
@@ -318,16 +351,16 @@ Full deployment guide - environment variables, authentication, CORS, PostGIS:
 | Router weights | `/weights` · `/weights/save` · `/weights/reload` · `/weights/proposals/apply` |
 | System | `GET /health` |
 
-Full request and response contracts are in [docs/phase5_query_api_contract.md](docs/phase5_query_api_contract.md) and the other `docs/phase5_*` files.
+Full request and response contracts are in [docs/phase5_query_api_contract.md](https://github.com/arazshah/smart_spatial_system/blob/main/docs/phase5_query_api_contract.md) and the other `docs/phase5_*` files.
 
 ## Research and case studies
 
 Looking for a study to build on this system, or to see one already done?
-[docs/CASE_STUDIES.md](docs/CASE_STUDIES.md) has a catalog of suggested
+[docs/CASE_STUDIES.md](https://github.com/arazshah/smart_spatial_system/blob/main/docs/CASE_STUDIES.md) has a catalog of suggested
 studies (accessibility, risk-aware siting, vegetation change, zoning
 compliance, and a reproducibility-methodology replication) plus what's
 *not* a good fit yet. If you use this software in published work, see
-[CITATION.cff](CITATION.cff).
+[CITATION.cff](https://github.com/arazshah/smart_spatial_system/blob/main/CITATION.cff).
 
 ### Case studies and papers written with s3geo
 
@@ -343,7 +376,7 @@ package, now fixed and released.
 |---|---|---|---|---|---|
 | 1 | [Vienna accessibility](https://github.com/arazshah/smart-spatial-vienna-accessibility) | Vienna | District accessibility to metro, schools and parks | Reference study: established the method | 5 bugs fixed (`0.2.1`–`0.2.4`) |
 | 2 | [Tehran TOD gradient](https://github.com/arazshah/smart-spatial-tehran-tod-gradient) | Tehran | Does land-use diversity fall with distance from 122 metro stations? | Paper draft | 3 defects fixed (`0.2.5`–`0.2.9`); `ring_buffer_analysis` plugin |
-| 3 | [Istanbul health access](examples/istanbul_health_access/README.md) | İstanbul | Which mahalle are underserved by hospitals and clinics? | **Complete**: full paper, results and figures, included in this repo | 6 bug reports and 3 enhancements (`0.4.1`–`0.5.6`) |
+| 3 | [Istanbul health access](https://github.com/arazshah/smart_spatial_system/blob/main/examples/istanbul_health_access/README.md) | İstanbul | Which mahalle are underserved by hospitals and clinics? | **Complete**: full paper, results and figures, included in this repo | 6 bug reports and 3 enhancements (`0.4.1`–`0.5.6`) |
 | 4 | [Urmia real estate](https://github.com/arazshah/smart-spatial-urmia-real-estate) | Urmia | Real-estate suitability ranking using transit, malls, roads, risk and zoning | Scaffolded, not yet run | Reuses the shipped real-estate workflow |
 | 5 | [Cairo vegetation change](https://github.com/arazshah/smart-spatial-cairo-vegetation-change) | Cairo | How has district-level NDVI changed 2017→2025, and where is vegetation loss sharpest? | **Complete**: full paper, results, figures and bug reproductions | 8 defects found, 7 fixed (`0.5.7`); pipeline ~20× faster |
 | 6 | [Lake Urmia shrinkage](https://github.com/arazshah/smart-spatial-urmia-lake-shrinkage) | Urmia (lake) | How much open water/salt crust did Lake Urmia gain or lose, 2018→2025, and where? | Deterministic arm, cross-check and figures done; LLM run and paper pending | 5 defects fixed (`0.5.8`); numpy raster engine |
@@ -415,9 +448,9 @@ pipeline on every metric.
 
 #### 3. İstanbul: mahalle underserved by hospitals and clinics
 
-**Folder in this repository:** [`examples/istanbul_health_access/`](examples/istanbul_health_access/README.md).
+**Folder in this repository:** [`examples/istanbul_health_access/`](https://github.com/arazshah/smart_spatial_system/blob/main/examples/istanbul_health_access/README.md).
 It was developed in [`smart-spatial-istanbul-health-access`](https://github.com/arazshah/smart-spatial-istanbul-health-access).
-The paper is [`paper/paper.md`](examples/istanbul_health_access/paper/paper.md).
+The paper is [`paper/paper.md`](https://github.com/arazshah/smart_spatial_system/blob/main/examples/istanbul_health_access/paper/paper.md).
 
 This is the most complete study so far. It is the only one included in full
 here, with notebooks, paper, results and figures. The data is 964 mahalle
@@ -460,7 +493,7 @@ Urmia's roads, transit hubs and shopping centers, combined with
 flood/earthquake/fire risk and allowed-construction zoning. Urmia has no
 metro, so `transit_hubs` stands in for its public-transit hubs, the same
 convention as
-[`urmia_real_estate_ranking.py`](examples/urmia_real_estate_ranking.py).
+[`urmia_real_estate_ranking.py`](https://github.com/arazshah/smart_spatial_system/blob/main/examples/urmia_real_estate_ranking.py).
 
 **Status:** scaffolded, not yet run. Both arms are written, and their logic
 that needs no network or LLM has been verified offline. That repository's
@@ -534,7 +567,7 @@ questions two ways instead of one:
 - **Arm 2**, the same six questions in plain language through
   `s3geo.query()` (`scripts/05_run_s3geo_queries.py`) — making this the
   first raster-pipeline instance of the Vienna-style reproducibility
-  methodology (case study 6 in [docs/CASE_STUDIES.md](docs/CASE_STUDIES.md)).
+  methodology (case study 6 in [docs/CASE_STUDIES.md](https://github.com/arazshah/smart_spatial_system/blob/main/docs/CASE_STUDIES.md)).
 
 **Reference-run result:** open water in the lake-bed domain fell from
 1,497.3 km² (2018) to 293.0 km² (2025) — a loss of 1,220 km², 1,192 km² of
@@ -568,9 +601,9 @@ surfaced 5 defects, all fixed in `0.5.8`:
   `OP_CATALOG` entirely, so the deterministic planner couldn't produce a
   plan using either, even though both plugins exist and are registered.
 
-Want to write the next one? [docs/CASE_STUDIES.md](docs/CASE_STUDIES.md)
+Want to write the next one? [docs/CASE_STUDIES.md](https://github.com/arazshah/smart_spatial_system/blob/main/docs/CASE_STUDIES.md)
 lists suggested studies, and the
-[case-study issue template](.github/ISSUE_TEMPLATE/case_study.md) is where
+[case-study issue template](https://github.com/arazshah/smart_spatial_system/blob/main/.github/ISSUE_TEMPLATE/case_study.md) is where
 to propose one.
 
 ## Development
@@ -580,8 +613,8 @@ pytest                # full suite
 ruff check .          # lint
 ```
 
-Contributions are welcome - see [CONTRIBUTING.md](CONTRIBUTING.md). Found a
-security issue? See [SECURITY.md](SECURITY.md) rather than opening a public
+Contributions are welcome - see [CONTRIBUTING.md](https://github.com/arazshah/smart_spatial_system/blob/main/CONTRIBUTING.md). Found a
+security issue? See [SECURITY.md](https://github.com/arazshah/smart_spatial_system/blob/main/SECURITY.md) rather than opening a public
 issue.
 
 ## Author
@@ -590,4 +623,4 @@ issue.
 
 ### Traceable scientific raster analysis
 
-Version 0.7.0 adds evidence-gated NDVI/NDMI and stored-value statistics through the existing DAG. See [Persian scientific-analysis guide](docs/scientific-analysis-fa.md) for metadata requirements, installation, reports, MCP, and explicit limitations.
+Version 0.7.0 adds evidence-gated NDVI/NDMI and stored-value statistics through the existing DAG. See [Persian scientific-analysis guide](https://github.com/arazshah/smart_spatial_system/blob/main/docs/scientific-analysis-fa.md) for metadata requirements, installation, reports, MCP, and explicit limitations.

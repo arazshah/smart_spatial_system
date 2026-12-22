@@ -29,7 +29,7 @@
 
 ## هزینه
 
-Ledger پایدار: `/home/araz/.cache/smart-spatial-system/m6-jev-budget.sqlite`. سقف یک دلار شامل prior ثبت‌شدهٔ `$0.024752911` است. پس از Calibration، exposure کل upper-bound `$0.031819609` گزارش شد. درخواست‌های جدید فقط از همین ledger استفاده می‌کنند.
+Ledger پایدار در پوشهٔ cache کاربر نگهداری می‌شود؛ مسیر محلی ثبت عمومی نمی‌شود. سقف یک دلار شامل prior ثبت‌شدهٔ `$0.024752911` است. پس از Calibration، exposure کل upper-bound `$0.031819609` گزارش شد. درخواست‌های جدید فقط از همین ledger استفاده می‌کنند.
 
 ## Gate
 

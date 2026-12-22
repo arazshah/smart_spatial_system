@@ -56,11 +56,11 @@
 ## S3Geo / wheel
 
 - نقص `ScopedCache()` پیش‌فرض در آزمون Wheel v7 پیدا شد: cache در `:memory:` جدول را بین اتصال‌های مستقل نگه نمی‌داشت. با temporary SQLite file اصلاح شد و regression test `test_s3geo_scoped_cache_default_memory_store_round_trips_public_artifact` افزوده شد؛ فایل S3Geo: `tests/test_s3geo_public_api.py`، نتیجه 15 passed.
-- Wheel تازه پس از اصلاح cache و principal propagation: `/tmp/s3geo-m6-v9-wheel/smart_spatial_system-0.9.0-py3-none-any.whl`, SHA-256 `80dc194fee8f5fe650d792f5ebdcde5840089880049f38503d9aca5f2352bd64`. خارج checkout در `/tmp/s3geo-m6-venv9` نصب شد.
-- آزمون رفتاری Wheel با `scripts/verify_s3geo_wheel.py`: **23 گروه پاس**؛ علاوه بر گروه‌های قبلی، `AnalysisApplication` با principal/scope واقعی و اجرای filter تا گرفتن نتیجه هم پاس شد. خروجی مسیر `s3geo` را از `/tmp/s3geo-m6-venv9/lib/python3.12/site-packages/s3geo/__init__.py` تأیید کرد؛ خروجی machine-readable در `M6-s3geo-wheel-v9-behavior.json` است.
+- Wheel تازه پس از اصلاح cache و principal propagation: the v0.9.0 wheel built for this verification, SHA-256 `80dc194fee8f5fe650d792f5ebdcde5840089880049f38503d9aca5f2352bd64`. خارج checkout در an independent temporary venv outside the checkout نصب شد.
+- آزمون رفتاری Wheel با `scripts/verify_s3geo_wheel.py`: **23 گروه پاس**؛ علاوه بر گروه‌های قبلی، `AnalysisApplication` با principal/scope واقعی و اجرای filter تا گرفتن نتیجه هم پاس شد. خروجی مسیر `s3geo` را از the installed S3Geo module inside the independent venv تأیید کرد؛ خروجی machine-readable در `M6-s3geo-wheel-v9-behavior.json` است.
 - آزمون S3 واقعی ParsPack با Wheel v9 API و تنظیمات `.env`: canary یکتا، `put → get → SHA-256 verify → delete` همگی پاس شدند؛ شیء canary حذف شد. هیچ credential یا کلید شیء در گزارش ثبت نشده است.
 - شکاف‌های صریح S3Geo پس از اجرای extras: اتصال موفق به PostGIS واقعی باقی است. query با provider زنده اجرا نشده؛ مورد آزمایش از `StaticLLMClient` استفاده می‌کند و benchmark مدل نیست. بنابراین جامعیت کامل همهٔ رفتارهای عمومی هنوز اثبات نشده است.
-- نصب Wheel v9 با `[postgis,raster,pdf,mcp,h3]` در `/tmp/s3geo-m6-extras-venv9` انجام شد. آزمون مثبت: H3 یک cell؛ rasterio یک GeoTIFF واقعی ۲×۲؛ WeasyPrint PDF با 9694 بایت؛ psycopg import و تلاش loopback به port بسته با خطای اتصال (بدون DB واقعی)؛ MCP stdio server با 82 ابزار.
+- نصب Wheel v9 با `[postgis,raster,pdf,mcp,h3]` در an independent temporary venv with optional extras انجام شد. آزمون مثبت: H3 یک cell؛ rasterio یک GeoTIFF واقعی ۲×۲؛ WeasyPrint PDF با 9694 بایت؛ psycopg import و تلاش loopback به port بسته با خطای اتصال (بدون DB واقعی)؛ MCP stdio server با 82 ابزار.
 
 ## وضعیت Gate
 

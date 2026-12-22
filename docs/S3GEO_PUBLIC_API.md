@@ -81,7 +81,7 @@ API مستقیم سطح پایین همچنان از namespaceهای `smart_spat
 
 ### شمار گروه‌ها و وضعیت آزمون رفتاری فعلی
 
-آخرین آزمون از Wheel v9 نصب‌شده در `/tmp/s3geo-m6-venv9` و از working directory برابر `/tmp` اجرا شد. مسیر import ثبت‌شده زیر همان venv و بیرون checkout بود. اسکریپت تکرارپذیر `scripts/verify_s3geo_wheel.py`، ۲۳ گروه رفتاری را اجرا کرد:
+آخرین آزمون از Wheel v9 نصب‌شده در an independent temporary venv outside the checkout و از working directory برابر `/tmp` اجرا شد. مسیر import ثبت‌شده زیر همان venv و بیرون checkout بود. اسکریپت تکرارپذیر `scripts/verify_s3geo_wheel.py`، ۲۳ گروه رفتاری را اجرا کرد:
 
 | گروه رفتاری | رفتار واقعی تأییدشده | وضعیت |
 |---|---|---|
@@ -109,7 +109,7 @@ API مستقیم سطح پایین همچنان از namespaceهای `smart_spat
 
 یک گروه رفتاری اضافه نیز نبود dependencyهای اختیاری را بررسی کرد: نبود rasterio، H3، psycopg و WeasyPrint خطای روشن/شکست کنترل‌شده می‌دهد؛ محیط Wheel همچنین بدون MCP بالا آمد و facade import شد.
 
-نصب مثبت extraها نیز روی همان Wheel در `/tmp/s3geo-m6-extras-venv9` اجرا شد: H3 یک cell ساخت، rasterio GeoTIFF واقعی ۲×۲ را خواند، WeasyPrint PDF واقعی ساخت، psycopg بار شد و خطای اتصال به پورت loopback بدون DB را برگرداند، و MCP server روی stdio بالا آمد و ۸۲ ابزار را معرفی کرد. همچنین با تنظیمات موجود در `.env` یک canary واقعی ParsPack اجرا شد: `ObjectArtifactStore.put`, `get`, مقایسهٔ SHA-256 و حذف شیء همگی پاس شدند؛ canary پاک‌سازی شد و credential/key ذخیره نشده است.
+نصب مثبت extraها نیز روی همان Wheel در an independent temporary venv with optional extras, outside the checkout اجرا شد: H3 یک cell ساخت، rasterio GeoTIFF واقعی ۲×۲ را خواند، WeasyPrint PDF واقعی ساخت، psycopg بار شد و خطای اتصال به پورت loopback بدون DB را برگرداند، و MCP server روی stdio بالا آمد و ۸۲ ابزار را معرفی کرد. همچنین با تنظیمات موجود در `.env` یک canary واقعی ParsPack اجرا شد: `ObjectArtifactStore.put`, `get`, مقایسهٔ SHA-256 و حذف شیء همگی پاس شدند؛ canary پاک‌سازی شد و credential/key ذخیره نشده است.
 
 **شکاف‌های باقی‌مانده:** اتصال موفق به PostGIS واقعی آزمایش نشده است. بنابراین ۲۳ گروه فوق، smoke مثبت extraها و canary واقعی S3 پاس‌اند ولی پوشش کامل همهٔ قابلیت‌های عمومی ادعا نمی‌شود.
 

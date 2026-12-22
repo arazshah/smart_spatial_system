@@ -419,18 +419,18 @@ var/
 Custom runtime root:
 
 bash
-SMART_SPATIAL_RUNTIME_DIR=/tmp/smart-spatial-runtime \
+SMART_SPATIAL_RUNTIME_DIR=./var/smart-spatial-runtime \
 PYTHONPATH=. uvicorn api.main:app --reload
 
 
 Uses:
 
 text
-/tmp/smart-spatial-runtime/outputs
-/tmp/smart-spatial-runtime/uploads
-/tmp/smart-spatial-runtime/projects
-/tmp/smart-spatial-runtime/reports
-/tmp/smart-spatial-runtime/cache
+./var/smart-spatial-runtime/outputs
+./var/smart-spatial-runtime/uploads
+./var/smart-spatial-runtime/projects
+./var/smart-spatial-runtime/reports
+./var/smart-spatial-runtime/cache
 
 Definition of Done
 text

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import tempfile
 from importlib.metadata import version
 from pathlib import Path
@@ -18,7 +19,10 @@ def main():
     installed = Path(smart_spatial_system.__file__).resolve()
     if installed.is_relative_to(root):
         raise RuntimeError("Smoke test must import the installed wheel outside the checkout.")
-    assert version("smart-spatial-system") == "0.9.0"
+    expected_version = os.environ.get("EXPECTED_PACKAGE_VERSION")
+    if not expected_version:
+        raise RuntimeError("Set EXPECTED_PACKAGE_VERSION to the release tag version.")
+    assert version("smart-spatial-system") == expected_version
     with tempfile.TemporaryDirectory() as temporary:
         folder = Path(temporary)
         config = OrchestratorServiceConfig(

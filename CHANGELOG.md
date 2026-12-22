@@ -1,9 +1,19 @@
-## 0.10.0 — 2026-12-22 (local release; publication not performed)
+## [0.10.0] - 2026-12-22
 
-- Extend the opt-in adaptive backend with deterministic GIS preconditions, bounded decision and planning providers, durable budgets, worker/runtime controls, provenance and replay support.
-- Expand S3Geo's public adaptive, planning, storage and orchestration access paths; validate the Wheel outside the checkout and exercise PostGIS read-only access.
-- Add M6 evaluation, runtime, fault and local Compose evidence. E05 still awaits independent review; E07 and M6 host acceptance remain open. Auto-act stays disabled.
-- This is a local package build only; no server deployment or PyPI publication was performed.
+### Added
+
+- Opt-in adaptive spatial-analysis workflows with deterministic GIS policy checks, bounded planning and decision-provider interfaces, budgets, runtime controls, provenance and replay support.
+- Public S3Geo access paths for adaptive analysis, planning, orchestration and storage, with behavioral wheel verification and examples.
+- Local Compose configuration and reproducible M6 runtime, fault-campaign and release evidence.
+
+### Changed
+
+- Extended `/query` and S3Geo while preserving existing query paths and keeping adaptive execution opt-in.
+- Added Chabokan OpenAI-compatible provider defaults to `.env.example`; Jev remains configured through its separate FarsiRouter endpoint.
+
+### Safety
+
+- Automatic action remains disabled pending independent E05 review. This package release does not imply Staging or Production acceptance.
 
 ## 0.9.0 — 2026-12-15
 

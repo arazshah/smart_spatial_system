@@ -1,6 +1,6 @@
 # شواهد verification نسخهٔ محلی 0.9.0
 
-تاریخ: ۲۰۲۶-۱۲-۱۵. محیط تست مجزا: `/tmp/sss-adaptive-venv`. دامنهٔ تکمیل‌شده: پیاده‌سازی محلی opt-in vector و ساخت بسته؛ نه استقرار، انتشار عمومی یا calibration واقعی مدل.
+تاریخ: ۲۰۲۶-۱۲-۱۵. آزمون‌ها در محیط‌های مجزای موقت اجرا شدند. دامنهٔ تکمیل‌شده: پیاده‌سازی محلی opt-in vector و ساخت بسته؛ نه استقرار، انتشار عمومی یا calibration واقعی مدل.
 
 ## نگاشت معیارهای طراحی به شواهد
 
@@ -36,10 +36,10 @@
 
 ## نتایج نهایی
 
-- مجموعهٔ نهایی: **2793 passed, 7 skipped, 10 warnings**، مدت 47.54 ثانیه؛ log: `/tmp/sss-adaptive-final-suite.log`.
+- مجموعهٔ نهایی: **2793 passed, 7 skipped, 10 warnings**، مدت 47.54 ثانیه؛ خروجی کامل در محیط اجرای محلی موقت نگهداری شد.
 - Ruff روی تمام کد و تست تغییرکرده: **All checks passed**. `git diff --check` نیز موفق بود.
-- wheel در venv تازه `/tmp/sss-adaptive-wheel-venv` نصب شد؛ smoke از `/tmp` بدون PYTHONPATH اجرا و موفق شد: import نصب‌شده، auth، project، upload، preview، packaged config، legacy query، restart history و adaptive vector filter واقعی.
-- smoke log: `/tmp/sss-adaptive-wheel-smoke.log`. تماس زندهٔ مدل در این آزمون وجود ندارد.
+- wheel در venv تازه و خارج checkout نصب شد؛ smoke موفق شد: import نصب‌شده، auth، project، upload، preview، packaged config، legacy query، restart history و adaptive vector filter واقعی.
+- تماس زندهٔ مدل در این آزمون وجود ندارد.
 - wheel SHA-256: `cade9b76efb1a88de504c97d03adfcbed5d5acab120d496547e847ea0ca832df`.
 - بسته: `dist/smart_spatial_system-0.9.0-py3-none-any.whl`. checksum فایل‌های نهایی در `dist/adaptive-0.9.0-SHA256SUMS.txt` نیز موجود است.
 - هشدارهای تست از مسیر raster موجود و deprecation تست HTTP بودند؛ skipها به معنی پوشش کامل همهٔ محیط‌های اختیاری نیستند.
@@ -48,4 +48,4 @@
 
 ## بررسی مجدد برای انتشار
 
-پس از نصب extras انتشار شامل MCP و H3: **2810 passed, 2 skipped, 9 warnings** در 59.14 ثانیه؛ log `/tmp/sss-release-pytest.log`. Ruff سراسری موفق؛ frontend: 62 unit tests، 4 browser tests، lint و build موفق؛ npm audit: صفر آسیب‌پذیری. بازبینی مستقل correctness نهایی ACCEPT بود. برای وضعیت نهایی انتشار، tag و workflow رسمی GitHub بررسی شود.
+پس از نصب extras انتشار شامل MCP و H3: **2810 passed, 2 skipped, 9 warnings** در 59.14 ثانیه. Ruff سراسری موفق؛ frontend: 62 unit tests، 4 browser tests، lint و build موفق؛ npm audit: صفر آسیب‌پذیری. بازبینی مستقل correctness نهایی ACCEPT بود. برای وضعیت نهایی انتشار، tag و workflow رسمی GitHub بررسی شود.

@@ -1,8 +1,9 @@
 # Pinned, reproducible backend dependency set — generated from requirements.txt
 # with `pip freeze` in a clean virtualenv. Regenerate with:
 #
-#   python -m venv /tmp/lockenv && /tmp/lockenv/bin/pip install -r requirements.txt
-#   /tmp/lockenv/bin/pip freeze | grep -v '^pip==' > requirements.lock
+#   lockenv="$(mktemp -d)"
+#   python -m venv "$lockenv" && "$lockenv/bin/pip" install -r requirements.txt
+#   "$lockenv/bin/pip" freeze | grep -v '^pip==' > requirements.lock
 #
 # requirements.txt stays the source of truth for direct/unpinned dependencies;
 # this file pins the full resolved set (including the geochat-sdk/geochat-kernel

@@ -18,8 +18,8 @@
     "built": true,
     "built_after_s3geo_facade_changes": true,
     "installed_outside_checkout": true,
-    "imports": "s3geo.adaptive, s3geo.orchestrator, s3geo.planning, s3geo.storage and representative public exports passed from /tmp/m6-wheel-final2-install-20261220",
-    "path": "/tmp/m6-wheel-final2-20261220/smart_spatial_system-0.9.0-py3-none-any.whl"
+    "imports": "s3geo.adaptive, s3geo.orchestrator, s3geo.planning, s3geo.storage and representative public exports passed; verified outside checkout (temporary path omitted)",
+    "path": "temporary path omitted; verification was outside checkout"
   },
   "verification": {
     "pytest": "3021 passed, 9 skipped, 10 warnings in 335.52s (final suite after S3Geo facade changes)",

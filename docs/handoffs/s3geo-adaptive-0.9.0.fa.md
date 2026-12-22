@@ -8,17 +8,16 @@
 
 مسیر پیشنهادی برای نسخهٔ منتشرشده: `python -m pip install --upgrade smart-spatial-system==0.9.0`. وجود نسخه را در [PyPI](https://pypi.org/project/smart-spatial-system/0.9.0/) و [Release](https://github.com/arazshah/smart_spatial_system/releases/tag/v0.9.0) بررسی کنید. اطلاعات زیر مسیر جایگزین برای wheel محلی آزمایش‌شده است.
 
-- مخزن: `/home/araz/Projects/Career/smart_spatial_system`
+- مخزن: [smart_spatial_system](https://github.com/arazshah/smart_spatial_system)
 - شاخه: `codex/adaptive-spatial-orchestration`
 - مبنای توسعه: `f76faf9`؛ مرجع نهایی انتشار tag `v0.9.0` است. checksum محلی ثبت‌شده مربوط به build آزمایشی پیش از commit است؛ فایل PyPI و GitHub Actions ممکن است checksum متفاوت داشته باشد.
-- wheel: `/home/araz/Projects/Career/smart_spatial_system/dist/smart_spatial_system-0.9.0-py3-none-any.whl`
-- source archive: `/home/araz/Projects/Career/smart_spatial_system/dist/smart_spatial_system-0.9.0.tar.gz`
+- wheel/source archive: در زمان تحویل محلی ساخته شده بودند و artifact پایدار انتشار نیستند؛ برای نصب عمومی از PyPI استفاده کنید.
 - checksum نهایی و نتیجهٔ verification در `docs/handoffs/adaptive-0.9.0-verification.fa.md` ثبت شده است.
 
 در محیط Python بک‌اند S3Geo، پس از انتخاب venv درست:
 
 ```bash
-python -m pip install /home/araz/Projects/Career/smart_spatial_system/dist/smart_spatial_system-0.9.0-py3-none-any.whl
+python -m pip install --upgrade smart-spatial-system==0.9.0
 python -c 'from importlib.metadata import version; from s3geo import analyze; print(version("smart-spatial-system"))'
 ```
 

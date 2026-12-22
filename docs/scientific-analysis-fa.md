@@ -2,12 +2,12 @@
 
 این نسخه لایهٔ امکان‌سنجی، استخراج محافظه‌کارانه نیازها و گزارش علمی را به همان QuerySpec، OP_CATALOG، DAG و CapabilityRegistry موجود اضافه می‌کند. موتور محاسباتی موازی ایجاد نشده است.
 
-## نصب در Alizadeh
+## نصب بسته
 
 پس از انتشار موفق PyPI:
 
 ```bash
-/home/araz/Projects/python/Alizadeh/.venv/bin/python -m pip install --upgrade 'smart_spatial_system[raster,pdf]==0.7.0'
+python -m pip install --upgrade 'smart-spatial-system[raster,pdf]'
 ```
 
 فایل‌های geo_workflow و خروجی‌های پیشین تغییر نمی‌کنند. برای استفاده از رفتار جدید باید فراخوانی زیر را به کار برد؛ صرف ارتقای پکیج، منطق قدیمی geo_workflow را بازنویسی نمی‌کند.
@@ -20,7 +20,7 @@ result = scientific_analysis(
     'NDVI و NDMI را محاسبه کن؛ آمار باندها را بده؛ کانی‌ها و عیار و ذخیره و احتمال '
     'کانه‌زایی را بررسی کن؛ کمبود داده و پیشنهاد داده تکمیلی و گزارش PDF فارسی بده.',
     'runs/scientific',
-    allowed_root='/home/araz/Projects/python/Alizadeh',
+    allowed_root='data',
     pdf=True,
 )
 print(result['output_dir'])

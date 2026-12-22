@@ -2,15 +2,15 @@
   "schema_version": 1,
   "status": "passed",
   "wheel": {
-    "path": "/tmp/s3geo-m6-v9-wheel/smart_spatial_system-0.9.0-py3-none-any.whl",
+    "path": "temporary path omitted; verification was outside checkout",
     "sha256": "80dc194fee8f5fe650d792f5ebdcde5840089880049f38503d9aca5f2352bd64"
   },
   "environment": {
-    "venv": "/tmp/s3geo-m6-venv9",
-    "cwd": "/tmp",
-    "installed_s3geo": "/tmp/s3geo-m6-venv9/lib/python3.12/site-packages/s3geo/__init__.py"
+    "venv": "temporary path omitted; verification was outside checkout",
+    "cwd": "working directory outside checkout",
+    "installed_s3geo": "temporary path omitted; verification was outside checkout"
   },
-  "command": "cd /tmp && /tmp/s3geo-m6-venv9/bin/python /home/araz/Projects/Career/smart_spatial_system/scripts/verify_s3geo_wheel.py",
+  "command": "Run scripts/verify_s3geo_wheel.py with the isolated environment Python and a working directory outside the checkout.",
   "behavioral_smoke": {
     "status": "passed",
     "groups": [
@@ -39,10 +39,10 @@
       "authorized-analysis-application-e2e"
     ],
     "count": 23,
-    "s3geo_file": "/tmp/s3geo-m6-venv9/lib/python3.12/site-packages/s3geo/__init__.py"
+    "s3geo_file": "temporary path omitted; verification was outside checkout"
   },
   "extras_positive": {
-    "venv": "/tmp/s3geo-m6-extras-venv9",
+    "venv": "temporary path omitted; verification was outside checkout",
     "extras": [
       "postgis",
       "raster",

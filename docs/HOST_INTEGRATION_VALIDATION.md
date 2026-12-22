@@ -32,7 +32,7 @@ Python 3.12.3؛ Node 24.20.0؛ npm 9.2؛ Chromium Playwright. ابتدا venv ج
 - binary backend: دانلود **8 MiB** با SHA-256، range 206/416، auth، 404 و traversal؛ preview برداری **12000 feature** با نمونه 100 و hash دانلود کامل. این‌ها characterization رفتار موجودند، نه ادعای Red برای قابلیت موجود.
 - release: mismatch نسخه/commit، dirty source، symlink فرزند و root، checksum و manifest آزموده‌اند. symlink root ابتدا شکست امنیتی واقعی داشت و رفع شد. اعتبارسنجی runtime base ابتدا قرمز سپس سبز؛ guardهای build برای URL credential/protocol-relative/backslash نیز موفق‌اند.
 
-لاگ اجرای محلی در `/tmp/sss-host-*.log` ذخیره شده است؛ این مسیرها artifact پایدار نیستند. CI همان فرمان‌ها را روی commit PR اجرا می‌کند و workflow انتشار دوباره آزمون، نصب wheel، archive و checksum را پیش از انتشار الزام می‌کند.
+لاگ اجرای محلی در فایل‌های log موقت محلی ذخیره شده است؛ این مسیرها artifact پایدار نیستند. CI همان فرمان‌ها را روی commit PR اجرا می‌کند و workflow انتشار دوباره آزمون، نصب wheel، archive و checksum را پیش از انتشار الزام می‌کند.
 
 ## دامنه و محدودیت‌ها
 

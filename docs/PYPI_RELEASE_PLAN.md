@@ -10,12 +10,11 @@ from the release workflow's own output: `pip install geochat-sdk==1.0.0`
 in a clean virtualenv pulls `geochat-kernel` with it, both import, and
 distribution and runtime versions match at 1.0.0 for both.
 
-`smart_spatial_system` is **prepared but not yet published**: step 4's
-dependency switch is done (its metadata now carries ordinary
-`geochat-sdk>=1.0.0` / `geochat-kernel>=1.0.0` requirements instead of
-git references, so the publish workflow's direct-URL guard passes). What
-remains is owner-only: the Trusted Publisher registration for this
-project, and pushing the `v0.1.0` tag.
+`smart_spatial_system` has published `0.9.0` on PyPI. The release workflow
+uses PyPI Trusted Publishing through the `pypi` GitHub environment; the
+successful `v0.9.0` workflow run verified that path. The `v0.10.0` tag is
+immutable but its workflow stopped at `npm audit` before the PyPI job, so
+that version is not on PyPI. The follow-up release candidate is `0.10.1`.
 
 ## The constraint that drove the whole order (now resolved)
 
@@ -54,10 +53,10 @@ successfully.
 
 ## Name availability
 
-Checked (2026-09): `smart-spatial-system`, `smart_spatial_system`,
-`geochat-sdk` and `geochat-kernel` all return 404 on PyPI, i.e. all four
-names are free. Re-check immediately before publishing — names can be
-taken at any time.
+Checked before the 0.10 release: `smart-spatial-system` is the existing
+PyPI project name, currently at `0.9.0`; `geochat-sdk` and
+`geochat-kernel` are also published. Re-check the target version through
+the PyPI JSON API immediately before tagging and publishing.
 
 ## What is already prepared
 
@@ -151,7 +150,7 @@ mistake in 1.0.0 means burning the number and publishing 1.0.1. TestPyPI
 (https://test.pypi.org) takes the same Trusted Publisher configuration and
 lets the whole flow be rehearsed.
 
-### Step 4 — Switch this package's dependencies, then release it
+### Step 4 — Build and release a version
 
 **Done** (the dependency switch). `pyproject.toml` now declares
 `geochat-sdk>=1.0.0` and `geochat-kernel>=1.0.0` instead of the two
@@ -163,12 +162,17 @@ workflow's direct-URL guard passes.
 references: they drive the Docker image and CI, which install from source
 on purpose and are unaffected by PyPI.
 
-**Remaining, owner-only:** register the Trusted Publisher for this project
-(step 1's table), then release:
+The Trusted Publisher is active: workflow `publish.yml` successfully
+published `0.9.0` through the repository's `pypi` environment. For each new
+version, merge the version and release notes through a PR, wait for CI, then
+run **Tag Release** from `main` with the matching version. The workflow
+creates an immutable tag and dispatches the top-level publish workflow for
+OIDC authentication to PyPI.
 
-```bash
-git tag v0.1.0 && git push origin v0.1.0
-```
+Do not move or reuse tags. For the 0.10 feature release, `v0.10.0` was
+created but the publishing workflow stopped at the frontend `npm audit`
+before the PyPI job, so PyPI still has no `0.10.0`; the follow-up release
+uses `0.10.1` after fixing the vulnerable transitive dependency.
 
 Later releases can instead run the **Tag Release** workflow
 (`.github/workflows/tag-release.yml`, Actions → "Tag Release" → version

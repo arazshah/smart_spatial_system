@@ -1,3 +1,14 @@
+## [0.10.1] - 2026-12-22
+
+### Fixed
+
+- Update the frontend lockfile's vulnerable transitive `semver` dependency from 6.3.1 to 6.3.2; `npm audit` reports no vulnerabilities.
+- Keep the public release verifier bound to the version provided by the release tag.
+
+### Release note
+
+- This is the first PyPI release of the 0.10 feature set. The immutable `v0.10.0` tag was created, but its release workflow stopped before PyPI upload after the frontend audit found the transitive vulnerability. The tag was not moved or reused.
+
 ## [0.10.0] - 2026-12-22
 
 ### Added

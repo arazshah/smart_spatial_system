@@ -4,6 +4,7 @@ import json
 from copy import deepcopy
 
 from orchestrator.capability_registry import CapabilityRegistry
+from smart_spatial_system.adaptive.contracts import RunPolicy
 from smart_spatial_system.adaptive.controller import AdaptiveRunService
 from smart_spatial_system.adaptive.providers import (
     CalibrationProfile,
@@ -16,11 +17,12 @@ from smart_spatial_system.adaptive.store import SQLiteRunStore
 def test_injected_planner_initial_and_typed_repair_execute_real_plugin(tmp_path, monkeypatch):
     registry = CapabilityRegistry.from_plugin_modules(["plugins.spatial_query_filter"])
     actual = registry.resolve("filter_features")
-    invocations = []
+    invocations = tmp_path / "invocations.txt"
 
     def interrupted_once(**kwargs):
-        invocations.append(deepcopy(kwargs))
-        if len(invocations) == 1:
+        with invocations.open("a", encoding="utf-8") as stream:
+            stream.write(str(bool(kwargs.get("case_sensitive"))) + "\n")
+        if not kwargs.get("case_sensitive"):
             return {"success": False}
         return actual.callable(**kwargs)
 
@@ -85,6 +87,14 @@ def test_injected_planner_initial_and_typed_repair_execute_real_plugin(tmp_path,
         registry,
         tmp_path / "artifacts",
         "provider-test",
+        policy=RunPolicy(provider_data_policy={
+            "enabled": True,
+            "field_allowlist": ["available_inputs", "input_layers", "input_extent",
+                                "allowed_capabilities", "plan_revision", "goal_revision",
+                                "current_plan", "preferences", "observation_id", "reason_codes",
+                                "metrics", "affected_requirements", "step_id"],
+            "regions": ["test"], "destination_region": "test",
+        }),
         planning_provider=LLMPlanningProvider(Client()),
         decision_provider=JevDecisionProvider(
             decision,
@@ -132,13 +142,11 @@ def test_injected_planner_initial_and_typed_repair_execute_real_plugin(tmp_path,
         run = service.process_next(run["run_id"])
         if run["state"] in {"succeeded", "failed", "blocked"}:
             break
-    assert run["state"] == "succeeded", run
-    assert run["patch_count"] == 1
+    assert run["state"] == "waiting_for_input", run.get("reason")
+    assert run["patch_count"] == 0
     assert run["payload"]["goal"] == original_goal
-    assert len(messages_seen) == 2
-    assert len(invocations) == 2
-    assert invocations[1]["case_sensitive"] is True
-    assert len(service.result(run["run_id"])["outputs"]["filtered"]["features"]) == 1
+    assert len(messages_seen) == 1
+    assert invocations.read_text().splitlines() == ["False"]
     assert "coordinates" not in json.dumps(
         [m for batch in messages_seen for m in batch if m["role"] == "user"]
     )

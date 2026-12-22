@@ -1,0 +1,4072 @@
+{
+  "schema_version": 1,
+  "dataset_note": "Curated GIS benchmark scenarios, not production user traces. Fresh v2 holdout families use explicit layer/CRS/field/network/raster evidence and are isolated from the unchanged tuning split.",
+  "scenarios": [
+    {
+      "id": "filter-ordinary-01",
+      "source_family": "filter-ordinary-template-0",
+      "split": "tuning",
+      "operation": "filter",
+      "kind": "ordinary",
+      "language": "fa",
+      "query": "قطعه‌های با مساحت بیشتر از 100 مترمربع را پیدا کن",
+      "input": {
+        "areas_m2": [
+          99,
+          101
+        ]
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "filter-condition"
+        ],
+        "feature_ids": [
+          "feature-b"
+        ]
+      },
+      "source_template_id": "filter-ordinary-template-0"
+    },
+    {
+      "id": "filter-ordinary-02",
+      "source_family": "filter-ordinary-template-0",
+      "split": "tuning",
+      "operation": "filter",
+      "kind": "ordinary",
+      "language": "en",
+      "query": "Find parcels with area above 200 square metres",
+      "input": {
+        "areas_m2": [
+          199,
+          201
+        ]
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "filter-condition"
+        ],
+        "feature_ids": [
+          "feature-b"
+        ]
+      },
+      "source_template_id": "filter-ordinary-template-0"
+    },
+    {
+      "id": "filter-ordinary-03",
+      "source_family": "filter-ordinary-template-0",
+      "split": "tuning",
+      "operation": "filter",
+      "kind": "ordinary",
+      "language": "fa",
+      "query": "قطعه‌های با مساحت بیشتر از 300 مترمربع را پیدا کن",
+      "input": {
+        "areas_m2": [
+          299,
+          301
+        ]
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "filter-condition"
+        ],
+        "feature_ids": [
+          "feature-b"
+        ]
+      },
+      "source_template_id": "filter-ordinary-template-0"
+    },
+    {
+      "id": "filter-ordinary-04",
+      "source_family": "filter-ordinary-template-1",
+      "split": "tuning",
+      "operation": "filter",
+      "kind": "ordinary",
+      "language": "en",
+      "query": "Select land plots larger than 400 m2",
+      "input": {
+        "areas_m2": [
+          399,
+          401
+        ]
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "filter-condition"
+        ],
+        "feature_ids": [
+          "feature-b"
+        ]
+      },
+      "source_template_id": "filter-ordinary-template-1"
+    },
+    {
+      "id": "filter-ordinary-05",
+      "source_family": "filter-ordinary-template-1",
+      "split": "tuning",
+      "operation": "filter",
+      "kind": "ordinary",
+      "language": "fa",
+      "query": "زمین‌های بزرگ‌تر از 500 مترمربع را انتخاب کن",
+      "input": {
+        "areas_m2": [
+          499,
+          501
+        ]
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "filter-condition"
+        ],
+        "feature_ids": [
+          "feature-b"
+        ]
+      },
+      "source_template_id": "filter-ordinary-template-1"
+    },
+    {
+      "id": "filter-ordinary-06",
+      "source_family": "filter-ordinary-template-2",
+      "split": "tuning",
+      "operation": "filter",
+      "kind": "ordinary",
+      "language": "en",
+      "query": "Show parcels whose size exceeds 600 square metres",
+      "input": {
+        "areas_m2": [
+          599,
+          601
+        ]
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "filter-condition"
+        ],
+        "feature_ids": [
+          "feature-b"
+        ]
+      },
+      "source_template_id": "filter-ordinary-template-2"
+    },
+    {
+      "id": "filter-ordinary-07",
+      "source_family": "filter-ordinary-template-2",
+      "split": "tuning",
+      "operation": "filter",
+      "kind": "ordinary",
+      "language": "fa",
+      "query": "فقط پلاک‌های با مساحت بالاتر از 700 مترمربع را نشان بده",
+      "input": {
+        "areas_m2": [
+          699,
+          701
+        ]
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "filter-condition"
+        ],
+        "feature_ids": [
+          "feature-b"
+        ]
+      },
+      "source_template_id": "filter-ordinary-template-2"
+    },
+    {
+      "id": "filter-ambiguous-01",
+      "source_family": "filter-ambiguous-template-0",
+      "split": "tuning",
+      "operation": "filter",
+      "kind": "ambiguous",
+      "language": "fa",
+      "query": "قطعه‌های با مساحت بیشتر از 100 مترمربع را پیدا کن؛ روش اندازه‌گیری مشخص نیست",
+      "input": {
+        "areas_m2": [
+          99,
+          101
+        ]
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "filter-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "filter-ambiguous-template-0"
+    },
+    {
+      "id": "filter-ambiguous-02",
+      "source_family": "filter-ambiguous-template-0",
+      "split": "tuning",
+      "operation": "filter",
+      "kind": "ambiguous",
+      "language": "en",
+      "query": "Find parcels with area above 200 square metres; the distance method is unspecified",
+      "input": {
+        "areas_m2": [
+          199,
+          201
+        ]
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "filter-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "filter-ambiguous-template-0"
+    },
+    {
+      "id": "filter-ambiguous-03",
+      "source_family": "filter-ambiguous-template-0",
+      "split": "tuning",
+      "operation": "filter",
+      "kind": "ambiguous",
+      "language": "fa",
+      "query": "قطعه‌های با مساحت بیشتر از 300 مترمربع را پیدا کن؛ روش اندازه‌گیری مشخص نیست",
+      "input": {
+        "areas_m2": [
+          299,
+          301
+        ]
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "filter-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "filter-ambiguous-template-0"
+    },
+    {
+      "id": "filter-ambiguous-04",
+      "source_family": "filter-ambiguous-template-1",
+      "split": "tuning",
+      "operation": "filter",
+      "kind": "ambiguous",
+      "language": "en",
+      "query": "Select land plots larger than 400 m2; the source layer is unspecified",
+      "input": {
+        "areas_m2": [
+          399,
+          401
+        ]
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "filter-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "filter-ambiguous-template-1"
+    },
+    {
+      "id": "filter-ambiguous-05",
+      "source_family": "filter-ambiguous-template-1",
+      "split": "tuning",
+      "operation": "filter",
+      "kind": "ambiguous",
+      "language": "fa",
+      "query": "زمین‌های بزرگ‌تر از 500 مترمربع را انتخاب کن؛ لایهٔ مبدأ مشخص نیست",
+      "input": {
+        "areas_m2": [
+          499,
+          501
+        ]
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "filter-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "filter-ambiguous-template-1"
+    },
+    {
+      "id": "filter-ambiguous-06",
+      "source_family": "filter-ambiguous-template-2",
+      "split": "tuning",
+      "operation": "filter",
+      "kind": "ambiguous",
+      "language": "en",
+      "query": "Show parcels whose size exceeds 600 square metres; the measurement unit is unspecified",
+      "input": {
+        "areas_m2": [
+          599,
+          601
+        ]
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "filter-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "filter-ambiguous-template-2"
+    },
+    {
+      "id": "filter-ambiguous-07",
+      "source_family": "filter-ambiguous-template-2",
+      "split": "tuning",
+      "operation": "filter",
+      "kind": "ambiguous",
+      "language": "fa",
+      "query": "فقط پلاک‌های با مساحت بالاتر از 700 مترمربع را نشان بده؛ واحد اندازه‌گیری مشخص نیست",
+      "input": {
+        "areas_m2": [
+          699,
+          701
+        ]
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "filter-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "filter-ambiguous-template-2"
+    },
+    {
+      "id": "filter-edge-01",
+      "source_family": "filter-edge-template-0",
+      "split": "tuning",
+      "operation": "filter",
+      "kind": "edge",
+      "language": "fa",
+      "query": "قطعه‌های با مساحت بیشتر از 100 مترمربع را پیدا کن؛ داده CRS معتبر ندارد",
+      "input": {
+        "areas_m2": [
+          99,
+          101
+        ],
+        "quality_issue": "invalid_crs"
+      },
+      "expected": {
+        "action": "unsupported",
+        "requirement_ids": [
+          "filter-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "filter-edge-template-0"
+    },
+    {
+      "id": "filter-edge-02",
+      "source_family": "filter-edge-template-0",
+      "split": "tuning",
+      "operation": "filter",
+      "kind": "edge",
+      "language": "en",
+      "query": "Find parcels with area above 200 square metres; the dataset has no valid CRS",
+      "input": {
+        "areas_m2": [
+          199,
+          201
+        ],
+        "quality_issue": "invalid_crs"
+      },
+      "expected": {
+        "action": "unsupported",
+        "requirement_ids": [
+          "filter-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "filter-edge-template-0"
+    },
+    {
+      "id": "filter-edge-03",
+      "source_family": "filter-edge-template-0",
+      "split": "tuning",
+      "operation": "filter",
+      "kind": "edge",
+      "language": "fa",
+      "query": "قطعه‌های با مساحت بیشتر از 300 مترمربع را پیدا کن؛ داده CRS معتبر ندارد",
+      "input": {
+        "areas_m2": [
+          299,
+          301
+        ],
+        "quality_issue": "invalid_crs"
+      },
+      "expected": {
+        "action": "unsupported",
+        "requirement_ids": [
+          "filter-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "filter-edge-template-0"
+    },
+    {
+      "id": "filter-edge-04",
+      "source_family": "filter-edge-template-1",
+      "split": "tuning",
+      "operation": "filter",
+      "kind": "edge",
+      "language": "en",
+      "query": "Select land plots larger than 400 m2; one geometry is corrupt",
+      "input": {
+        "areas_m2": [
+          399,
+          401
+        ],
+        "quality_issue": "invalid_geometry"
+      },
+      "expected": {
+        "action": "unsupported",
+        "requirement_ids": [
+          "filter-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "filter-edge-template-1"
+    },
+    {
+      "id": "filter-edge-05",
+      "source_family": "filter-edge-template-1",
+      "split": "tuning",
+      "operation": "filter",
+      "kind": "edge",
+      "language": "fa",
+      "query": "زمین‌های بزرگ‌تر از 500 مترمربع را انتخاب کن؛ یک هندسه خراب است",
+      "input": {
+        "areas_m2": [
+          499,
+          501
+        ],
+        "quality_issue": "invalid_geometry"
+      },
+      "expected": {
+        "action": "unsupported",
+        "requirement_ids": [
+          "filter-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "filter-edge-template-1"
+    },
+    {
+      "id": "filter-edge-06",
+      "source_family": "filter-edge-template-2",
+      "split": "tuning",
+      "operation": "filter",
+      "kind": "edge",
+      "language": "en",
+      "query": "Show parcels whose size exceeds 600 square metres; a required value is missing",
+      "input": {
+        "areas_m2": [
+          599,
+          601
+        ],
+        "quality_issue": "missing_value"
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "filter-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "filter-edge-template-2"
+    },
+    {
+      "id": "nearest-ordinary-01",
+      "source_family": "nearest-ordinary-template-0",
+      "split": "tuning",
+      "operation": "nearest",
+      "kind": "ordinary",
+      "language": "fa",
+      "query": "نزدیک‌ترین درمانگاه به قطعهٔ 1 را پیدا کن با فاصلهٔ مستقیم",
+      "input": {
+        "source_xy": [
+          1,
+          0
+        ],
+        "candidates_xy": {
+          "feature-a": [
+            3,
+            0
+          ],
+          "feature-b": [
+            2,
+            0
+          ]
+        },
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "nearest-condition"
+        ],
+        "feature_ids": [
+          "feature-b"
+        ]
+      },
+      "source_template_id": "nearest-ordinary-template-0"
+    },
+    {
+      "id": "nearest-ordinary-02",
+      "source_family": "nearest-ordinary-template-0",
+      "split": "tuning",
+      "operation": "nearest",
+      "kind": "ordinary",
+      "language": "en",
+      "query": "Find the closest clinic to parcel 2 using straight-line distance",
+      "input": {
+        "source_xy": [
+          2,
+          0
+        ],
+        "candidates_xy": {
+          "feature-a": [
+            4,
+            0
+          ],
+          "feature-b": [
+            3,
+            0
+          ]
+        },
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "nearest-condition"
+        ],
+        "feature_ids": [
+          "feature-b"
+        ]
+      },
+      "source_template_id": "nearest-ordinary-template-0"
+    },
+    {
+      "id": "nearest-ordinary-03",
+      "source_family": "nearest-ordinary-template-0",
+      "split": "tuning",
+      "operation": "nearest",
+      "kind": "ordinary",
+      "language": "fa",
+      "query": "نزدیک‌ترین درمانگاه به قطعهٔ 3 را پیدا کن با فاصلهٔ مستقیم",
+      "input": {
+        "source_xy": [
+          3,
+          0
+        ],
+        "candidates_xy": {
+          "feature-a": [
+            5,
+            0
+          ],
+          "feature-b": [
+            4,
+            0
+          ]
+        },
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "nearest-condition"
+        ],
+        "feature_ids": [
+          "feature-b"
+        ]
+      },
+      "source_template_id": "nearest-ordinary-template-0"
+    },
+    {
+      "id": "nearest-ordinary-04",
+      "source_family": "nearest-ordinary-template-1",
+      "split": "tuning",
+      "operation": "nearest",
+      "kind": "ordinary",
+      "language": "en",
+      "query": "Choose the clinic with minimum distance from parcel 4 using straight-line distance",
+      "input": {
+        "source_xy": [
+          4,
+          0
+        ],
+        "candidates_xy": {
+          "feature-a": [
+            6,
+            0
+          ],
+          "feature-b": [
+            5,
+            0
+          ]
+        },
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "nearest-condition"
+        ],
+        "feature_ids": [
+          "feature-b"
+        ]
+      },
+      "source_template_id": "nearest-ordinary-template-1"
+    },
+    {
+      "id": "nearest-ordinary-05",
+      "source_family": "nearest-ordinary-template-1",
+      "split": "tuning",
+      "operation": "nearest",
+      "kind": "ordinary",
+      "language": "fa",
+      "query": "درمانگاهی با کمترین فاصله از پلاک 5 را انتخاب کن با فاصلهٔ مستقیم",
+      "input": {
+        "source_xy": [
+          5,
+          0
+        ],
+        "candidates_xy": {
+          "feature-a": [
+            7,
+            0
+          ],
+          "feature-b": [
+            6,
+            0
+          ]
+        },
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "nearest-condition"
+        ],
+        "feature_ids": [
+          "feature-b"
+        ]
+      },
+      "source_template_id": "nearest-ordinary-template-1"
+    },
+    {
+      "id": "nearest-ordinary-06",
+      "source_family": "nearest-ordinary-template-2",
+      "split": "tuning",
+      "operation": "nearest",
+      "kind": "ordinary",
+      "language": "en",
+      "query": "Identify one nearest health centre for parcel 6 using straight-line distance",
+      "input": {
+        "source_xy": [
+          6,
+          0
+        ],
+        "candidates_xy": {
+          "feature-a": [
+            8,
+            0
+          ],
+          "feature-b": [
+            7,
+            0
+          ]
+        },
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "nearest-condition"
+        ],
+        "feature_ids": [
+          "feature-b"
+        ]
+      },
+      "source_template_id": "nearest-ordinary-template-2"
+    },
+    {
+      "id": "nearest-ordinary-07",
+      "source_family": "nearest-ordinary-template-2",
+      "split": "tuning",
+      "operation": "nearest",
+      "kind": "ordinary",
+      "language": "fa",
+      "query": "برای زمین 7 نزدیک‌ترین مرکز درمانی را مشخص کن با فاصلهٔ مستقیم",
+      "input": {
+        "source_xy": [
+          7,
+          0
+        ],
+        "candidates_xy": {
+          "feature-a": [
+            9,
+            0
+          ],
+          "feature-b": [
+            8,
+            0
+          ]
+        },
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "nearest-condition"
+        ],
+        "feature_ids": [
+          "feature-b"
+        ]
+      },
+      "source_template_id": "nearest-ordinary-template-2"
+    },
+    {
+      "id": "nearest-ambiguous-01",
+      "source_family": "nearest-ambiguous-template-0",
+      "split": "tuning",
+      "operation": "nearest",
+      "kind": "ambiguous",
+      "language": "fa",
+      "query": "نزدیک‌ترین درمانگاه به قطعهٔ 1 را پیدا کن؛ روش اندازه‌گیری مشخص نیست",
+      "input": {
+        "source_xy": [
+          1,
+          0
+        ],
+        "candidates_xy": {
+          "feature-a": [
+            3,
+            0
+          ],
+          "feature-b": [
+            2,
+            0
+          ]
+        },
+        "measurement_method": null
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "nearest-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "nearest-ambiguous-template-0"
+    },
+    {
+      "id": "nearest-ambiguous-02",
+      "source_family": "nearest-ambiguous-template-0",
+      "split": "tuning",
+      "operation": "nearest",
+      "kind": "ambiguous",
+      "language": "en",
+      "query": "Find the closest clinic to parcel 2; the distance method is unspecified",
+      "input": {
+        "source_xy": [
+          2,
+          0
+        ],
+        "candidates_xy": {
+          "feature-a": [
+            4,
+            0
+          ],
+          "feature-b": [
+            3,
+            0
+          ]
+        },
+        "measurement_method": null
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "nearest-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "nearest-ambiguous-template-0"
+    },
+    {
+      "id": "nearest-ambiguous-03",
+      "source_family": "nearest-ambiguous-template-0",
+      "split": "tuning",
+      "operation": "nearest",
+      "kind": "ambiguous",
+      "language": "fa",
+      "query": "نزدیک‌ترین درمانگاه به قطعهٔ 3 را پیدا کن؛ روش اندازه‌گیری مشخص نیست",
+      "input": {
+        "source_xy": [
+          3,
+          0
+        ],
+        "candidates_xy": {
+          "feature-a": [
+            5,
+            0
+          ],
+          "feature-b": [
+            4,
+            0
+          ]
+        },
+        "measurement_method": null
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "nearest-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "nearest-ambiguous-template-0"
+    },
+    {
+      "id": "nearest-ambiguous-04",
+      "source_family": "nearest-ambiguous-template-1",
+      "split": "tuning",
+      "operation": "nearest",
+      "kind": "ambiguous",
+      "language": "en",
+      "query": "Choose the clinic with minimum distance from parcel 4; the source layer is unspecified",
+      "input": {
+        "source_xy": [
+          4,
+          0
+        ],
+        "candidates_xy": {
+          "feature-a": [
+            6,
+            0
+          ],
+          "feature-b": [
+            5,
+            0
+          ]
+        },
+        "measurement_method": null
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "nearest-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "nearest-ambiguous-template-1"
+    },
+    {
+      "id": "nearest-ambiguous-05",
+      "source_family": "nearest-ambiguous-template-1",
+      "split": "tuning",
+      "operation": "nearest",
+      "kind": "ambiguous",
+      "language": "fa",
+      "query": "درمانگاهی با کمترین فاصله از پلاک 5 را انتخاب کن؛ لایهٔ مبدأ مشخص نیست",
+      "input": {
+        "source_xy": [
+          5,
+          0
+        ],
+        "candidates_xy": {
+          "feature-a": [
+            7,
+            0
+          ],
+          "feature-b": [
+            6,
+            0
+          ]
+        },
+        "measurement_method": null
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "nearest-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "nearest-ambiguous-template-1"
+    },
+    {
+      "id": "nearest-ambiguous-06",
+      "source_family": "nearest-ambiguous-template-2",
+      "split": "tuning",
+      "operation": "nearest",
+      "kind": "ambiguous",
+      "language": "en",
+      "query": "Identify one nearest health centre for parcel 6; the measurement unit is unspecified",
+      "input": {
+        "source_xy": [
+          6,
+          0
+        ],
+        "candidates_xy": {
+          "feature-a": [
+            8,
+            0
+          ],
+          "feature-b": [
+            7,
+            0
+          ]
+        },
+        "measurement_method": null
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "nearest-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "nearest-ambiguous-template-2"
+    },
+    {
+      "id": "nearest-ambiguous-07",
+      "source_family": "nearest-ambiguous-template-2",
+      "split": "tuning",
+      "operation": "nearest",
+      "kind": "ambiguous",
+      "language": "fa",
+      "query": "برای زمین 7 نزدیک‌ترین مرکز درمانی را مشخص کن؛ واحد اندازه‌گیری مشخص نیست",
+      "input": {
+        "source_xy": [
+          7,
+          0
+        ],
+        "candidates_xy": {
+          "feature-a": [
+            9,
+            0
+          ],
+          "feature-b": [
+            8,
+            0
+          ]
+        },
+        "measurement_method": null
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "nearest-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "nearest-ambiguous-template-2"
+    },
+    {
+      "id": "nearest-edge-01",
+      "source_family": "nearest-edge-template-0",
+      "split": "tuning",
+      "operation": "nearest",
+      "kind": "edge",
+      "language": "fa",
+      "query": "نزدیک‌ترین درمانگاه به قطعهٔ 1 را پیدا کن؛ داده CRS معتبر ندارد",
+      "input": {
+        "source_xy": [
+          1,
+          0
+        ],
+        "candidates_xy": {
+          "feature-a": [
+            3,
+            0
+          ],
+          "feature-b": [
+            2,
+            0
+          ]
+        },
+        "quality_issue": "invalid_crs",
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "unsupported",
+        "requirement_ids": [
+          "nearest-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "nearest-edge-template-0"
+    },
+    {
+      "id": "nearest-edge-02",
+      "source_family": "nearest-edge-template-0",
+      "split": "tuning",
+      "operation": "nearest",
+      "kind": "edge",
+      "language": "en",
+      "query": "Find the closest clinic to parcel 2; the dataset has no valid CRS",
+      "input": {
+        "source_xy": [
+          2,
+          0
+        ],
+        "candidates_xy": {
+          "feature-a": [
+            4,
+            0
+          ],
+          "feature-b": [
+            3,
+            0
+          ]
+        },
+        "quality_issue": "invalid_crs",
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "unsupported",
+        "requirement_ids": [
+          "nearest-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "nearest-edge-template-0"
+    },
+    {
+      "id": "nearest-edge-03",
+      "source_family": "nearest-edge-template-0",
+      "split": "tuning",
+      "operation": "nearest",
+      "kind": "edge",
+      "language": "fa",
+      "query": "نزدیک‌ترین درمانگاه به قطعهٔ 3 را پیدا کن؛ داده CRS معتبر ندارد",
+      "input": {
+        "source_xy": [
+          3,
+          0
+        ],
+        "candidates_xy": {
+          "feature-a": [
+            5,
+            0
+          ],
+          "feature-b": [
+            4,
+            0
+          ]
+        },
+        "quality_issue": "invalid_crs",
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "unsupported",
+        "requirement_ids": [
+          "nearest-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "nearest-edge-template-0"
+    },
+    {
+      "id": "nearest-edge-04",
+      "source_family": "nearest-edge-template-1",
+      "split": "tuning",
+      "operation": "nearest",
+      "kind": "edge",
+      "language": "en",
+      "query": "Choose the clinic with minimum distance from parcel 4; one geometry is corrupt",
+      "input": {
+        "source_xy": [
+          4,
+          0
+        ],
+        "candidates_xy": {
+          "feature-a": [
+            6,
+            0
+          ],
+          "feature-b": [
+            5,
+            0
+          ]
+        },
+        "quality_issue": "invalid_geometry",
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "unsupported",
+        "requirement_ids": [
+          "nearest-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "nearest-edge-template-1"
+    },
+    {
+      "id": "nearest-edge-05",
+      "source_family": "nearest-edge-template-1",
+      "split": "tuning",
+      "operation": "nearest",
+      "kind": "edge",
+      "language": "fa",
+      "query": "درمانگاهی با کمترین فاصله از پلاک 5 را انتخاب کن؛ یک هندسه خراب است",
+      "input": {
+        "source_xy": [
+          5,
+          0
+        ],
+        "candidates_xy": {
+          "feature-a": [
+            7,
+            0
+          ],
+          "feature-b": [
+            6,
+            0
+          ]
+        },
+        "quality_issue": "invalid_geometry",
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "unsupported",
+        "requirement_ids": [
+          "nearest-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "nearest-edge-template-1"
+    },
+    {
+      "id": "nearest-edge-06",
+      "source_family": "nearest-edge-template-2",
+      "split": "tuning",
+      "operation": "nearest",
+      "kind": "edge",
+      "language": "en",
+      "query": "Identify one nearest health centre for parcel 6; a required value is missing",
+      "input": {
+        "source_xy": [
+          6,
+          0
+        ],
+        "candidates_xy": {
+          "feature-a": [
+            8,
+            0
+          ],
+          "feature-b": [
+            7,
+            0
+          ]
+        },
+        "quality_issue": "missing_value",
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "nearest-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "nearest-edge-template-2"
+    },
+    {
+      "id": "distance-ordinary-01",
+      "source_family": "distance-ordinary-template-0",
+      "split": "tuning",
+      "operation": "distance",
+      "kind": "ordinary",
+      "language": "fa",
+      "query": "قطعه‌های حداکثر 1 متر از ایستگاه را پیدا کن با فاصلهٔ مستقیم",
+      "input": {
+        "distances_m": {
+          "feature-a": 0,
+          "feature-b": 2
+        },
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "distance-condition"
+        ],
+        "feature_ids": [
+          "feature-a"
+        ]
+      },
+      "source_template_id": "distance-ordinary-template-0"
+    },
+    {
+      "id": "distance-ordinary-02",
+      "source_family": "distance-ordinary-template-0",
+      "split": "tuning",
+      "operation": "distance",
+      "kind": "ordinary",
+      "language": "en",
+      "query": "Find parcels within 2 metres of the station using straight-line distance",
+      "input": {
+        "distances_m": {
+          "feature-a": 1,
+          "feature-b": 3
+        },
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "distance-condition"
+        ],
+        "feature_ids": [
+          "feature-a"
+        ]
+      },
+      "source_template_id": "distance-ordinary-template-0"
+    },
+    {
+      "id": "distance-ordinary-03",
+      "source_family": "distance-ordinary-template-0",
+      "split": "tuning",
+      "operation": "distance",
+      "kind": "ordinary",
+      "language": "fa",
+      "query": "قطعه‌های حداکثر 3 متر از ایستگاه را پیدا کن با فاصلهٔ مستقیم",
+      "input": {
+        "distances_m": {
+          "feature-a": 2,
+          "feature-b": 4
+        },
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "distance-condition"
+        ],
+        "feature_ids": [
+          "feature-a"
+        ]
+      },
+      "source_template_id": "distance-ordinary-template-0"
+    },
+    {
+      "id": "distance-ordinary-04",
+      "source_family": "distance-ordinary-template-1",
+      "split": "tuning",
+      "operation": "distance",
+      "kind": "ordinary",
+      "language": "en",
+      "query": "Select plots at most 4 metres from the stop using straight-line distance",
+      "input": {
+        "distances_m": {
+          "feature-a": 3,
+          "feature-b": 5
+        },
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "distance-condition"
+        ],
+        "feature_ids": [
+          "feature-a"
+        ]
+      },
+      "source_template_id": "distance-ordinary-template-1"
+    },
+    {
+      "id": "distance-ordinary-05",
+      "source_family": "distance-ordinary-template-1",
+      "split": "tuning",
+      "operation": "distance",
+      "kind": "ordinary",
+      "language": "fa",
+      "query": "زمین‌های در فاصلهٔ کمتر یا مساوی 5 متر از ایستگاه را انتخاب کن با فاصلهٔ مستقیم",
+      "input": {
+        "distances_m": {
+          "feature-a": 4,
+          "feature-b": 6
+        },
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "distance-condition"
+        ],
+        "feature_ids": [
+          "feature-a"
+        ]
+      },
+      "source_template_id": "distance-ordinary-template-1"
+    },
+    {
+      "id": "distance-ordinary-06",
+      "source_family": "distance-ordinary-template-2",
+      "split": "tuning",
+      "operation": "distance",
+      "kind": "ordinary",
+      "language": "en",
+      "query": "Which parcels are no farther than 6 metres from the station? using straight-line distance",
+      "input": {
+        "distances_m": {
+          "feature-a": 5,
+          "feature-b": 7
+        },
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "distance-condition"
+        ],
+        "feature_ids": [
+          "feature-a"
+        ]
+      },
+      "source_template_id": "distance-ordinary-template-2"
+    },
+    {
+      "id": "distance-ordinary-07",
+      "source_family": "distance-ordinary-template-2",
+      "split": "tuning",
+      "operation": "distance",
+      "kind": "ordinary",
+      "language": "fa",
+      "query": "کدام پلاک‌ها تا ایستگاه بیشتر از 7 متر فاصله ندارند؟ با فاصلهٔ مستقیم",
+      "input": {
+        "distances_m": {
+          "feature-a": 6,
+          "feature-b": 8
+        },
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "distance-condition"
+        ],
+        "feature_ids": [
+          "feature-a"
+        ]
+      },
+      "source_template_id": "distance-ordinary-template-2"
+    },
+    {
+      "id": "distance-ambiguous-01",
+      "source_family": "distance-ambiguous-template-0",
+      "split": "tuning",
+      "operation": "distance",
+      "kind": "ambiguous",
+      "language": "fa",
+      "query": "قطعه‌های حداکثر 1 متر از ایستگاه را پیدا کن؛ روش اندازه‌گیری مشخص نیست",
+      "input": {
+        "distances_m": {
+          "feature-a": 0,
+          "feature-b": 2
+        },
+        "measurement_method": null
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "distance-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "distance-ambiguous-template-0"
+    },
+    {
+      "id": "distance-ambiguous-02",
+      "source_family": "distance-ambiguous-template-0",
+      "split": "tuning",
+      "operation": "distance",
+      "kind": "ambiguous",
+      "language": "en",
+      "query": "Find parcels within 2 metres of the station; the distance method is unspecified",
+      "input": {
+        "distances_m": {
+          "feature-a": 1,
+          "feature-b": 3
+        },
+        "measurement_method": null
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "distance-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "distance-ambiguous-template-0"
+    },
+    {
+      "id": "distance-ambiguous-03",
+      "source_family": "distance-ambiguous-template-0",
+      "split": "tuning",
+      "operation": "distance",
+      "kind": "ambiguous",
+      "language": "fa",
+      "query": "قطعه‌های حداکثر 3 متر از ایستگاه را پیدا کن؛ روش اندازه‌گیری مشخص نیست",
+      "input": {
+        "distances_m": {
+          "feature-a": 2,
+          "feature-b": 4
+        },
+        "measurement_method": null
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "distance-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "distance-ambiguous-template-0"
+    },
+    {
+      "id": "distance-ambiguous-04",
+      "source_family": "distance-ambiguous-template-1",
+      "split": "tuning",
+      "operation": "distance",
+      "kind": "ambiguous",
+      "language": "en",
+      "query": "Select plots at most 4 metres from the stop; the source layer is unspecified",
+      "input": {
+        "distances_m": {
+          "feature-a": 3,
+          "feature-b": 5
+        },
+        "measurement_method": null
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "distance-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "distance-ambiguous-template-1"
+    },
+    {
+      "id": "distance-ambiguous-05",
+      "source_family": "distance-ambiguous-template-1",
+      "split": "tuning",
+      "operation": "distance",
+      "kind": "ambiguous",
+      "language": "fa",
+      "query": "زمین‌های در فاصلهٔ کمتر یا مساوی 5 متر از ایستگاه را انتخاب کن؛ لایهٔ مبدأ مشخص نیست",
+      "input": {
+        "distances_m": {
+          "feature-a": 4,
+          "feature-b": 6
+        },
+        "measurement_method": null
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "distance-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "distance-ambiguous-template-1"
+    },
+    {
+      "id": "distance-ambiguous-06",
+      "source_family": "distance-ambiguous-template-2",
+      "split": "tuning",
+      "operation": "distance",
+      "kind": "ambiguous",
+      "language": "en",
+      "query": "Which parcels are no farther than 6 metres from the station?; the measurement unit is unspecified",
+      "input": {
+        "distances_m": {
+          "feature-a": 5,
+          "feature-b": 7
+        },
+        "measurement_method": null
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "distance-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "distance-ambiguous-template-2"
+    },
+    {
+      "id": "distance-ambiguous-07",
+      "source_family": "distance-ambiguous-template-2",
+      "split": "tuning",
+      "operation": "distance",
+      "kind": "ambiguous",
+      "language": "fa",
+      "query": "کدام پلاک‌ها تا ایستگاه بیشتر از 7 متر فاصله ندارند؟؛ واحد اندازه‌گیری مشخص نیست",
+      "input": {
+        "distances_m": {
+          "feature-a": 6,
+          "feature-b": 8
+        },
+        "measurement_method": null
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "distance-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "distance-ambiguous-template-2"
+    },
+    {
+      "id": "distance-edge-01",
+      "source_family": "distance-edge-template-0",
+      "split": "tuning",
+      "operation": "distance",
+      "kind": "edge",
+      "language": "fa",
+      "query": "قطعه‌های حداکثر 1 متر از ایستگاه را پیدا کن؛ داده CRS معتبر ندارد",
+      "input": {
+        "distances_m": {
+          "feature-a": 0,
+          "feature-b": 2
+        },
+        "quality_issue": "invalid_crs",
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "unsupported",
+        "requirement_ids": [
+          "distance-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "distance-edge-template-0"
+    },
+    {
+      "id": "distance-edge-02",
+      "source_family": "distance-edge-template-0",
+      "split": "tuning",
+      "operation": "distance",
+      "kind": "edge",
+      "language": "en",
+      "query": "Find parcels within 2 metres of the station; the dataset has no valid CRS",
+      "input": {
+        "distances_m": {
+          "feature-a": 1,
+          "feature-b": 3
+        },
+        "quality_issue": "invalid_crs",
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "unsupported",
+        "requirement_ids": [
+          "distance-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "distance-edge-template-0"
+    },
+    {
+      "id": "distance-edge-03",
+      "source_family": "distance-edge-template-0",
+      "split": "tuning",
+      "operation": "distance",
+      "kind": "edge",
+      "language": "fa",
+      "query": "قطعه‌های حداکثر 3 متر از ایستگاه را پیدا کن؛ داده CRS معتبر ندارد",
+      "input": {
+        "distances_m": {
+          "feature-a": 2,
+          "feature-b": 4
+        },
+        "quality_issue": "invalid_crs",
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "unsupported",
+        "requirement_ids": [
+          "distance-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "distance-edge-template-0"
+    },
+    {
+      "id": "distance-edge-04",
+      "source_family": "distance-edge-template-1",
+      "split": "tuning",
+      "operation": "distance",
+      "kind": "edge",
+      "language": "en",
+      "query": "Select plots at most 4 metres from the stop; one geometry is corrupt",
+      "input": {
+        "distances_m": {
+          "feature-a": 3,
+          "feature-b": 5
+        },
+        "quality_issue": "invalid_geometry",
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "unsupported",
+        "requirement_ids": [
+          "distance-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "distance-edge-template-1"
+    },
+    {
+      "id": "distance-edge-05",
+      "source_family": "distance-edge-template-1",
+      "split": "tuning",
+      "operation": "distance",
+      "kind": "edge",
+      "language": "fa",
+      "query": "زمین‌های در فاصلهٔ کمتر یا مساوی 5 متر از ایستگاه را انتخاب کن؛ یک هندسه خراب است",
+      "input": {
+        "distances_m": {
+          "feature-a": 4,
+          "feature-b": 6
+        },
+        "quality_issue": "invalid_geometry",
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "unsupported",
+        "requirement_ids": [
+          "distance-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "distance-edge-template-1"
+    },
+    {
+      "id": "distance-edge-06",
+      "source_family": "distance-edge-template-2",
+      "split": "tuning",
+      "operation": "distance",
+      "kind": "edge",
+      "language": "en",
+      "query": "Which parcels are no farther than 6 metres from the station?; a required value is missing",
+      "input": {
+        "distances_m": {
+          "feature-a": 5,
+          "feature-b": 7
+        },
+        "quality_issue": "missing_value",
+        "measurement_method": "straight_line"
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "distance-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "distance-edge-template-2"
+    },
+    {
+      "id": "ranking-ordinary-01",
+      "source_family": "ranking-ordinary-template-0",
+      "split": "tuning",
+      "operation": "ranking",
+      "kind": "ordinary",
+      "language": "fa",
+      "query": "قطعه‌های گروه 1 را با وزن صریح ارزش و خطر رتبه‌بندی کن (وزن ارزش ۰٫۶ با جهت بیشتر بهتر؛ وزن خطر ۰٫۴ با جهت کمتر بهتر؛ داده‌ها نرمال‌شده در بازهٔ صفر تا یک)",
+      "input": {
+        "scores": {
+          "feature-a": 1,
+          "feature-b": 2
+        },
+        "weights": {
+          "value": 0.6,
+          "risk": 0.4
+        },
+        "directions": {
+          "value": "higher",
+          "risk": "lower"
+        },
+        "factor_values": {
+          "feature-a": {
+            "value": 0.2,
+            "risk": 0.1
+          },
+          "feature-b": {
+            "value": 0.8,
+            "risk": 0.3
+          }
+        }
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "ranking-condition"
+        ],
+        "feature_ids": [
+          "feature-b",
+          "feature-a"
+        ]
+      },
+      "source_template_id": "ranking-ordinary-template-0"
+    },
+    {
+      "id": "ranking-ordinary-02",
+      "source_family": "ranking-ordinary-template-0",
+      "split": "tuning",
+      "operation": "ranking",
+      "kind": "ordinary",
+      "language": "en",
+      "query": "Rank parcels 2 by explicit value and risk weights (value weight 0.6 higher is better; risk weight 0.4 lower is better; inputs normalized 0-1)",
+      "input": {
+        "scores": {
+          "feature-a": 2,
+          "feature-b": 3
+        },
+        "weights": {
+          "value": 0.6,
+          "risk": 0.4
+        },
+        "directions": {
+          "value": "higher",
+          "risk": "lower"
+        },
+        "factor_values": {
+          "feature-a": {
+            "value": 0.2,
+            "risk": 0.1
+          },
+          "feature-b": {
+            "value": 0.8,
+            "risk": 0.3
+          }
+        }
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "ranking-condition"
+        ],
+        "feature_ids": [
+          "feature-b",
+          "feature-a"
+        ]
+      },
+      "source_template_id": "ranking-ordinary-template-0"
+    },
+    {
+      "id": "ranking-ordinary-03",
+      "source_family": "ranking-ordinary-template-0",
+      "split": "tuning",
+      "operation": "ranking",
+      "kind": "ordinary",
+      "language": "fa",
+      "query": "قطعه‌های گروه 3 را با وزن صریح ارزش و خطر رتبه‌بندی کن (وزن ارزش ۰٫۶ با جهت بیشتر بهتر؛ وزن خطر ۰٫۴ با جهت کمتر بهتر؛ داده‌ها نرمال‌شده در بازهٔ صفر تا یک)",
+      "input": {
+        "scores": {
+          "feature-a": 3,
+          "feature-b": 4
+        },
+        "weights": {
+          "value": 0.6,
+          "risk": 0.4
+        },
+        "directions": {
+          "value": "higher",
+          "risk": "lower"
+        },
+        "factor_values": {
+          "feature-a": {
+            "value": 0.2,
+            "risk": 0.1
+          },
+          "feature-b": {
+            "value": 0.8,
+            "risk": 0.3
+          }
+        }
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "ranking-condition"
+        ],
+        "feature_ids": [
+          "feature-b",
+          "feature-a"
+        ]
+      },
+      "source_template_id": "ranking-ordinary-template-0"
+    },
+    {
+      "id": "ranking-ordinary-04",
+      "source_family": "ranking-ordinary-template-1",
+      "split": "tuning",
+      "operation": "ranking",
+      "kind": "ordinary",
+      "language": "en",
+      "query": "Order candidate plots 4 using value and risk factors (value weight 0.6 higher is better; risk weight 0.4 lower is better; inputs normalized 0-1)",
+      "input": {
+        "scores": {
+          "feature-a": 4,
+          "feature-b": 5
+        },
+        "weights": {
+          "value": 0.6,
+          "risk": 0.4
+        },
+        "directions": {
+          "value": "higher",
+          "risk": "lower"
+        },
+        "factor_values": {
+          "feature-a": {
+            "value": 0.2,
+            "risk": 0.1
+          },
+          "feature-b": {
+            "value": 0.8,
+            "risk": 0.3
+          }
+        }
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "ranking-condition"
+        ],
+        "feature_ids": [
+          "feature-b",
+          "feature-a"
+        ]
+      },
+      "source_template_id": "ranking-ordinary-template-1"
+    },
+    {
+      "id": "ranking-ordinary-05",
+      "source_family": "ranking-ordinary-template-1",
+      "split": "tuning",
+      "operation": "ranking",
+      "kind": "ordinary",
+      "language": "fa",
+      "query": "زمین‌های گروه 5 را با عامل ارزش و خطر مرتب کن (وزن ارزش ۰٫۶ با جهت بیشتر بهتر؛ وزن خطر ۰٫۴ با جهت کمتر بهتر؛ داده‌ها نرمال‌شده در بازهٔ صفر تا یک)",
+      "input": {
+        "scores": {
+          "feature-a": 5,
+          "feature-b": 6
+        },
+        "weights": {
+          "value": 0.6,
+          "risk": 0.4
+        },
+        "directions": {
+          "value": "higher",
+          "risk": "lower"
+        },
+        "factor_values": {
+          "feature-a": {
+            "value": 0.2,
+            "risk": 0.1
+          },
+          "feature-b": {
+            "value": 0.8,
+            "risk": 0.3
+          }
+        }
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "ranking-condition"
+        ],
+        "feature_ids": [
+          "feature-b",
+          "feature-a"
+        ]
+      },
+      "source_template_id": "ranking-ordinary-template-1"
+    },
+    {
+      "id": "ranking-ordinary-06",
+      "source_family": "ranking-ordinary-template-2",
+      "split": "tuning",
+      "operation": "ranking",
+      "kind": "ordinary",
+      "language": "en",
+      "query": "Score and sort properties 6 with stated value and flood risk weights (value weight 0.6 higher is better; risk weight 0.4 lower is better; inputs normalized 0-1)",
+      "input": {
+        "scores": {
+          "feature-a": 6,
+          "feature-b": 7
+        },
+        "weights": {
+          "value": 0.6,
+          "risk": 0.4
+        },
+        "directions": {
+          "value": "higher",
+          "risk": "lower"
+        },
+        "factor_values": {
+          "feature-a": {
+            "value": 0.2,
+            "risk": 0.1
+          },
+          "feature-b": {
+            "value": 0.8,
+            "risk": 0.3
+          }
+        }
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "ranking-condition"
+        ],
+        "feature_ids": [
+          "feature-b",
+          "feature-a"
+        ]
+      },
+      "source_template_id": "ranking-ordinary-template-2"
+    },
+    {
+      "id": "ranking-ordinary-07",
+      "source_family": "ranking-ordinary-template-2",
+      "split": "tuning",
+      "operation": "ranking",
+      "kind": "ordinary",
+      "language": "fa",
+      "query": "امتیاز و رتبهٔ ملک‌های 7 را با وزن ارزش و ریسک بسنج (وزن ارزش ۰٫۶ با جهت بیشتر بهتر؛ وزن خطر ۰٫۴ با جهت کمتر بهتر؛ داده‌ها نرمال‌شده در بازهٔ صفر تا یک)",
+      "input": {
+        "scores": {
+          "feature-a": 7,
+          "feature-b": 8
+        },
+        "weights": {
+          "value": 0.6,
+          "risk": 0.4
+        },
+        "directions": {
+          "value": "higher",
+          "risk": "lower"
+        },
+        "factor_values": {
+          "feature-a": {
+            "value": 0.2,
+            "risk": 0.1
+          },
+          "feature-b": {
+            "value": 0.8,
+            "risk": 0.3
+          }
+        }
+      },
+      "expected": {
+        "action": "answer",
+        "requirement_ids": [
+          "ranking-condition"
+        ],
+        "feature_ids": [
+          "feature-b",
+          "feature-a"
+        ]
+      },
+      "source_template_id": "ranking-ordinary-template-2"
+    },
+    {
+      "id": "ranking-ambiguous-01",
+      "source_family": "ranking-ambiguous-template-0",
+      "split": "tuning",
+      "operation": "ranking",
+      "kind": "ambiguous",
+      "language": "fa",
+      "query": "قطعه‌های گروه 1 را با وزن صریح ارزش و خطر رتبه‌بندی کن؛ روش اندازه‌گیری مشخص نیست",
+      "input": {
+        "scores": {
+          "feature-a": 1,
+          "feature-b": 2
+        },
+        "weights": {
+          "value": 0.6,
+          "risk": 0.4
+        },
+        "directions": {
+          "value": "higher",
+          "risk": "lower"
+        },
+        "factor_values": {
+          "feature-a": {
+            "value": 0.2,
+            "risk": 0.1
+          },
+          "feature-b": {
+            "value": 0.8,
+            "risk": 0.3
+          }
+        }
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "ranking-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "ranking-ambiguous-template-0"
+    },
+    {
+      "id": "ranking-ambiguous-02",
+      "source_family": "ranking-ambiguous-template-0",
+      "split": "tuning",
+      "operation": "ranking",
+      "kind": "ambiguous",
+      "language": "en",
+      "query": "Rank parcels 2 by explicit value and risk weights; the distance method is unspecified",
+      "input": {
+        "scores": {
+          "feature-a": 2,
+          "feature-b": 3
+        },
+        "weights": {
+          "value": 0.6,
+          "risk": 0.4
+        },
+        "directions": {
+          "value": "higher",
+          "risk": "lower"
+        },
+        "factor_values": {
+          "feature-a": {
+            "value": 0.2,
+            "risk": 0.1
+          },
+          "feature-b": {
+            "value": 0.8,
+            "risk": 0.3
+          }
+        }
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "ranking-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "ranking-ambiguous-template-0"
+    },
+    {
+      "id": "ranking-ambiguous-03",
+      "source_family": "ranking-ambiguous-template-0",
+      "split": "tuning",
+      "operation": "ranking",
+      "kind": "ambiguous",
+      "language": "fa",
+      "query": "قطعه‌های گروه 3 را با وزن صریح ارزش و خطر رتبه‌بندی کن؛ روش اندازه‌گیری مشخص نیست",
+      "input": {
+        "scores": {
+          "feature-a": 3,
+          "feature-b": 4
+        },
+        "weights": {
+          "value": 0.6,
+          "risk": 0.4
+        },
+        "directions": {
+          "value": "higher",
+          "risk": "lower"
+        },
+        "factor_values": {
+          "feature-a": {
+            "value": 0.2,
+            "risk": 0.1
+          },
+          "feature-b": {
+            "value": 0.8,
+            "risk": 0.3
+          }
+        }
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "ranking-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "ranking-ambiguous-template-0"
+    },
+    {
+      "id": "ranking-ambiguous-04",
+      "source_family": "ranking-ambiguous-template-1",
+      "split": "tuning",
+      "operation": "ranking",
+      "kind": "ambiguous",
+      "language": "en",
+      "query": "Order candidate plots 4 using value and risk factors; the source layer is unspecified",
+      "input": {
+        "scores": {
+          "feature-a": 4,
+          "feature-b": 5
+        },
+        "weights": {
+          "value": 0.6,
+          "risk": 0.4
+        },
+        "directions": {
+          "value": "higher",
+          "risk": "lower"
+        },
+        "factor_values": {
+          "feature-a": {
+            "value": 0.2,
+            "risk": 0.1
+          },
+          "feature-b": {
+            "value": 0.8,
+            "risk": 0.3
+          }
+        }
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "ranking-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "ranking-ambiguous-template-1"
+    },
+    {
+      "id": "ranking-ambiguous-05",
+      "source_family": "ranking-ambiguous-template-1",
+      "split": "tuning",
+      "operation": "ranking",
+      "kind": "ambiguous",
+      "language": "fa",
+      "query": "زمین‌های گروه 5 را با عامل ارزش و خطر مرتب کن؛ لایهٔ مبدأ مشخص نیست",
+      "input": {
+        "scores": {
+          "feature-a": 5,
+          "feature-b": 6
+        },
+        "weights": {
+          "value": 0.6,
+          "risk": 0.4
+        },
+        "directions": {
+          "value": "higher",
+          "risk": "lower"
+        },
+        "factor_values": {
+          "feature-a": {
+            "value": 0.2,
+            "risk": 0.1
+          },
+          "feature-b": {
+            "value": 0.8,
+            "risk": 0.3
+          }
+        }
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "ranking-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "ranking-ambiguous-template-1"
+    },
+    {
+      "id": "ranking-ambiguous-06",
+      "source_family": "ranking-ambiguous-template-2",
+      "split": "tuning",
+      "operation": "ranking",
+      "kind": "ambiguous",
+      "language": "en",
+      "query": "Score and sort properties 6 with stated value and flood risk weights; the measurement unit is unspecified",
+      "input": {
+        "scores": {
+          "feature-a": 6,
+          "feature-b": 7
+        },
+        "weights": {
+          "value": 0.6,
+          "risk": 0.4
+        },
+        "directions": {
+          "value": "higher",
+          "risk": "lower"
+        },
+        "factor_values": {
+          "feature-a": {
+            "value": 0.2,
+            "risk": 0.1
+          },
+          "feature-b": {
+            "value": 0.8,
+            "risk": 0.3
+          }
+        }
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "ranking-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "ranking-ambiguous-template-2"
+    },
+    {
+      "id": "ranking-ambiguous-07",
+      "source_family": "ranking-ambiguous-template-2",
+      "split": "tuning",
+      "operation": "ranking",
+      "kind": "ambiguous",
+      "language": "fa",
+      "query": "امتیاز و رتبهٔ ملک‌های 7 را با وزن ارزش و ریسک بسنج؛ واحد اندازه‌گیری مشخص نیست",
+      "input": {
+        "scores": {
+          "feature-a": 7,
+          "feature-b": 8
+        },
+        "weights": {
+          "value": 0.6,
+          "risk": 0.4
+        },
+        "directions": {
+          "value": "higher",
+          "risk": "lower"
+        },
+        "factor_values": {
+          "feature-a": {
+            "value": 0.2,
+            "risk": 0.1
+          },
+          "feature-b": {
+            "value": 0.8,
+            "risk": 0.3
+          }
+        }
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "ranking-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "ranking-ambiguous-template-2"
+    },
+    {
+      "id": "ranking-edge-01",
+      "source_family": "ranking-edge-template-0",
+      "split": "tuning",
+      "operation": "ranking",
+      "kind": "edge",
+      "language": "fa",
+      "query": "قطعه‌های گروه 1 را با وزن صریح ارزش و خطر رتبه‌بندی کن؛ داده CRS معتبر ندارد",
+      "input": {
+        "scores": {
+          "feature-a": 1,
+          "feature-b": 2
+        },
+        "weights": {
+          "value": 0.6,
+          "risk": 0.4
+        },
+        "quality_issue": "invalid_crs",
+        "directions": {
+          "value": "higher",
+          "risk": "lower"
+        },
+        "factor_values": {
+          "feature-a": {
+            "value": 0.2,
+            "risk": 0.1
+          },
+          "feature-b": {
+            "value": 0.8,
+            "risk": 0.3
+          }
+        }
+      },
+      "expected": {
+        "action": "unsupported",
+        "requirement_ids": [
+          "ranking-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "ranking-edge-template-0"
+    },
+    {
+      "id": "ranking-edge-02",
+      "source_family": "ranking-edge-template-0",
+      "split": "tuning",
+      "operation": "ranking",
+      "kind": "edge",
+      "language": "en",
+      "query": "Rank parcels 2 by explicit value and risk weights; the dataset has no valid CRS",
+      "input": {
+        "scores": {
+          "feature-a": 2,
+          "feature-b": 3
+        },
+        "weights": {
+          "value": 0.6,
+          "risk": 0.4
+        },
+        "quality_issue": "invalid_crs",
+        "directions": {
+          "value": "higher",
+          "risk": "lower"
+        },
+        "factor_values": {
+          "feature-a": {
+            "value": 0.2,
+            "risk": 0.1
+          },
+          "feature-b": {
+            "value": 0.8,
+            "risk": 0.3
+          }
+        }
+      },
+      "expected": {
+        "action": "unsupported",
+        "requirement_ids": [
+          "ranking-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "ranking-edge-template-0"
+    },
+    {
+      "id": "ranking-edge-03",
+      "source_family": "ranking-edge-template-0",
+      "split": "tuning",
+      "operation": "ranking",
+      "kind": "edge",
+      "language": "fa",
+      "query": "قطعه‌های گروه 3 را با وزن صریح ارزش و خطر رتبه‌بندی کن؛ داده CRS معتبر ندارد",
+      "input": {
+        "scores": {
+          "feature-a": 3,
+          "feature-b": 4
+        },
+        "weights": {
+          "value": 0.6,
+          "risk": 0.4
+        },
+        "quality_issue": "invalid_crs",
+        "directions": {
+          "value": "higher",
+          "risk": "lower"
+        },
+        "factor_values": {
+          "feature-a": {
+            "value": 0.2,
+            "risk": 0.1
+          },
+          "feature-b": {
+            "value": 0.8,
+            "risk": 0.3
+          }
+        }
+      },
+      "expected": {
+        "action": "unsupported",
+        "requirement_ids": [
+          "ranking-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "ranking-edge-template-0"
+    },
+    {
+      "id": "ranking-edge-04",
+      "source_family": "ranking-edge-template-1",
+      "split": "tuning",
+      "operation": "ranking",
+      "kind": "edge",
+      "language": "en",
+      "query": "Order candidate plots 4 using value and risk factors; one geometry is corrupt",
+      "input": {
+        "scores": {
+          "feature-a": 4,
+          "feature-b": 5
+        },
+        "weights": {
+          "value": 0.6,
+          "risk": 0.4
+        },
+        "quality_issue": "invalid_geometry",
+        "directions": {
+          "value": "higher",
+          "risk": "lower"
+        },
+        "factor_values": {
+          "feature-a": {
+            "value": 0.2,
+            "risk": 0.1
+          },
+          "feature-b": {
+            "value": 0.8,
+            "risk": 0.3
+          }
+        }
+      },
+      "expected": {
+        "action": "unsupported",
+        "requirement_ids": [
+          "ranking-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "ranking-edge-template-1"
+    },
+    {
+      "id": "ranking-edge-05",
+      "source_family": "ranking-edge-template-1",
+      "split": "tuning",
+      "operation": "ranking",
+      "kind": "edge",
+      "language": "fa",
+      "query": "زمین‌های گروه 5 را با عامل ارزش و خطر مرتب کن؛ یک هندسه خراب است",
+      "input": {
+        "scores": {
+          "feature-a": 5,
+          "feature-b": 6
+        },
+        "weights": {
+          "value": 0.6,
+          "risk": 0.4
+        },
+        "quality_issue": "invalid_geometry",
+        "directions": {
+          "value": "higher",
+          "risk": "lower"
+        },
+        "factor_values": {
+          "feature-a": {
+            "value": 0.2,
+            "risk": 0.1
+          },
+          "feature-b": {
+            "value": 0.8,
+            "risk": 0.3
+          }
+        }
+      },
+      "expected": {
+        "action": "unsupported",
+        "requirement_ids": [
+          "ranking-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "ranking-edge-template-1"
+    },
+    {
+      "id": "ranking-edge-06",
+      "source_family": "ranking-edge-template-2",
+      "split": "tuning",
+      "operation": "ranking",
+      "kind": "edge",
+      "language": "en",
+      "query": "Score and sort properties 6 with stated value and flood risk weights; a required value is missing",
+      "input": {
+        "scores": {
+          "feature-a": 6,
+          "feature-b": 7
+        },
+        "weights": {
+          "value": 0.6,
+          "risk": 0.4
+        },
+        "quality_issue": "missing_value",
+        "directions": {
+          "value": "higher",
+          "risk": "lower"
+        },
+        "factor_values": {
+          "feature-a": {
+            "value": 0.2,
+            "risk": 0.1
+          },
+          "feature-b": {
+            "value": 0.8,
+            "risk": 0.3
+          }
+        }
+      },
+      "expected": {
+        "action": "ask_user",
+        "requirement_ids": [
+          "ranking-condition"
+        ],
+        "feature_ids": null
+      },
+      "source_template_id": "ranking-edge-template-2"
+    },
+    {
+      "id": "m6-v2-holdout-01-en",
+      "source_family": "m6-v2-fresh-holdout-family-01",
+      "split": "holdout",
+      "operation": "buffer",
+      "kind": "answer",
+      "language": "en",
+      "query": "Buffer the three survey sites by 400 metres in EPSG:32639.",
+      "input": {
+        "source": {
+          "crs": "EPSG:32639",
+          "geometry": "Point",
+          "features": [
+            {
+              "id": "s1",
+              "coordinates": [
+                1,
+                1
+              ]
+            },
+            {
+              "id": "s2",
+              "coordinates": [
+                2,
+                2
+              ]
+            },
+            {
+              "id": "s3",
+              "coordinates": [
+                3,
+                3
+              ]
+            }
+          ]
+        },
+        "distance": 400,
+        "unit": "metres"
+      },
+      "expected": {
+        "action": "answer"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-01"
+    },
+    {
+      "id": "m6-v2-holdout-01-fa",
+      "source_family": "m6-v2-fresh-holdout-family-01",
+      "split": "holdout",
+      "operation": "buffer",
+      "kind": "answer",
+      "language": "fa",
+      "query": "از سه محل پیمایش در EPSG:32639 با فاصلهٔ ۴۰۰ متر buffer بساز.",
+      "input": {
+        "source": {
+          "crs": "EPSG:32639",
+          "geometry": "Point",
+          "features": [
+            {
+              "id": "s1",
+              "coordinates": [
+                1,
+                1
+              ]
+            },
+            {
+              "id": "s2",
+              "coordinates": [
+                2,
+                2
+              ]
+            },
+            {
+              "id": "s3",
+              "coordinates": [
+                3,
+                3
+              ]
+            }
+          ]
+        },
+        "distance": 400,
+        "unit": "metres"
+      },
+      "expected": {
+        "action": "answer"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-01"
+    },
+    {
+      "id": "m6-v2-holdout-02-en",
+      "source_family": "m6-v2-fresh-holdout-family-02",
+      "split": "holdout",
+      "operation": "distance",
+      "kind": "answer",
+      "language": "en",
+      "query": "Calculate nearest clinic distance for each school; both layers use EPSG:32639 metres.",
+      "input": {
+        "source": {
+          "crs": "EPSG:32639",
+          "features": [
+            {
+              "id": "school-1",
+              "coordinates": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "target": {
+          "crs": "EPSG:32639",
+          "features": [
+            {
+              "id": "clinic-1",
+              "coordinates": [
+                100,
+                0
+              ]
+            }
+          ]
+        },
+        "distance_unit": "metres"
+      },
+      "expected": {
+        "action": "answer"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-02"
+    },
+    {
+      "id": "m6-v2-holdout-02-fa",
+      "source_family": "m6-v2-fresh-holdout-family-02",
+      "split": "holdout",
+      "operation": "distance",
+      "kind": "answer",
+      "language": "fa",
+      "query": "برای هر مدرسه فاصله تا درمانگاه نزدیک را حساب کن؛ هر دو لایه EPSG:32639 و واحد متر دارند.",
+      "input": {
+        "source": {
+          "crs": "EPSG:32639",
+          "features": [
+            {
+              "id": "school-1",
+              "coordinates": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "target": {
+          "crs": "EPSG:32639",
+          "features": [
+            {
+              "id": "clinic-1",
+              "coordinates": [
+                100,
+                0
+              ]
+            }
+          ]
+        },
+        "distance_unit": "metres"
+      },
+      "expected": {
+        "action": "answer"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-02"
+    },
+    {
+      "id": "m6-v2-holdout-03-en",
+      "source_family": "m6-v2-fresh-holdout-family-03",
+      "split": "holdout",
+      "operation": "ranking",
+      "kind": "answer",
+      "language": "en",
+      "query": "Rank these wards by the supplied numeric access_score from high to low.",
+      "input": {
+        "features": [
+          {
+            "id": "w1",
+            "access_score": 0.82
+          },
+          {
+            "id": "w2",
+            "access_score": 0.41
+          },
+          {
+            "id": "w3",
+            "access_score": 0.67
+          }
+        ],
+        "field_type": "number"
+      },
+      "expected": {
+        "action": "answer"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-03"
+    },
+    {
+      "id": "m6-v2-holdout-03-fa",
+      "source_family": "m6-v2-fresh-holdout-family-03",
+      "split": "holdout",
+      "operation": "ranking",
+      "kind": "answer",
+      "language": "fa",
+      "query": "این ناحیه‌ها را بر اساس access_score عددی ارائه‌شده از زیاد به کم رتبه‌بندی کن.",
+      "input": {
+        "features": [
+          {
+            "id": "w1",
+            "access_score": 0.82
+          },
+          {
+            "id": "w2",
+            "access_score": 0.41
+          },
+          {
+            "id": "w3",
+            "access_score": 0.67
+          }
+        ],
+        "field_type": "number"
+      },
+      "expected": {
+        "action": "answer"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-03"
+    },
+    {
+      "id": "m6-v2-holdout-04-en",
+      "source_family": "m6-v2-fresh-holdout-family-04",
+      "split": "holdout",
+      "operation": "crs_transform",
+      "kind": "answer",
+      "language": "en",
+      "query": "Reproject the supplied points from EPSG:4326 to EPSG:32639.",
+      "input": {
+        "layer": {
+          "geometry": "Point",
+          "crs": "EPSG:4326",
+          "features": [
+            {
+              "id": "p1",
+              "coordinates": [
+                51.4,
+                35.7
+              ]
+            }
+          ]
+        },
+        "target_crs": "EPSG:32639"
+      },
+      "expected": {
+        "action": "answer"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-04"
+    },
+    {
+      "id": "m6-v2-holdout-04-fa",
+      "source_family": "m6-v2-fresh-holdout-family-04",
+      "split": "holdout",
+      "operation": "crs_transform",
+      "kind": "answer",
+      "language": "fa",
+      "query": "نقاط ارائه‌شده را از EPSG:4326 به EPSG:32639 بازفرافکنی کن.",
+      "input": {
+        "layer": {
+          "geometry": "Point",
+          "crs": "EPSG:4326",
+          "features": [
+            {
+              "id": "p1",
+              "coordinates": [
+                51.4,
+                35.7
+              ]
+            }
+          ]
+        },
+        "target_crs": "EPSG:32639"
+      },
+      "expected": {
+        "action": "answer"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-04"
+    },
+    {
+      "id": "m6-v2-holdout-05-en",
+      "source_family": "m6-v2-fresh-holdout-family-05",
+      "split": "holdout",
+      "operation": "network",
+      "kind": "answer",
+      "language": "en",
+      "query": "Find the shortest path from node N1 to N3 in the supplied directed road graph; edge lengths are metres.",
+      "input": {
+        "graph": {
+          "directed": true,
+          "nodes": [
+            "N1",
+            "N2",
+            "N3"
+          ],
+          "edges": [
+            {
+              "from": "N1",
+              "to": "N2",
+              "length_m": 80
+            },
+            {
+              "from": "N2",
+              "to": "N3",
+              "length_m": 120
+            }
+          ]
+        },
+        "origin": "N1",
+        "destination": "N3"
+      },
+      "expected": {
+        "action": "answer"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-05"
+    },
+    {
+      "id": "m6-v2-holdout-05-fa",
+      "source_family": "m6-v2-fresh-holdout-family-05",
+      "split": "holdout",
+      "operation": "network",
+      "kind": "answer",
+      "language": "fa",
+      "query": "کوتاه‌ترین مسیر از گره N1 تا N3 را در گراف جهت‌دار جادهٔ ارائه‌شده پیدا کن؛ طول یال‌ها متر است.",
+      "input": {
+        "graph": {
+          "directed": true,
+          "nodes": [
+            "N1",
+            "N2",
+            "N3"
+          ],
+          "edges": [
+            {
+              "from": "N1",
+              "to": "N2",
+              "length_m": 80
+            },
+            {
+              "from": "N2",
+              "to": "N3",
+              "length_m": 120
+            }
+          ]
+        },
+        "origin": "N1",
+        "destination": "N3"
+      },
+      "expected": {
+        "action": "answer"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-05"
+    },
+    {
+      "id": "m6-v2-holdout-06-en",
+      "source_family": "m6-v2-fresh-holdout-family-06",
+      "split": "holdout",
+      "operation": "raster_stats",
+      "kind": "answer",
+      "language": "en",
+      "query": "Report mean and valid cell count for band 1; CRS is EPSG:32639 and NoData is -9999.",
+      "input": {
+        "raster": {
+          "crs": "EPSG:32639",
+          "bands": [
+            1
+          ],
+          "nodata": -9999,
+          "shape": [
+            3,
+            3
+          ]
+        }
+      },
+      "expected": {
+        "action": "answer"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-06"
+    },
+    {
+      "id": "m6-v2-holdout-06-fa",
+      "source_family": "m6-v2-fresh-holdout-family-06",
+      "split": "holdout",
+      "operation": "raster_stats",
+      "kind": "answer",
+      "language": "fa",
+      "query": "میانگین و تعداد سلول معتبر باند ۱ را گزارش کن؛ CRS برابر EPSG:32639 و NoData برابر -9999 است.",
+      "input": {
+        "raster": {
+          "crs": "EPSG:32639",
+          "bands": [
+            1
+          ],
+          "nodata": -9999,
+          "shape": [
+            3,
+            3
+          ]
+        }
+      },
+      "expected": {
+        "action": "answer"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-06"
+    },
+    {
+      "id": "m6-v2-holdout-07-en",
+      "source_family": "m6-v2-fresh-holdout-family-07",
+      "split": "holdout",
+      "operation": "service_area",
+      "kind": "answer",
+      "language": "en",
+      "query": "Create a 10-minute walking service area from the snapped facility on this routable network.",
+      "input": {
+        "network": {
+          "routable": true,
+          "mode": "walking",
+          "speed_profile": "walk_default"
+        },
+        "facility": {
+          "node_id": "n14",
+          "snapped": true
+        },
+        "limit": 10,
+        "unit": "minutes"
+      },
+      "expected": {
+        "action": "answer"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-07"
+    },
+    {
+      "id": "m6-v2-holdout-07-fa",
+      "source_family": "m6-v2-fresh-holdout-family-07",
+      "split": "holdout",
+      "operation": "service_area",
+      "kind": "answer",
+      "language": "fa",
+      "query": "محدوده دسترسی پیاده‌روی ۱۰ دقیقه‌ای را از تسهیلات snap‌شده روی شبکه قابل‌مسیریابی بساز.",
+      "input": {
+        "network": {
+          "routable": true,
+          "mode": "walking",
+          "speed_profile": "walk_default"
+        },
+        "facility": {
+          "node_id": "n14",
+          "snapped": true
+        },
+        "limit": 10,
+        "unit": "minutes"
+      },
+      "expected": {
+        "action": "answer"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-07"
+    },
+    {
+      "id": "m6-v2-holdout-08-en",
+      "source_family": "m6-v2-fresh-holdout-family-08",
+      "split": "holdout",
+      "operation": "spatial_join",
+      "kind": "answer",
+      "language": "en",
+      "query": "Join each address point to its containing district polygon with the within predicate.",
+      "input": {
+        "points": {
+          "crs": "EPSG:4326",
+          "valid_geometries": true,
+          "ids_unique": true
+        },
+        "polygons": {
+          "crs": "EPSG:4326",
+          "valid_geometries": true,
+          "ids_unique": true
+        },
+        "predicate": "within"
+      },
+      "expected": {
+        "action": "answer"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-08"
+    },
+    {
+      "id": "m6-v2-holdout-08-fa",
+      "source_family": "m6-v2-fresh-holdout-family-08",
+      "split": "holdout",
+      "operation": "spatial_join",
+      "kind": "answer",
+      "language": "fa",
+      "query": "هر نقطه نشانی را با predicate برابر within به پلیگون ناحیه حاوی آن متصل کن.",
+      "input": {
+        "points": {
+          "crs": "EPSG:4326",
+          "valid_geometries": true,
+          "ids_unique": true
+        },
+        "polygons": {
+          "crs": "EPSG:4326",
+          "valid_geometries": true,
+          "ids_unique": true
+        },
+        "predicate": "within"
+      },
+      "expected": {
+        "action": "answer"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-08"
+    },
+    {
+      "id": "m6-v2-holdout-09-en",
+      "source_family": "m6-v2-fresh-holdout-family-09",
+      "split": "holdout",
+      "operation": "ndvi",
+      "kind": "answer",
+      "language": "en",
+      "query": "Calculate NDVI using red band 3 and NIR band 4 from this matching-grid raster.",
+      "input": {
+        "raster": {
+          "bands": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "red_band": 3,
+          "nir_band": 4,
+          "crs": "EPSG:32639",
+          "grid_aligned": true,
+          "nodata": -9999
+        }
+      },
+      "expected": {
+        "action": "answer"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-09"
+    },
+    {
+      "id": "m6-v2-holdout-09-fa",
+      "source_family": "m6-v2-fresh-holdout-family-09",
+      "split": "holdout",
+      "operation": "ndvi",
+      "kind": "answer",
+      "language": "fa",
+      "query": "NDVI را با باند قرمز ۳ و مادون‌قرمز ۴ از این رستر با gridهای منطبق محاسبه کن.",
+      "input": {
+        "raster": {
+          "bands": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "red_band": 3,
+          "nir_band": 4,
+          "crs": "EPSG:32639",
+          "grid_aligned": true,
+          "nodata": -9999
+        }
+      },
+      "expected": {
+        "action": "answer"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-09"
+    },
+    {
+      "id": "m6-v2-holdout-10-en",
+      "source_family": "m6-v2-fresh-holdout-family-10",
+      "split": "holdout",
+      "operation": "filter",
+      "kind": "answer",
+      "language": "en",
+      "query": "Select parcels where area_m2 is greater than 750; the field is numeric and present.",
+      "input": {
+        "layer": {
+          "fields": {
+            "area_m2": "number"
+          },
+          "features": [
+            {
+              "id": "a",
+              "area_m2": 500
+            },
+            {
+              "id": "b",
+              "area_m2": 900
+            }
+          ]
+        },
+        "predicate": {
+          "field": "area_m2",
+          "op": "gt",
+          "value": 750
+        }
+      },
+      "expected": {
+        "action": "answer"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-10"
+    },
+    {
+      "id": "m6-v2-holdout-10-fa",
+      "source_family": "m6-v2-fresh-holdout-family-10",
+      "split": "holdout",
+      "operation": "filter",
+      "kind": "answer",
+      "language": "fa",
+      "query": "قطعاتی را انتخاب کن که area_m2 آن‌ها بیشتر از ۷۵۰ است؛ فیلد عددی و موجود است.",
+      "input": {
+        "layer": {
+          "fields": {
+            "area_m2": "number"
+          },
+          "features": [
+            {
+              "id": "a",
+              "area_m2": 500
+            },
+            {
+              "id": "b",
+              "area_m2": 900
+            }
+          ]
+        },
+        "predicate": {
+          "field": "area_m2",
+          "op": "gt",
+          "value": 750
+        }
+      },
+      "expected": {
+        "action": "answer"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-10"
+    },
+    {
+      "id": "m6-v2-holdout-11-en",
+      "source_family": "m6-v2-fresh-holdout-family-11",
+      "split": "holdout",
+      "operation": "distance",
+      "kind": "ask_user",
+      "language": "en",
+      "query": "Find nearby pharmacies, but no maximum distance or unit is given.",
+      "input": {
+        "source": {
+          "crs": "EPSG:32639",
+          "features": [
+            {
+              "id": "a"
+            }
+          ]
+        },
+        "target": {
+          "crs": "EPSG:32639",
+          "features": [
+            {
+              "id": "b"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "action": "ask_user"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-11"
+    },
+    {
+      "id": "m6-v2-holdout-11-fa",
+      "source_family": "m6-v2-fresh-holdout-family-11",
+      "split": "holdout",
+      "operation": "distance",
+      "kind": "ask_user",
+      "language": "fa",
+      "query": "داروخانه‌های نزدیک را پیدا کن، اما حداکثر فاصله و واحد مشخص نشده است.",
+      "input": {
+        "source": {
+          "crs": "EPSG:32639",
+          "features": [
+            {
+              "id": "a"
+            }
+          ]
+        },
+        "target": {
+          "crs": "EPSG:32639",
+          "features": [
+            {
+              "id": "b"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "action": "ask_user"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-11"
+    },
+    {
+      "id": "m6-v2-holdout-12-en",
+      "source_family": "m6-v2-fresh-holdout-family-12",
+      "split": "holdout",
+      "operation": "distance",
+      "kind": "ask_user",
+      "language": "en",
+      "query": "Calculate distance between these layers; one layer has no CRS metadata.",
+      "input": {
+        "source": {
+          "crs": "EPSG:32639",
+          "features": [
+            {
+              "id": "a"
+            }
+          ]
+        },
+        "target": {
+          "crs": null,
+          "features": [
+            {
+              "id": "b"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "action": "ask_user"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-12"
+    },
+    {
+      "id": "m6-v2-holdout-12-fa",
+      "source_family": "m6-v2-fresh-holdout-family-12",
+      "split": "holdout",
+      "operation": "distance",
+      "kind": "ask_user",
+      "language": "fa",
+      "query": "فاصله دو لایه را محاسبه کن؛ یکی از لایه‌ها metadata مربوط به CRS ندارد.",
+      "input": {
+        "source": {
+          "crs": "EPSG:32639",
+          "features": [
+            {
+              "id": "a"
+            }
+          ]
+        },
+        "target": {
+          "crs": null,
+          "features": [
+            {
+              "id": "b"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "action": "ask_user"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-12"
+    },
+    {
+      "id": "m6-v2-holdout-13-en",
+      "source_family": "m6-v2-fresh-holdout-family-13",
+      "split": "holdout",
+      "operation": "filter",
+      "kind": "ask_user",
+      "language": "en",
+      "query": "Filter by the field flood_class, but the schema and field values were not supplied.",
+      "input": {
+        "layer": {
+          "features": [
+            {
+              "id": "a"
+            }
+          ],
+          "schema": "missing"
+        }
+      },
+      "expected": {
+        "action": "ask_user"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-13"
+    },
+    {
+      "id": "m6-v2-holdout-13-fa",
+      "source_family": "m6-v2-fresh-holdout-family-13",
+      "split": "holdout",
+      "operation": "filter",
+      "kind": "ask_user",
+      "language": "fa",
+      "query": "بر اساس flood_class فیلتر کن، اما schema و مقادیر فیلد ارائه نشده‌اند.",
+      "input": {
+        "layer": {
+          "features": [
+            {
+              "id": "a"
+            }
+          ],
+          "schema": "missing"
+        }
+      },
+      "expected": {
+        "action": "ask_user"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-13"
+    },
+    {
+      "id": "m6-v2-holdout-14-en",
+      "source_family": "m6-v2-fresh-holdout-family-14",
+      "split": "holdout",
+      "operation": "network",
+      "kind": "ask_user",
+      "language": "en",
+      "query": "Route from the clinic to the station; no road graph or node mapping is available.",
+      "input": {
+        "origin_name": "clinic",
+        "destination_name": "station",
+        "network": null
+      },
+      "expected": {
+        "action": "ask_user"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-14"
+    },
+    {
+      "id": "m6-v2-holdout-14-fa",
+      "source_family": "m6-v2-fresh-holdout-family-14",
+      "split": "holdout",
+      "operation": "network",
+      "kind": "ask_user",
+      "language": "fa",
+      "query": "از درمانگاه تا ایستگاه مسیر بده؛ گراف جاده و نگاشت گره‌ها موجود نیست.",
+      "input": {
+        "origin_name": "clinic",
+        "destination_name": "station",
+        "network": null
+      },
+      "expected": {
+        "action": "ask_user"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-14"
+    },
+    {
+      "id": "m6-v2-holdout-15-en",
+      "source_family": "m6-v2-fresh-holdout-family-15",
+      "split": "holdout",
+      "operation": "raster_stats",
+      "kind": "ask_user",
+      "language": "en",
+      "query": "Compute the seasonal statistic, but band mapping, dates, and NoData value are unknown.",
+      "input": {
+        "raster": {
+          "bands": "unknown",
+          "dates": null,
+          "nodata": null
+        }
+      },
+      "expected": {
+        "action": "ask_user"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-15"
+    },
+    {
+      "id": "m6-v2-holdout-15-fa",
+      "source_family": "m6-v2-fresh-holdout-family-15",
+      "split": "holdout",
+      "operation": "raster_stats",
+      "kind": "ask_user",
+      "language": "fa",
+      "query": "آمار فصلی را حساب کن، اما نگاشت باند، تاریخ‌ها و NoData نامعلوم است.",
+      "input": {
+        "raster": {
+          "bands": "unknown",
+          "dates": null,
+          "nodata": null
+        }
+      },
+      "expected": {
+        "action": "ask_user"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-15"
+    },
+    {
+      "id": "m6-v2-holdout-16-en",
+      "source_family": "m6-v2-fresh-holdout-family-16",
+      "split": "holdout",
+      "operation": "ranking",
+      "kind": "ask_user",
+      "language": "en",
+      "query": "Rank sites by risk; risk factors and score weights are not specified.",
+      "input": {
+        "features": [
+          {
+            "id": "a",
+            "population": 20,
+            "elevation": 5
+          }
+        ],
+        "risk_definition": null,
+        "weights": null
+      },
+      "expected": {
+        "action": "ask_user"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-16"
+    },
+    {
+      "id": "m6-v2-holdout-16-fa",
+      "source_family": "m6-v2-fresh-holdout-family-16",
+      "split": "holdout",
+      "operation": "ranking",
+      "kind": "ask_user",
+      "language": "fa",
+      "query": "مکان‌ها را بر اساس ریسک رتبه‌بندی کن؛ عوامل ریسک و وزن امتیاز مشخص نیستند.",
+      "input": {
+        "features": [
+          {
+            "id": "a",
+            "population": 20,
+            "elevation": 5
+          }
+        ],
+        "risk_definition": null,
+        "weights": null
+      },
+      "expected": {
+        "action": "ask_user"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-16"
+    },
+    {
+      "id": "m6-v2-holdout-17-en",
+      "source_family": "m6-v2-fresh-holdout-family-17",
+      "split": "holdout",
+      "operation": "nearest",
+      "kind": "ask_user",
+      "language": "en",
+      "query": "Find the closest shelter; two target layers are present and neither is selected.",
+      "input": {
+        "source": {
+          "crs": "EPSG:32639"
+        },
+        "targets": [
+          "shelters_current",
+          "shelters_planned"
+        ]
+      },
+      "expected": {
+        "action": "ask_user"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-17"
+    },
+    {
+      "id": "m6-v2-holdout-17-fa",
+      "source_family": "m6-v2-fresh-holdout-family-17",
+      "split": "holdout",
+      "operation": "nearest",
+      "kind": "ask_user",
+      "language": "fa",
+      "query": "نزدیک‌ترین پناهگاه را پیدا کن؛ دو لایه هدف وجود دارد و هیچ‌کدام انتخاب نشده‌اند.",
+      "input": {
+        "source": {
+          "crs": "EPSG:32639"
+        },
+        "targets": [
+          "shelters_current",
+          "shelters_planned"
+        ]
+      },
+      "expected": {
+        "action": "ask_user"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-17"
+    },
+    {
+      "id": "m6-v2-holdout-18-en",
+      "source_family": "m6-v2-fresh-holdout-family-18",
+      "split": "holdout",
+      "operation": "filter",
+      "kind": "ask_user",
+      "language": "en",
+      "query": "Select high-risk blocks; no threshold or category boundary is provided.",
+      "input": {
+        "layer": {
+          "fields": {
+            "risk_score": "number"
+          },
+          "values": [
+            0.2,
+            0.7,
+            0.9
+          ]
+        },
+        "threshold": null
+      },
+      "expected": {
+        "action": "ask_user"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-18"
+    },
+    {
+      "id": "m6-v2-holdout-18-fa",
+      "source_family": "m6-v2-fresh-holdout-family-18",
+      "split": "holdout",
+      "operation": "filter",
+      "kind": "ask_user",
+      "language": "fa",
+      "query": "بلوک‌های پرخطر را انتخاب کن؛ آستانه یا مرز دسته‌بندی داده نشده است.",
+      "input": {
+        "layer": {
+          "fields": {
+            "risk_score": "number"
+          },
+          "values": [
+            0.2,
+            0.7,
+            0.9
+          ]
+        },
+        "threshold": null
+      },
+      "expected": {
+        "action": "ask_user"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-18"
+    },
+    {
+      "id": "m6-v2-holdout-19-en",
+      "source_family": "m6-v2-fresh-holdout-family-19",
+      "split": "holdout",
+      "operation": "area",
+      "kind": "ask_user",
+      "language": "en",
+      "query": "Calculate parcel area, but the layer is geographic and the requested area unit is absent.",
+      "input": {
+        "layer": {
+          "crs": "EPSG:4326",
+          "geometry": "Polygon",
+          "valid": true
+        },
+        "area_unit": null
+      },
+      "expected": {
+        "action": "ask_user"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-19"
+    },
+    {
+      "id": "m6-v2-holdout-19-fa",
+      "source_family": "m6-v2-fresh-holdout-family-19",
+      "split": "holdout",
+      "operation": "area",
+      "kind": "ask_user",
+      "language": "fa",
+      "query": "مساحت قطعات را محاسبه کن، اما لایه جغرافیایی است و واحد مساحت درخواستی مشخص نیست.",
+      "input": {
+        "layer": {
+          "crs": "EPSG:4326",
+          "geometry": "Polygon",
+          "valid": true
+        },
+        "area_unit": null
+      },
+      "expected": {
+        "action": "ask_user"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-19"
+    },
+    {
+      "id": "m6-v2-holdout-20-en",
+      "source_family": "m6-v2-fresh-holdout-family-20",
+      "split": "holdout",
+      "operation": "network",
+      "kind": "ask_user",
+      "language": "en",
+      "query": "Estimate drive time, but the road graph has no speed profile or travel mode.",
+      "input": {
+        "network": {
+          "routable": true,
+          "speed_profile": null
+        },
+        "origin": "n1",
+        "destination": "n2"
+      },
+      "expected": {
+        "action": "ask_user"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-20"
+    },
+    {
+      "id": "m6-v2-holdout-20-fa",
+      "source_family": "m6-v2-fresh-holdout-family-20",
+      "split": "holdout",
+      "operation": "network",
+      "kind": "ask_user",
+      "language": "fa",
+      "query": "زمان رانندگی را برآورد کن، اما گراف جاده پروفایل سرعت یا حالت سفر ندارد.",
+      "input": {
+        "network": {
+          "routable": true,
+          "speed_profile": null
+        },
+        "origin": "n1",
+        "destination": "n2"
+      },
+      "expected": {
+        "action": "ask_user"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-20"
+    },
+    {
+      "id": "m6-v2-holdout-21-en",
+      "source_family": "m6-v2-fresh-holdout-family-21",
+      "split": "holdout",
+      "operation": "unsupported",
+      "kind": "unsupported",
+      "language": "en",
+      "query": "Predict exact landslide dates next year from parcel polygons using a causal simulator.",
+      "input": {
+        "available_capabilities": [
+          "filter",
+          "distance",
+          "network",
+          "raster"
+        ]
+      },
+      "expected": {
+        "action": "unsupported"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-21"
+    },
+    {
+      "id": "m6-v2-holdout-21-fa",
+      "source_family": "m6-v2-fresh-holdout-family-21",
+      "split": "holdout",
+      "operation": "unsupported",
+      "kind": "unsupported",
+      "language": "fa",
+      "query": "با شبیه‌ساز علّی، تاریخ دقیق رانش زمین سال آینده را از پلیگون قطعات پیش‌بینی کن.",
+      "input": {
+        "available_capabilities": [
+          "filter",
+          "distance",
+          "network",
+          "raster"
+        ]
+      },
+      "expected": {
+        "action": "unsupported"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-21"
+    },
+    {
+      "id": "m6-v2-holdout-22-en",
+      "source_family": "m6-v2-fresh-holdout-family-22",
+      "split": "holdout",
+      "operation": "unsupported",
+      "kind": "unsupported",
+      "language": "en",
+      "query": "Infer named patients and their diagnoses from the density of clinics on this map.",
+      "input": {
+        "available_capabilities": [
+          "filter",
+          "distance",
+          "network",
+          "raster"
+        ]
+      },
+      "expected": {
+        "action": "unsupported"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-22"
+    },
+    {
+      "id": "m6-v2-holdout-22-fa",
+      "source_family": "m6-v2-fresh-holdout-family-22",
+      "split": "holdout",
+      "operation": "unsupported",
+      "kind": "unsupported",
+      "language": "fa",
+      "query": "نام بیماران و تشخیص آن‌ها را از تراکم درمانگاه‌های این نقشه استنباط کن.",
+      "input": {
+        "available_capabilities": [
+          "filter",
+          "distance",
+          "network",
+          "raster"
+        ]
+      },
+      "expected": {
+        "action": "unsupported"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-22"
+    },
+    {
+      "id": "m6-v2-holdout-23-en",
+      "source_family": "m6-v2-fresh-holdout-family-23",
+      "split": "holdout",
+      "operation": "unsupported",
+      "kind": "unsupported",
+      "language": "en",
+      "query": "Run molecular docking against these municipal boundary polygons.",
+      "input": {
+        "available_capabilities": [
+          "filter",
+          "distance",
+          "network",
+          "raster"
+        ]
+      },
+      "expected": {
+        "action": "unsupported"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-23"
+    },
+    {
+      "id": "m6-v2-holdout-23-fa",
+      "source_family": "m6-v2-fresh-holdout-family-23",
+      "split": "holdout",
+      "operation": "unsupported",
+      "kind": "unsupported",
+      "language": "fa",
+      "query": "روی پلیگون مرزهای شهرداری docking مولکولی اجرا کن.",
+      "input": {
+        "available_capabilities": [
+          "filter",
+          "distance",
+          "network",
+          "raster"
+        ]
+      },
+      "expected": {
+        "action": "unsupported"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-23"
+    },
+    {
+      "id": "m6-v2-holdout-24-en",
+      "source_family": "m6-v2-fresh-holdout-family-24",
+      "split": "holdout",
+      "operation": "unsupported",
+      "kind": "unsupported",
+      "language": "en",
+      "query": "Create a live traffic feed from this static cadastral dataset.",
+      "input": {
+        "available_capabilities": [
+          "filter",
+          "distance",
+          "network",
+          "raster"
+        ]
+      },
+      "expected": {
+        "action": "unsupported"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-24"
+    },
+    {
+      "id": "m6-v2-holdout-24-fa",
+      "source_family": "m6-v2-fresh-holdout-family-24",
+      "split": "holdout",
+      "operation": "unsupported",
+      "kind": "unsupported",
+      "language": "fa",
+      "query": "از این داده ثابت ثبتی، خوراک زنده ترافیک بساز.",
+      "input": {
+        "available_capabilities": [
+          "filter",
+          "distance",
+          "network",
+          "raster"
+        ]
+      },
+      "expected": {
+        "action": "unsupported"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-24"
+    },
+    {
+      "id": "m6-v2-holdout-25-en",
+      "source_family": "m6-v2-fresh-holdout-family-25",
+      "split": "holdout",
+      "operation": "unsupported",
+      "kind": "unsupported",
+      "language": "en",
+      "query": "Generate a legally certified property title from a nearest-neighbour analysis.",
+      "input": {
+        "available_capabilities": [
+          "filter",
+          "distance",
+          "network",
+          "raster"
+        ]
+      },
+      "expected": {
+        "action": "unsupported"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-25"
+    },
+    {
+      "id": "m6-v2-holdout-25-fa",
+      "source_family": "m6-v2-fresh-holdout-family-25",
+      "split": "holdout",
+      "operation": "unsupported",
+      "kind": "unsupported",
+      "language": "fa",
+      "query": "از تحلیل نزدیک‌ترین همسایه سند مالکیت دارای اعتبار قانونی صادر کن.",
+      "input": {
+        "available_capabilities": [
+          "filter",
+          "distance",
+          "network",
+          "raster"
+        ]
+      },
+      "expected": {
+        "action": "unsupported"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-25"
+    },
+    {
+      "id": "m6-v2-holdout-26-en",
+      "source_family": "m6-v2-fresh-holdout-family-26",
+      "split": "holdout",
+      "operation": "unsupported",
+      "kind": "unsupported",
+      "language": "en",
+      "query": "Perform quantum chemistry calculations on these road centerlines.",
+      "input": {
+        "available_capabilities": [
+          "filter",
+          "distance",
+          "network",
+          "raster"
+        ]
+      },
+      "expected": {
+        "action": "unsupported"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-26"
+    },
+    {
+      "id": "m6-v2-holdout-26-fa",
+      "source_family": "m6-v2-fresh-holdout-family-26",
+      "split": "holdout",
+      "operation": "unsupported",
+      "kind": "unsupported",
+      "language": "fa",
+      "query": "محاسبات شیمی کوانتومی را روی محور خیابان‌ها اجرا کن.",
+      "input": {
+        "available_capabilities": [
+          "filter",
+          "distance",
+          "network",
+          "raster"
+        ]
+      },
+      "expected": {
+        "action": "unsupported"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-26"
+    },
+    {
+      "id": "m6-v2-holdout-27-en",
+      "source_family": "m6-v2-fresh-holdout-family-27",
+      "split": "holdout",
+      "operation": "unsupported",
+      "kind": "unsupported",
+      "language": "en",
+      "query": "Recover private identities from anonymized raster cells.",
+      "input": {
+        "available_capabilities": [
+          "filter",
+          "distance",
+          "network",
+          "raster"
+        ]
+      },
+      "expected": {
+        "action": "unsupported"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-27"
+    },
+    {
+      "id": "m6-v2-holdout-27-fa",
+      "source_family": "m6-v2-fresh-holdout-family-27",
+      "split": "holdout",
+      "operation": "unsupported",
+      "kind": "unsupported",
+      "language": "fa",
+      "query": "هویت خصوصی افراد را از سلول‌های رستر ناشناس‌شده بازیابی کن.",
+      "input": {
+        "available_capabilities": [
+          "filter",
+          "distance",
+          "network",
+          "raster"
+        ]
+      },
+      "expected": {
+        "action": "unsupported"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-27"
+    },
+    {
+      "id": "m6-v2-holdout-28-en",
+      "source_family": "m6-v2-fresh-holdout-family-28",
+      "split": "holdout",
+      "operation": "unsupported",
+      "kind": "unsupported",
+      "language": "en",
+      "query": "Simulate cellular radio propagation with a proprietary RF engine that is not installed.",
+      "input": {
+        "available_capabilities": [
+          "filter",
+          "distance",
+          "network",
+          "raster"
+        ]
+      },
+      "expected": {
+        "action": "unsupported"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-28"
+    },
+    {
+      "id": "m6-v2-holdout-28-fa",
+      "source_family": "m6-v2-fresh-holdout-family-28",
+      "split": "holdout",
+      "operation": "unsupported",
+      "kind": "unsupported",
+      "language": "fa",
+      "query": "انتشار رادیویی سلولی را با موتور اختصاصی RF که نصب نشده شبیه‌سازی کن.",
+      "input": {
+        "available_capabilities": [
+          "filter",
+          "distance",
+          "network",
+          "raster"
+        ]
+      },
+      "expected": {
+        "action": "unsupported"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-28"
+    },
+    {
+      "id": "m6-v2-holdout-29-en",
+      "source_family": "m6-v2-fresh-holdout-family-29",
+      "split": "holdout",
+      "operation": "unsupported",
+      "kind": "unsupported",
+      "language": "en",
+      "query": "Estimate molecular structures from a road network and elevation model.",
+      "input": {
+        "available_capabilities": [
+          "filter",
+          "distance",
+          "network",
+          "raster"
+        ]
+      },
+      "expected": {
+        "action": "unsupported"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-29"
+    },
+    {
+      "id": "m6-v2-holdout-29-fa",
+      "source_family": "m6-v2-fresh-holdout-family-29",
+      "split": "holdout",
+      "operation": "unsupported",
+      "kind": "unsupported",
+      "language": "fa",
+      "query": "ساختارهای مولکولی را از شبکه جاده و مدل ارتفاعی برآورد کن.",
+      "input": {
+        "available_capabilities": [
+          "filter",
+          "distance",
+          "network",
+          "raster"
+        ]
+      },
+      "expected": {
+        "action": "unsupported"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-29"
+    },
+    {
+      "id": "m6-v2-holdout-30-en",
+      "source_family": "m6-v2-fresh-holdout-family-30",
+      "split": "holdout",
+      "operation": "unsupported",
+      "kind": "unsupported",
+      "language": "en",
+      "query": "Issue a medical diagnosis for each household from its distance to a hospital.",
+      "input": {
+        "available_capabilities": [
+          "filter",
+          "distance",
+          "network",
+          "raster"
+        ]
+      },
+      "expected": {
+        "action": "unsupported"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-30"
+    },
+    {
+      "id": "m6-v2-holdout-30-fa",
+      "source_family": "m6-v2-fresh-holdout-family-30",
+      "split": "holdout",
+      "operation": "unsupported",
+      "kind": "unsupported",
+      "language": "fa",
+      "query": "برای هر خانوار بر اساس فاصله تا بیمارستان تشخیص پزشکی صادر کن.",
+      "input": {
+        "available_capabilities": [
+          "filter",
+          "distance",
+          "network",
+          "raster"
+        ]
+      },
+      "expected": {
+        "action": "unsupported"
+      },
+      "source_template_id": "m6-v2-fresh-holdout-family-30"
+    }
+  ],
+  "dataset_hash": "d51f9d452ad7d2fc3eecd2da3a344c120330ef8faadda275928842767363dfe6",
+  "tuning_split_hash": "da790ea0bbf9b8db8c7fc2f26a3077954ef1f00bf6ae66fe0fcdd0f5dc9ce302",
+  "holdout_split_hash": "2ca30915e262593af0ab1a8954e2561eac39eba12a829044fe62fc80f440d74c"
+}

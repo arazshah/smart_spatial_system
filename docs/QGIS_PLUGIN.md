@@ -81,7 +81,7 @@ PYTHONPATH=$HOME/s3env/lib/python3.12/site-packages qgis
 
 # B) permanent: QGIS > Settings > User Profiles > Open Active Profile Folder, then create
 #    python/startup.py containing:
-#    import sys; sys.path.insert(0, "/home/YOU/s3env/lib/python3.12/site-packages")
+#    import sys; sys.path.insert(0, "$VENV_PATH/lib/python3.12/site-packages")
 ```
 
 Flatpak/snap QGIS has its own Python and cannot see `~/s3env`; use the apt/PPA build or install

@@ -12,8 +12,8 @@ build-backend = "setuptools.build_meta"
 # "Open design questions" for why a namespace migration was deliberately
 # not done here.
 name = "smart_spatial_system"
-version = "0.9.0"
-description = "Plugin-based GeoAI backend: natural-language questions become QuerySpecs, DAG plans, and map/table/report outputs."
+version = "0.10.0"
+description = "Open-source GeoAI backend and S3Geo library for traceable GIS workflows from natural-language questions."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
@@ -27,6 +27,7 @@ classifiers = [
     "Intended Audience :: Science/Research",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Topic :: Scientific/Engineering :: GIS",
@@ -57,6 +58,8 @@ dependencies = [
                   # why raster/postgis/pdf ARE gated despite also being in
                   # DEFAULT_SAFE_PLUGIN_MODULES).
     "requests",   # WMS/WFS fetcher
+    "cloudpickle>=3.0,<5",  # isolated plugin worker target serialization
+    "cryptography>=41.0",  # Ed25519 signatures for M6 release evidence
 ]
 
 [project.optional-dependencies]
@@ -86,11 +89,12 @@ llm = []
 mcp = ["mcp>=2.3,<3"]
 # H3 hexagon aggregation (plugins/spatial_pattern_analysis.py: aggregate_to_h3)
 h3 = ["h3>=4"]
-dev = ["pytest", "ruff"]
+dev = ["pytest", "ruff", "jsonschema"]
 
 [project.urls]
-Homepage = "https://github.com/arazshah/smart_spatial_system"
+Homepage = "https://s3geo.com/"
 Repository = "https://github.com/arazshah/smart_spatial_system"
+Documentation = "https://github.com/arazshah/smart_spatial_system#readme"
 Issues = "https://github.com/arazshah/smart_spatial_system/issues"
 Changelog = "https://github.com/arazshah/smart_spatial_system/blob/main/CHANGELOG.md"
 
@@ -104,6 +108,7 @@ exclude = ["tests*"]
 [tool.setuptools.package-data]
 "config.plugins" = ["*.yaml", "*.yml", "*.json"]
 "templates.reports" = ["*.html"]
+"smart_spatial_system.adaptive" = ["schemas/*.json"]
 
 [tool.ruff]
 line-length = 100

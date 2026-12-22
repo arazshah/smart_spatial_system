@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "status": "partial",
+  "load_probe": {
+    "path": "M6-runtime-load.json",
+    "contexts": 20,
+    "runs_per_context": 5,
+    "completed_runs": 100,
+    "isolation_checks": 20,
+    "elapsed_ms": 301.7202359988005,
+    "mean_run_transition_ms": 46.262506260027294,
+    "p95_run_transition_ms": 61.07082399830688,
+    "max_rss_kib": 292144
+  },
+  "wheel": {
+    "filename": "smart_spatial_system-0.9.0-py3-none-any.whl",
+    "sha256": "80455290feaafb26a059e8bfdcf62a69c624e32043a8e5b542e3bbc5cf679949",
+    "built": true,
+    "built_after_s3geo_facade_changes": true,
+    "installed_outside_checkout": true,
+    "imports": "s3geo.adaptive, s3geo.orchestrator, s3geo.planning, s3geo.storage and representative public exports passed; verified outside checkout (temporary path omitted)",
+    "path": "temporary path omitted; verification was outside checkout"
+  },
+  "verification": {
+    "pytest": "3021 passed, 9 skipped, 10 warnings in 335.52s (final suite after S3Geo facade changes)",
+    "ruff": "passed after final code changes",
+    "git_diff_check": "passed after final documentation changes",
+    "revision": "ef37ca0764e9527a470a94f4089b99c199f697a8",
+    "correctness_review": "prior review ACCEPT; post-facade independent review remains pending",
+    "security_review": "prior review APPROVED; post-facade independent review remains pending",
+    "working_tree_changes_present": true,
+    "release_binding_status": "local evidence only; not bound to a committed release candidate or trusted attestation"
+  },
+  "gis_performance_regressions": {
+    "command_scope": "nearest indexed-vs-naive (1000 sources), spatial join (3000 points x 80 zones), raster polygonization (600x600 mask)",
+    "passed": 12,
+    "elapsed_seconds": 35.41,
+    "result": "passed",
+    "limits": "Synthetic plugin-level performance tests; not an end-to-end production GIS workload."
+  },
+  "fault_regressions": {
+    "command_scope": "worker, scheduler, storage, replay, budgets, dispatcher, effects, retention",
+    "passed": 33,
+    "skipped": 2
+  },
+  "limits": [
+    "The successful FarsiRouter call is one bounded provider smoke test, not model quality evaluation.",
+    "No fixed-dataset Persian/English benchmark, tuning-only threshold selection, or untouched holdout evaluation has been completed.",
+    "The current calibration evaluator creates synthetic reports only; no real calibration profile can be admitted.",
+    "This probe covers SQLite persistence and cross-context isolation only.",
+    "It does not establish GIS large-dataset throughput, provider behavior under load, or full production capacity.",
+    "Fault regressions are existing unit suites, not a 20-context fault-injection campaign.",
+    "Real provider evaluation, controlled large-GIS workload, and the 20-context fault campaign remain outstanding."
+  ],
+  "provider_smoke": {
+    "provider": "FarsiRouter",
+    "model_alias": "jev-1.14",
+    "endpoint": "https://api.farsirouter.ir/v1/decisions",
+    "transport": "project JevHTTPTransport + JevDecisionProvider",
+    "status": "passed",
+    "decision": "ABSTAIN",
+    "valid_probability_distribution": true,
+    "usage": {
+      "input_tokens": 372,
+      "output_tokens": 37
+    },
+    "reported_price_usd_per_million_input_tokens": 0.031,
+    "estimated_request_cost_usd": 1.1532e-05,
+    "cost_basis": "FarsiRouter Jev model page reports input-only metering; estimated from request input token usage.",
+    "scope_limit": "Single connectivity/contract smoke test; not a multilingual benchmark or calibration evidence."
+  },
+  "s3geo_public_api_review": {
+    "status": "implemented; final full-suite and installed-wheel verification passed",
+    "root_all_count": 149,
+    "namespaces": [
+      "adaptive",
+      "orchestrator",
+      "planning",
+      "storage"
+    ],
+    "focused_tests": "12 passed",
+    "dotted_imports_from_installed_wheel": "passed",
+    "dynamic_plugins": "resolved through registry; not flattened",
+    "full_suite": "3021 passed, 9 skipped, 10 warnings"
+  }
+}

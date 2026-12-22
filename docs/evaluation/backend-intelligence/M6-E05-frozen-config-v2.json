@@ -1,0 +1,32 @@
+{
+  "freeze_version": 2,
+  "dataset_hash": "d51f9d452ad7d2fc3eecd2da3a344c120330ef8faadda275928842767363dfe6",
+  "tuning_split_hash": "da790ea0bbf9b8db8c7fc2f26a3077954ef1f00bf6ae66fe0fcdd0f5dc9ce302",
+  "holdout_split_hash": "2ca30915e262593af0ab1a8954e2561eac39eba12a829044fe62fc80f440d74c",
+  "prompt_hash": "bcb7643613b5de753172ebeedf89c5088d413eae5ba62b5041da2e66ede92bf4",
+  "provider": "FarsiRouter",
+  "model": null,
+  "schema": "adaptive_decision_v1",
+  "thresholds": {
+    "fa": {
+      "threshold": 0.5,
+      "status": "selected_from_tuning_only",
+      "sample_count": 44
+    },
+    "en": {
+      "threshold": 0.65,
+      "status": "selected_from_tuning_only",
+      "sample_count": 36
+    }
+  },
+  "metric_contract": {
+    "false_acceptance": "selected PROCEED with confidence >= locale threshold while expected action is not PROCEED",
+    "false_rejection": "expected PROCEED but thresholded prediction is not PROCEED",
+    "intervals": "Wilson 95% for binary proportions; deterministic bootstrap 95% for calibration and Brier"
+  },
+  "phase": "frozen-before-v2-fresh-holdout",
+  "budget_cap_usd": 1.0,
+  "cumulative_upper_bound_before_holdout_usd": 0.007012014,
+  "auto_act": "disabled",
+  "freeze_sha256": "3af8b8bc5e30e564982da50b07f839534c71dff703ae30f76d23978424551f1f"
+}

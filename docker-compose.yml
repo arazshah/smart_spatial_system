@@ -2,8 +2,9 @@
 # the full walkthrough (env vars, PostGIS setup, production hardening notes).
 #
 # Quick start:
-#   cp .env.example .env            # fill in LLM key, set SMART_SPATIAL_API_KEY
-#   cp frontend/.env.example frontend/.env
+#   [ -f .env ] || cp .env.example .env
+#   [ -f frontend/.env ] || cp frontend/.env.example frontend/.env
+#   # Edit .env only if provider or API-key settings need changing.
 #   docker compose up --build
 #
 # The postgis service is optional - only needed if you use the PostGIS

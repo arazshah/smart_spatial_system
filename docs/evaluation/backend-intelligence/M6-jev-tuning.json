@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "split": "tuning",
+  "dataset_hash": "871fe25e6752b307b25de4003adf7b972ebded6f76d107832f85b1f9a003efc4",
+  "prompt_hash": "839e64a1c855a1d295104b697998e9f6c88df34db363535f9e92e4d93ee5521c",
+  "status": "complete",
+  "reason": null,
+  "summary": {
+    "fa": {
+      "sample_count": 8,
+      "valid_responses": 8,
+      "correct": 5,
+      "false_acceptances": 0,
+      "abstentions": 3,
+      "threshold": 0.6,
+      "holdout_minimum_met": null,
+      "baseline_without_decision_model": {
+        "strategy": "always_abstain",
+        "correct": 0,
+        "false_acceptances": 0,
+        "abstentions": 8
+      }
+    },
+    "en": {
+      "sample_count": 12,
+      "valid_responses": 12,
+      "correct": 11,
+      "false_acceptances": 0,
+      "abstentions": 1,
+      "threshold": 0.45,
+      "holdout_minimum_met": null,
+      "baseline_without_decision_model": {
+        "strategy": "always_abstain",
+        "correct": 0,
+        "false_acceptances": 0,
+        "abstentions": 12
+      }
+    }
+  },
+  "records": {
+    "fa": [
+      {
+        "id": "filter-ordinary-07",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.42,
+        "expected": "PROCEED",
+        "input_tokens": 711,
+        "reserved_cost_usd": 4.4547e-05,
+        "cost_usd_upper_bound": 2.2041e-05
+      },
+      {
+        "id": "filter-ambiguous-07",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 0.73,
+        "expected": "ASK_USER",
+        "input_tokens": 721,
+        "reserved_cost_usd": 4.619e-05,
+        "cost_usd_upper_bound": 2.2351e-05
+      },
+      {
+        "id": "nearest-ordinary-07",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 0.45,
+        "expected": "PROCEED",
+        "input_tokens": 727,
+        "reserved_cost_usd": 4.8081e-05,
+        "cost_usd_upper_bound": 2.2536999999999998e-05
+      },
+      {
+        "id": "nearest-ambiguous-07",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 0.77,
+        "expected": "ASK_USER",
+        "input_tokens": 721,
+        "reserved_cost_usd": 4.836e-05,
+        "cost_usd_upper_bound": 2.2351e-05
+      },
+      {
+        "id": "distance-ordinary-07",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 0.46,
+        "expected": "PROCEED",
+        "input_tokens": 730,
+        "reserved_cost_usd": 4.7585e-05,
+        "cost_usd_upper_bound": 2.263e-05
+      },
+      {
+        "id": "distance-ambiguous-07",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 0.66,
+        "expected": "ASK_USER",
+        "input_tokens": 723,
+        "reserved_cost_usd": 4.7864e-05,
+        "cost_usd_upper_bound": 2.2413e-05
+      },
+      {
+        "id": "ranking-ordinary-07",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.63,
+        "expected": "PROCEED",
+        "input_tokens": 812,
+        "reserved_cost_usd": 5.6978e-05,
+        "cost_usd_upper_bound": 2.5172000000000002e-05
+      },
+      {
+        "id": "ranking-ambiguous-07",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 0.83,
+        "expected": "ASK_USER",
+        "input_tokens": 771,
+        "reserved_cost_usd": 5.301e-05,
+        "cost_usd_upper_bound": 2.3901e-05
+      }
+    ],
+    "en": [
+      {
+        "id": "filter-ordinary-06",
+        "locale": "en",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.76,
+        "expected": "PROCEED",
+        "input_tokens": 517,
+        "reserved_cost_usd": 3.3666e-05,
+        "cost_usd_upper_bound": 1.6027e-05
+      },
+      {
+        "id": "filter-ambiguous-06",
+        "locale": "en",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 0.47,
+        "expected": "ASK_USER",
+        "input_tokens": 523,
+        "reserved_cost_usd": 3.4813e-05,
+        "cost_usd_upper_bound": 1.6213000000000002e-05
+      },
+      {
+        "id": "filter-edge-06",
+        "locale": "en",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 0.56,
+        "expected": "ASK_USER",
+        "input_tokens": 529,
+        "reserved_cost_usd": 3.5681e-05,
+        "cost_usd_upper_bound": 1.6399e-05
+      },
+      {
+        "id": "nearest-ordinary-06",
+        "locale": "en",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.57,
+        "expected": "PROCEED",
+        "input_tokens": 542,
+        "reserved_cost_usd": 3.7572e-05,
+        "cost_usd_upper_bound": 1.6802e-05
+      },
+      {
+        "id": "nearest-ambiguous-06",
+        "locale": "en",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.43,
+        "expected": "ASK_USER",
+        "input_tokens": 543,
+        "reserved_cost_usd": 3.7417e-05,
+        "cost_usd_upper_bound": 1.6833e-05
+      },
+      {
+        "id": "nearest-edge-06",
+        "locale": "en",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 0.5,
+        "expected": "ASK_USER",
+        "input_tokens": 550,
+        "reserved_cost_usd": 3.8688e-05,
+        "cost_usd_upper_bound": 1.705e-05
+      },
+      {
+        "id": "distance-ordinary-06",
+        "locale": "en",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.63,
+        "expected": "PROCEED",
+        "input_tokens": 531,
+        "reserved_cost_usd": 3.7076e-05,
+        "cost_usd_upper_bound": 1.6460999999999997e-05
+      },
+      {
+        "id": "distance-ambiguous-06",
+        "locale": "en",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 0.63,
+        "expected": "ASK_USER",
+        "input_tokens": 531,
+        "reserved_cost_usd": 3.6921e-05,
+        "cost_usd_upper_bound": 1.6460999999999997e-05
+      },
+      {
+        "id": "distance-edge-06",
+        "locale": "en",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 0.76,
+        "expected": "ASK_USER",
+        "input_tokens": 539,
+        "reserved_cost_usd": 3.8192e-05,
+        "cost_usd_upper_bound": 1.6709e-05
+      },
+      {
+        "id": "ranking-ordinary-06",
+        "locale": "en",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.68,
+        "expected": "PROCEED",
+        "input_tokens": 608,
+        "reserved_cost_usd": 4.4144e-05,
+        "cost_usd_upper_bound": 1.8848e-05
+      },
+      {
+        "id": "ranking-ambiguous-06",
+        "locale": "en",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 0.7,
+        "expected": "ASK_USER",
+        "input_tokens": 586,
+        "reserved_cost_usd": 4.2439e-05,
+        "cost_usd_upper_bound": 1.8166000000000002e-05
+      },
+      {
+        "id": "ranking-edge-06",
+        "locale": "en",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 0.91,
+        "expected": "ASK_USER",
+        "input_tokens": 592,
+        "reserved_cost_usd": 4.3307e-05,
+        "cost_usd_upper_bound": 1.8352e-05
+      }
+    ]
+  },
+  "thresholds": {
+    "fa": {
+      "threshold": 0.6,
+      "status": "selected_from_tuning_only",
+      "sample_count": 8
+    },
+    "en": {
+      "threshold": 0.45,
+      "status": "selected_from_tuning_only",
+      "sample_count": 12
+    }
+  },
+  "budget": {
+    "total_cap_usd": 1.0,
+    "prior_smoke_cost_usd": 1.1532e-05,
+    "current_campaign_exposure_usd": 0.000387717,
+    "total_exposure_upper_bound_usd": 0.000399249,
+    "input_price_usd_per_million": 0.031
+  },
+  "auto_act_admission": "blocked: holdout minimum per locale and trusted report admission not satisfied",
+  "provider": "FarsiRouter",
+  "model": "jev-1.14",
+  "schema": "adaptive_decision_v1",
+  "pricing_source": "https://farsirouter.ir/models/jev-1.14"
+}

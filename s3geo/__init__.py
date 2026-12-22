@@ -32,11 +32,12 @@ available directly as `s3geo.<Name>`:
         plan, initial_inputs={"sites": sites_geojson},
     )
 
-This module adds no analysis logic of its own, in either form - `query()`
-and `registry()` are thin wrappers, and every re-exported name is the
-exact same class defined in `orchestrator.planning` / `orchestrator.
-capability_registry`, not a copy. Those modules remain directly usable
-and unchanged; this is only a second, shorter spelling for reaching them.
+The root re-exports stable names from the orchestration, planning, adaptive,
+and storage public surfaces. The same source class/function objects are
+re-exported; the facade does not create copies. Namespaces remain available
+for grouped access (`s3geo.orchestrator`, `.planning`, `.adaptive`, and
+`.storage`). Dynamic plugin capabilities are resolved through `registry()`.
+Private helpers are not part of this facade.
 """
 
 from __future__ import annotations
@@ -45,30 +46,43 @@ import json
 from dataclasses import dataclass, field
 from typing import Any
 
+import orchestrator as orchestrator
+import orchestrator.planning as planning
 from orchestrator.capability_registry import CapabilityRegistry
 from orchestrator.planning.capability_resolver import (
-    CapabilityResolutionError,
-    RegistryCapabilityResolver,
+    CapabilityResolutionError as CapabilityResolutionError,
 )
-from orchestrator.planning.dag_executor import DagExecutionError, DagExecutor
+from orchestrator.planning.capability_resolver import RegistryCapabilityResolver
+from orchestrator.planning.dag_executor import DagExecutionError as DagExecutionError
+from orchestrator.planning.dag_executor import DagExecutor
 from orchestrator.planning.input_data_extent import (
     InputDataExtent,
     derive_input_data_extent,
 )
-from orchestrator.planning.input_layers import InputLayer, describe_input_layers
+from orchestrator.planning.input_layers import InputLayer as InputLayer
+from orchestrator.planning.input_layers import describe_input_layers
 from orchestrator.planning.llm_spec_generator import (
     LLMQuerySpecGenerator,
-    LLMSpecGenerationError,
     OpenAICompatibleLLMClient,
     SpecGenerationAttempt,
-    StaticLLMClient,
     query_spec_to_dict,
 )
-from orchestrator.planning.planner import DeterministicPlanner, PlannerConfig, PlanningError
-from smart_spatial_system.adaptive.library import analyze
+from orchestrator.planning.llm_spec_generator import (
+    LLMSpecGenerationError as LLMSpecGenerationError,
+)
+from orchestrator.planning.llm_spec_generator import StaticLLMClient as StaticLLMClient
+from orchestrator.planning.planner import DeterministicPlanner, PlannerConfig
+from orchestrator.planning.planner import PlanningError as PlanningError
 
-__all__ = [
+from . import adaptive, storage
+
+for _source in (orchestrator, planning):
+    for _name in _source.__all__:
+        globals()[_name] = getattr(_source, _name)
+
+__all__ = list(dict.fromkeys([
     "analyze",
+    "AnalysisApplication",
     "query",
     "registry",
     "S3GeoResult",
@@ -92,7 +106,32 @@ __all__ = [
     "PlanningError",
     "DagExecutionError",
     "CapabilityResolutionError",
-]
+    "orchestrator",
+    "planning",
+    "adaptive",
+    "storage",
+    "derive_input_data_extent",
+    "query_spec_to_dict",
+    *orchestrator.__all__,
+    *planning.__all__,
+    *adaptive.__all__,
+    *storage.__all__,
+]))
+
+
+def __getattr__(name: str):
+    if name in adaptive.__all__:
+        value = getattr(adaptive, name)
+    elif name in storage.__all__:
+        value = getattr(storage, name)
+    else:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    globals()[name] = value
+    return value
+
+
+def __dir__():
+    return sorted(set(globals()) | set(__all__))
 
 
 @dataclass(frozen=True)

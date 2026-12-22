@@ -32,14 +32,16 @@ jobs:
           sudo apt-get install -y --no-install-recommends libgdal-dev libpango-1.0-0 libpangocairo-1.0-0 libharfbuzz-subset0
       - name: Install and verify backend
         run: |
-          python -m pip install '.[dev,postgis,raster,pdf,mcp,h3]' build
+          python -m pip install '.[dev,postgis,raster,pdf,mcp,h3]' build twine
           ruff check .
           python -m pytest -q
           python -m build
+          python -m twine check --strict dist/*
       - name: Verify a clean wheel installation outside the checkout
         run: |
           python -m venv /tmp/wheel-smoke
           /tmp/wheel-smoke/bin/pip install dist/*.whl
+          export EXPECTED_PACKAGE_VERSION="${GITHUB_REF_NAME#v}"
           cd /tmp
           /tmp/wheel-smoke/bin/python "$GITHUB_WORKSPACE/scripts/verify_host_release.py"
       - name: Verify and build the complete frontend
@@ -103,4 +105,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file docs/MIGRATION_0_8_TO_0_9.md frontend-release/*
+          NOTES_FILE="docs/releases/${GITHUB_REF_NAME}.md"
+          test -f "$NOTES_FILE" || { echo "Missing release notes: $NOTES_FILE"; exit 1; }
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$NOTES_FILE" frontend-release/*

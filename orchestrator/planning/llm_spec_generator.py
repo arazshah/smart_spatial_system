@@ -174,6 +174,11 @@ class OpenAICompatibleLLMClient:
 
         try:
             data = json.loads(body)
+            usage = data.get("usage", {})
+            self.last_usage = {
+                "input_tokens": usage.get("prompt_tokens"),
+                "output_tokens": usage.get("completion_tokens"),
+            } if isinstance(usage, dict) else None
             return data["choices"][0]["message"]["content"]
         except Exception as exc:
             raise LLMSpecGenerationError(f"Invalid LLM response: {body[:500]}") from exc

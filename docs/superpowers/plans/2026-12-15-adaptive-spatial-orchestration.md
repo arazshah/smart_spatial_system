@@ -20,7 +20,7 @@
 
 ## M0 — محیط و قرارداد هسته
 
-- [x] نصب وابستگی‌ها در /tmp/sss-adaptive-venv؛ ثبت نسخه و بررسی step boundary هسته.
+- [x] نصب وابستگی‌ها در venv موقت و مستقل از checkout؛ ثبت نسخه و بررسی step boundary هسته.
 - [x] اجرای baseline planner، executor، API shape و host؛ collection error به عنوان Red پذیرفته نیست.
 
 ## M1/M2 — قرارداد و persistence

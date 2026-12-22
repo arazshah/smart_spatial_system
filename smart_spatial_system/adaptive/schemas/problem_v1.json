@@ -1,0 +1,144 @@
+{
+  "$defs": {
+    "RequirementContract": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "source_span": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Source Span",
+          "type": "array"
+        },
+        "subject": {
+          "title": "Subject",
+          "type": "string"
+        },
+        "predicate": {
+          "title": "Predicate",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Method"
+        },
+        "mandatory": {
+          "title": "Mandatory",
+          "type": "boolean"
+        },
+        "unresolved_slots": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Unresolved Slots",
+          "type": "array"
+        },
+        "source_text": {
+          "default": "",
+          "title": "Source Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "source_span",
+        "subject",
+        "predicate",
+        "unit",
+        "method",
+        "mandatory"
+      ],
+      "title": "RequirementContract",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "type": "integer"
+    },
+    "goal_id": {
+      "title": "Goal Id",
+      "type": "string"
+    },
+    "revision": {
+      "title": "Revision",
+      "type": "integer"
+    },
+    "original_query": {
+      "title": "Original Query",
+      "type": "string"
+    },
+    "requirements": {
+      "items": {
+        "$ref": "#/$defs/RequirementContract"
+      },
+      "title": "Requirements",
+      "type": "array"
+    },
+    "assumptions": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "ambiguities": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Ambiguities",
+      "type": "array"
+    },
+    "requested_outputs": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Requested Outputs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "goal_id",
+    "revision",
+    "original_query",
+    "requirements"
+  ],
+  "title": "ProblemContract",
+  "type": "object",
+  "$id": "https://smart-spatial-system.local/schemas/problem_v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

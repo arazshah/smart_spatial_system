@@ -16,7 +16,7 @@ def test_initial_planning_obeys_zero_model_call_budget(tmp_path):
     service.planning_provider = Planner()
     run = service.submit("filter sites", {"sites": fc([20])})
     run = service.process_next(run["run_id"])
-    assert run["state"] == "blocked"
+    assert run["state"] == "waiting_for_input"
     assert calls == []
 
 

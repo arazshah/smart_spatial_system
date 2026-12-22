@@ -15,7 +15,7 @@ if it is older than 3.11, upgrade QGIS (3.34 LTR on current builds ships 3.12) o
 |---|---|
 | Windows | open **OSGeo4W Shell**, then `python -m pip install smart_spatial_system` |
 | macOS | `/Applications/QGIS.app/Contents/MacOS/bin/python3 -m pip install smart_spatial_system` |
-| Linux (apt/flatpak QGIS) | `python3 -m venv --system-site-packages ~/s3env && ~/s3env/bin/pip install smart_spatial_system`, then in QGIS: `import sys; sys.path.insert(0, "/home/you/s3env/lib/python3.X/site-packages")` |
+| Linux (apt/flatpak QGIS) | `python3 -m venv --system-site-packages ~/s3env && ~/s3env/bin/pip install smart_spatial_system`, then in QGIS: `import sys; sys.path.insert(0, "$VENV_PATH/lib/python3.X/site-packages")` |
 
 Installing `geopandas`/`shapely` next to QGIS' own GDAL can conflict on some setups; if the import of
 `s3geo` fails after install, send the traceback (it is the first thing to check).

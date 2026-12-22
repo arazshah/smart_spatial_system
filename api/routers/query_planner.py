@@ -10,6 +10,7 @@ from api.support import (
 from api.support import (
     json_safe as _json_safe,
 )
+from api.support import run_legacy_admitted
 from api.support import (
     service as _service,
 )
@@ -33,7 +34,9 @@ def plan_intent(
     query = payload.get("query")
 
     try:
-        return _json_safe(svc.plan_intent_with_llm(query))
+        return _json_safe(run_legacy_admitted(
+            request, lambda: svc.plan_intent_with_llm(query)
+        ))
     except OrchestratorServiceError as exc:
         raise HTTPException(
             status_code=400,
@@ -109,19 +112,16 @@ def query_endpoint(
             detail="'min_score' must be numeric when provided.",
         )
 
-    response = svc.handle_query(
+    response = run_legacy_admitted(request, lambda: svc.handle_query(
         query=query_text,
         inputs=inputs,
-        band_map={
-            str(key): int(value)
-            for key, value in band_map.items()
-        },
+        band_map={str(key): int(value) for key, value in band_map.items()},
         request_id=body.get("request_id"),
         user_context=user_context,
         metadata=metadata,
         min_score=float(min_score) if min_score is not None else None,
         project_id=str(body.get("project_id") or "").strip() or None,
-    )
+    ))
 
     return _json_safe(response)
 

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "status": "local_release_acceptance_passed_only",
+  "release_version": "0.10.0",
+  "date": "2026-12-22",
+  "scope": "local workstation build and Compose only; no Staging/Production deployment or publication",
+  "docker": {
+    "image_id": "sha256:82f3a31b7c2bd4273a369a5c9495a006c73c088cf4c21f3c2c260f8d0c583d4f",
+    "compose_file": "docker-compose.m6-local.yml",
+    "resources": {
+      "cpu_limit": 2,
+      "memory_bytes": 4294967296,
+      "pids_limit": 256
+    },
+    "full_suite": {
+      "result": "3078 passed, 4 skipped, 0 failed, 34 warnings",
+      "duration_seconds": 141.79,
+      "network": "none"
+    },
+    "skips": [
+      {
+        "count": 2,
+        "reason": "QGIS qgis.core unavailable in API image; host QGIS suite evidence is separate"
+      },
+      {
+        "count": 2,
+        "reason": "POSTGRES_TEST_DSN not configured in isolated full-suite environment; PostgreSQL parity evidence is separate"
+      }
+    ],
+    "http_smoke": {
+      "health_status_code": 200,
+      "health": "ok",
+      "openapi_status_code": 200,
+      "openapi_paths": 40,
+      "connectors_status_code": 200,
+      "connector_count": 14,
+      "main_query": {
+        "route": "POST /query",
+        "status_code": 200,
+        "success": true,
+        "workflow": "NDVI from supplied 2-band in-memory raster to polygon threshold output",
+        "LLM_and_Jev_calls": 0
+      }
+    },
+    "lifecycle": {
+      "graceful_stop": true,
+      "container_final_state": "exited",
+      "oom_killed": false,
+      "restart_count": 0,
+      "persistent_volume_preserved": true
+    }
+  },
+  "wheel": {
+    "path": "dist/smart_spatial_system-0.10.0-py3-none-any.whl",
+    "size_bytes": 964759,
+    "sha256": "8506507e41208be9cb945fdf6caa7a7dfa09021410cc8c6a94eb1e61e206f854",
+    "independent_install_outside_checkout": true,
+    "pip_check": "passed",
+    "behavioral_groups_passed": 23,
+    "env_files_in_wheel": 0,
+    "exact_local_secret_matches": 0
+  },
+  "postgis": {
+    "path": "installed S3Geo wheel -> public CapabilityRegistry -> fetch_postgis_layer",
+    "read_only": true,
+    "rows": 1,
+    "output_crs": "EPSG:4326",
+    "writes": 0
+  },
+  "secret_hygiene": {
+    "dotenv_tracked": false,
+    "nonempty_secret_variables_checked": 5,
+    "exact_secret_matches_outside_dotenv": 0,
+    "wheel_contains_dotenv": false,
+    "docker_image_contains_dotenv": false,
+    "env_example_startup_smoke": "passed: container launched using .env.example directly; /health status ok; no provider call"
+  },
+  "holdout_repeated": false,
+  "jev_called": false,
+  "auto_act": "disabled",
+  "staging_acceptance": "not performed",
+  "production_modified": false,
+  "gate_status": {
+    "E05": "open; awaiting independent Reviewer",
+    "E07": "open; application Staging acceptance not run",
+    "M6": "open; main gate not passed"
+  }
+}

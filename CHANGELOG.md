@@ -1,3 +1,20 @@
+## [0.10.0] - 2026-12-22
+
+### Added
+
+- Opt-in adaptive spatial-analysis workflows with deterministic GIS policy checks, bounded planning and decision-provider interfaces, budgets, runtime controls, provenance and replay support.
+- Public S3Geo access paths for adaptive analysis, planning, orchestration and storage, with behavioral wheel verification and examples.
+- Local Compose configuration and reproducible M6 runtime, fault-campaign and release evidence.
+
+### Changed
+
+- Extended `/query` and S3Geo while preserving existing query paths and keeping adaptive execution opt-in.
+- Added Chabokan OpenAI-compatible provider defaults to `.env.example`; Jev remains configured through its separate FarsiRouter endpoint.
+
+### Safety
+
+- Automatic action remains disabled pending independent E05 review. This package release does not imply Staging or Production acceptance.
+
 ## 0.9.0 — 2026-12-15
 
 - افزودن orchestration تطبیقی opt-in وکتوری: هدف ثابت، ارزیابی مرحله، repair محدود، coverage، checkpoint و SQLite خصوصی.

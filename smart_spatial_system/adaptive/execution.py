@@ -8,6 +8,7 @@ single-node DAG. The controller owns acceptance and durable checkpoints.
 from __future__ import annotations
 
 import dataclasses
+import fcntl
 import hashlib
 import json
 import os
@@ -16,6 +17,7 @@ import tempfile
 import threading
 import time
 from collections.abc import Mapping
+from contextlib import contextmanager
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
@@ -68,6 +70,7 @@ class PrivateArtifactStore:
         *,
         context_id: str | None = None,
         max_storage_bytes: int | None = None,
+        object_backend=None,
     ):
         requested = Path(root).absolute()
         if any(part.is_symlink() for part in (requested, *requested.parents)):
@@ -75,10 +78,14 @@ class PrivateArtifactStore:
         self.root = requested.resolve()
         self.root.mkdir(parents=True, exist_ok=True)
         self.context_id = context_id
+        if object_backend is not None and getattr(object_backend, "scope_id", None) != context_id:
+            raise ValueError("object backend scope must match artifact context")
         if max_storage_bytes is not None and max_storage_bytes < 0:
             raise ValueError("Invalid storage budget")
         self.max_storage_bytes = max_storage_bytes
+        self.object_backend = object_backend
         self._lock = threading.RLock()
+        self._lock_path = self.root / ".artifact-store.lock"
         binding = self.root / ".context.json"
         if context_id is not None:
             data = canonical({"context_id": context_id})
@@ -105,11 +112,26 @@ class PrivateArtifactStore:
                 raise ValueError("Unsafe artifact file")
             return stream.read()
 
+    @contextmanager
+    def _exclusive_store_lock(self):
+        fd = os.open(self._lock_path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, "rb") as stream:
+            fcntl.flock(stream.fileno(), fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
+
     def put(self, value: Any) -> dict:
         payload = canonical(value)
         digest = hashlib.sha256(payload).hexdigest()
         path = self.root / (digest + ".json")
-        with self._lock:
+        with self._lock, self._exclusive_store_lock():
+            if self.object_backend is not None:
+                remote = self.object_backend.put(payload)
+                if remote.get("sha256") != digest or remote.get("size_bytes") != len(payload):
+                    raise ValueError("object backend returned an invalid manifest")
+                return {**remote, "kind": "json", "context_id": self.context_id}
             if path.exists() or path.is_symlink():
                 if self._read(path) != payload:
                     raise ValueError("Artifact integrity failure")
@@ -153,7 +175,11 @@ class PrivateArtifactStore:
 
     def get(self, manifest: dict) -> Any:
         digest = self._digest(manifest)
-        payload = self._read(self.root / (digest + ".json"))
+        payload = (
+            self.object_backend.get(manifest)
+            if self.object_backend is not None
+            else self._read(self.root / (digest + ".json"))
+        )
         if (
             manifest.get("kind") != "json"
             or type(manifest.get("size_bytes")) is not int
@@ -178,7 +204,11 @@ class PrivateArtifactStore:
         live = {self._digest(manifest) for manifest in live_manifests}
         cutoff = (time.time() if now is None else now) - retention_seconds
         removed = []
-        with self._lock:
+        with self._lock, self._exclusive_store_lock():
+            if self.object_backend is not None:
+                return self.object_backend.cleanup_orphans(
+                    live, retention_seconds=retention_seconds, now=now
+                )
             for path in sorted(self.root.glob("*.json")):
                 digest = path.stem
                 if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
@@ -216,9 +246,23 @@ class StepExecutionPort:
         return json.loads(canonical(kwargs))
 
     def execute(self, node: DagNode, *, initial_inputs: dict, state: dict) -> StepOutcome:
-        kwargs = self.arguments(node, initial_inputs=initial_inputs, state=state)
+        return self.execute_resolved(
+            node, initial_inputs, state, self.resolver(node.capability_name)
+        )
+
+    @staticmethod
+    def execute_resolved(node: DagNode, initial_inputs: dict, state: dict, capability_fn) -> StepOutcome:
+        kwargs = _build_kwargs(
+            node,
+            initial_inputs=initial_inputs,
+            state=state,
+            capability_fn=capability_fn,
+        )
+        kwargs = json.loads(canonical(kwargs))
         isolated = replace(node, needs=[], inputs={}, static_params=kwargs)
-        result = self.executor.execute(DagPlan(nodes=[isolated], output_nodes=[node.id]))
+        result = DagExecutor(lambda _name: capability_fn).execute(
+            DagPlan(nodes=[isolated], output_nodes=[node.id])
+        )
         return StepOutcome(
             result.success,
             result.outputs.get(node.id),
@@ -226,3 +270,16 @@ class StepExecutionPort:
             result.error,
             result.structured_error,
         )
+
+    @staticmethod
+    def iter_dataset_batches(reference, *, dataset_registry, batch_size=128):
+        """Yield integrity-checked FeatureCollections without loading a snapshot whole."""
+        ref = dataset_registry.resolve_dataset(reference)
+        cursor = 0
+        while cursor < ref.count:
+            batch = dataset_registry.read_batch(ref, cursor=cursor, limit=batch_size)
+            yield {"type": "FeatureCollection", "features": list(batch.features),
+                   "metadata": dataset_registry.metadata(ref)}
+            if batch.next_cursor is None:
+                break
+            cursor = batch.next_cursor

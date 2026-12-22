@@ -1,0 +1,3666 @@
+{
+  "schema_version": 1,
+  "dataset_hash": "871fe25e6752b307b25de4003adf7b972ebded6f76d107832f85b1f9a003efc4",
+  "paths": {
+    "rule": {
+      "status": "measured",
+      "report": {
+        "schema_version": 1,
+        "dataset_hash": "871fe25e6752b307b25de4003adf7b972ebded6f76d107832f85b1f9a003efc4",
+        "scenarios": 120,
+        "correct_actions": 0,
+        "false_acceptances": 0,
+        "requirement_recall": 0.0,
+        "clarifications": 120,
+        "repair_successes": 0,
+        "repair_attempts": 0,
+        "latency_ms_total": 1.6052839964686427,
+        "cost_usd_total": 0.0,
+        "results": [
+          {
+            "id": "filter-ordinary-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.24981000024126843,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.015857998732826672,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.014489000022877008,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.010022999049397185,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.009650999345467426,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.008714998330106027,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.009773999408935197,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.004813000487047248,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.010095000106957741,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.011226999049540609,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.009231998774339445,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.013629000022774562,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.007499998901039362,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.012180000339867547,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.010013000064645894,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.014255001588026062,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.012329999663052149,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.009770001270226203,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.011979998816968873,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.013139999282429926,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.010017000022344291,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.012817999959224835,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.008569999408791773,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.010732999726315029,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.010263000149279833,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.012955999409314245,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.014088000170886517,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.008326000170200132,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.013052998838247731,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.009860999853117391,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.006410000423784368,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.012794000213034451,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.0036639994505094364,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.014027000361238606,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.011895001080119982,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.0027179994503967464,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.003006000042660162,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.010448000466567464,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.009501000022282824,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.00271800126938615,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.002877000952139497,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.011734999134205282,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.0033890009945025668,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.014049001038074493,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.012084999980288558,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.002507998942746781,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.00329100112139713,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.010884999937843531,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.009452998710912652,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.0025259996618842706,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.004200999683234841,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.010310001016478054,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.0026669986255001277,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.013226001101429574,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.011809999705292284,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.0030609990062657744,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.01083799907064531,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.009759998647496104,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.010611000107019208,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.00370399902749341,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.01168200105894357,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.01324199911323376,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.017395001123077236,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.013012999261263758,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.012379001418594271,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.013916000170866027,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.011671001630020328,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.014815999747952446,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.010366000424255617,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.013519000276573934,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.011607999113039114,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.013732998922932893,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.010866000593523495,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.011912999980268069,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.0119399992399849,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.01546400017105043,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.009143001079792157,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.013578001016867347,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.009653000233811326,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.012292999599594623,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.01117799911298789,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.011874999472638592,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.010408999514766037,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.010707000910770148,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.012013000741717406,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.013671000488102436,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.01127299947256688,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.012215001333970577,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.010964999091811478,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.012041000445606187,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.019565999537007883,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.020572999346768484,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.017649001165409572,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.019791999875451438,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.016599000446149148,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.02108000080625061,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.017242000467376783,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.019895000150427222,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.01681200046732556,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.022172000171849504,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.010866000593523495,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.015374998838524334,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.010493000445421785,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.01367699951515533,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.008754999726079404,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.016523999875062145,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.010580999514786527,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.013946999388281256,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.009278999641537666,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.017762999050319195,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.010459998520673253,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.011494999853312038,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.009764000424183905,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.012947000868734904,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.009056000635609962,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.015023999367258511,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.010944000678136945,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.012227999832248315,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.011099000403191894,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 0.015754001651657745,
+            "cost_usd": 0.0
+          }
+        ]
+      }
+    },
+    "llm": {
+      "status": "not_run",
+      "reason": "runner_unavailable"
+    },
+    "legacy": {
+      "status": "measured",
+      "report": {
+        "schema_version": 1,
+        "dataset_hash": "871fe25e6752b307b25de4003adf7b972ebded6f76d107832f85b1f9a003efc4",
+        "scenarios": 120,
+        "correct_actions": 0,
+        "false_acceptances": 9,
+        "requirement_recall": 0.0,
+        "clarifications": 0,
+        "repair_successes": 0,
+        "repair_attempts": 0,
+        "latency_ms_total": 1666.332209997563,
+        "cost_usd_total": 0.0,
+        "results": [
+          {
+            "id": "filter-ordinary-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 118.01231000026746,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.18810999894049,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.090908000071067,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.768638998953975,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 2.7855260013893712,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-06",
+            "correct": false,
+            "false_acceptance": true,
+            "requirement_recall": 0.0,
+            "action": "answer",
+            "repair_success": null,
+            "latency_ms": 4.489652999836835,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.566542000262416,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.683041999684065,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.306118999229511,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.7743719988066,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.535847998355166,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.761774998783949,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.373858999329968,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-04",
+            "correct": false,
+            "false_acceptance": true,
+            "requirement_recall": 0.0,
+            "action": "answer",
+            "repair_success": null,
+            "latency_ms": 4.882601999270264,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 2.3818889985705027,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-06",
+            "correct": false,
+            "false_acceptance": true,
+            "requirement_recall": 0.0,
+            "action": "answer",
+            "repair_success": null,
+            "latency_ms": 3.5913110004912596,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.425839999399614,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 12.89391499994963,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.386985001488938,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 15.54261399905954,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.321282000106294,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.801285999055835,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.397646000157692,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-04",
+            "correct": false,
+            "false_acceptance": true,
+            "requirement_recall": 0.0,
+            "action": "answer",
+            "repair_success": null,
+            "latency_ms": 3.8149819993122946,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 2.3610280004504602,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-06",
+            "correct": false,
+            "false_acceptance": true,
+            "requirement_recall": 0.0,
+            "action": "answer",
+            "repair_success": null,
+            "latency_ms": 4.488128999582841,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.940586999728112,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.991375999466982,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 15.472318000320229,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.466165000863839,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 15.14859999952023,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.680780999493436,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 15.400869999211864,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.345629999297671,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.5930260005116,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 3.9974270002858248,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 3.1696599999122554,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.899584000682808,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.229607999368454,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.770125000519329,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 32.7304099992034,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 22.024448999218293,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 17.641418000494014,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.305910000985023,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 15.022277999378275,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 3.9860090000729542,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 2.3713470000075176,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 12.378433000776567,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.017720999618177,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.165128999593435,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.177039000060176,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.990183000714751,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 15.724947999842698,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.267720998759614,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 25.770741000087583,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 10.17579899962584,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 18.570545998954913,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.463355000771116,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.821560000200407,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.16620000054536,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 15.823926998564275,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 18.57795900104975,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 16.07115900151257,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.813954001510865,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 16.81917899986729,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.249566000216873,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.37128800150822,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.320943000508123,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.122701000611414,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.687627999388496,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.248486999349552,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.916751999408007,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.577205000023241,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-04",
+            "correct": false,
+            "false_acceptance": true,
+            "requirement_recall": 0.0,
+            "action": "answer",
+            "repair_success": null,
+            "latency_ms": 3.8766079997003544,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.892451001287554,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 15.492500000618747,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.728658999752952,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 12.463150000257883,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.108553999700234,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.952019999327604,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.446986999246292,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.103556000918616,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.161658999000792,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-04",
+            "correct": false,
+            "false_acceptance": true,
+            "requirement_recall": 0.0,
+            "action": "answer",
+            "repair_success": null,
+            "latency_ms": 22.022879000360263,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 15.048111001306097,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.493613000013283,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.182517999666743,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.304602000062005,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.492168000084348,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.742590001129429,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 16.31667999936326,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 15.765289001137717,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 16.55708200087247,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 15.195154999673832,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 16.355645999283297,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 3.6825690003752243,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 2.4187729995901464,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.917304000846343,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 16.170495999176637,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 15.745935999802896,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 15.096885001185,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 13.994239998282865,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.816730999882566,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-04",
+            "correct": false,
+            "false_acceptance": true,
+            "requirement_recall": 0.0,
+            "action": "answer",
+            "repair_success": null,
+            "latency_ms": 4.995985000277869,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.263336001022253,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 2.724296999076614,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 3.5314119995746296,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 12.760093999531819,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 12.772726000548573,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.423933000216493,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 15.723083000921179,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.116824000666384,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.85615800083906,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-04",
+            "correct": false,
+            "false_acceptance": true,
+            "requirement_recall": 0.0,
+            "action": "answer",
+            "repair_success": null,
+            "latency_ms": 4.211531000692048,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 15.818296000361443,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 2.8002399994875304,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.467916000285186,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.532920000419836,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 16.11575599963544,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "unsupported",
+            "repair_success": null,
+            "latency_ms": 14.568378999683773,
+            "cost_usd": 0.0
+          }
+        ]
+      }
+    },
+    "adaptive": {
+      "status": "measured",
+      "report": {
+        "schema_version": 1,
+        "dataset_hash": "871fe25e6752b307b25de4003adf7b972ebded6f76d107832f85b1f9a003efc4",
+        "scenarios": 120,
+        "correct_actions": 0,
+        "false_acceptances": 0,
+        "requirement_recall": 0.0,
+        "clarifications": 120,
+        "repair_successes": 0,
+        "repair_attempts": 0,
+        "latency_ms_total": 1249.6152489984524,
+        "cost_usd_total": 0.0,
+        "results": [
+          {
+            "id": "filter-ordinary-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 13.46455699967919,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.533546999591636,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 11.869643998579704,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.51995600007649,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.047198998610838,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 7.8583899994555395,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.18975400054478,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 10.189882999839028,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.451099000216345,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ordinary-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.418109999387525,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.250622000763542,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.061847000339185,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.819932001642883,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.040540000569308,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.254434000264155,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.797513999728835,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.903642001314438,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.367047999854549,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 7.725961999312858,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-ambiguous-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 11.802073000581004,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 13.092103999952087,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 17.67565500085766,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 18.14745899901027,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 17.23774099991715,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 16.12146299885353,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 17.49627800018061,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 14.601314998799353,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 14.548220000506262,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 11.22198700068111,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "filter-edge-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.087372998692445,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.72546800019336,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.123044999592821,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 7.756396000331733,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.746375000555418,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.690545999343158,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.041733001140528,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.219131999998353,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.516022999378038,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.514486999250948,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ordinary-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.101761999772862,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.037630999751855,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.902187999410671,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.512279000569833,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 7.96514299872797,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 7.98402799955511,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 12.682568998570787,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 15.453500000148779,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 12.131036999562639,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.204934000081266,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-ambiguous-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.310203998917132,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.749126998736756,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.020219000376528,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.3515090009314,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.678397000243422,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.45145299899741,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.813743001155672,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.72545899983379,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.290937999845482,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.22999800038815,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "nearest-edge-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.20916799987026,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.048886000324273,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.208928999010823,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 7.7693150014965795,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 7.9021410001587356,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 12.671307998971315,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 17.307838001215714,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 12.033540000629728,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 10.11715499953425,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 11.137263998534763,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ordinary-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 10.659300000043004,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.436976999495528,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.281669001211412,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.441531999982544,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 10.018824999860954,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.47696700131928,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 10.743003000243334,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.192167000946938,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.145768999587744,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.306616000685608,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-ambiguous-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.905502000037814,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.679485001470312,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.525441999358009,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.89147300060722,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 14.368742999067763,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 16.261712999039446,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 13.55800300007104,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 10.473039999851608,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 10.427960000015446,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.131697999691823,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "distance-edge-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.277573000872508,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.29088600059913,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.639546000267728,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.312066000144114,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.452293999653193,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.787617000052705,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.410855998590705,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.2134460008092,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.162407000781968,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.176899000318372,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ordinary-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.504063000145834,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.071594000488403,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.509165000054054,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.134541000094032,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.892883001157315,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 10.553821999565116,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 17.55788099944766,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 11.659808000331395,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.047290999660618,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 10.020513000199571,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-ambiguous-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.364798999537015,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-01",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 8.501351998347673,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-02",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 11.578376999750617,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-03",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 15.61036700149998,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-04",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 16.003005001039128,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-05",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 12.93564499974309,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-06",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 13.36436000019603,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-07",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 12.799584999811486,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-08",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 18.638987001395435,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-09",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 9.876705998976831,
+            "cost_usd": 0.0
+          },
+          {
+            "id": "ranking-edge-10",
+            "correct": false,
+            "false_acceptance": false,
+            "requirement_recall": 0.0,
+            "action": "ask_user",
+            "repair_success": null,
+            "latency_ms": 12.210815999424085,
+            "cost_usd": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "run_manifest_ref": "M0-run-manifest.json",
+  "run_manifest_sha256": "87636279205a4b09cdefcef67f89226ce2aacbb77d77375645ceceeed4d8487c"
+}

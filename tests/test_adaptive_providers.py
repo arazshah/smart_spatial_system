@@ -9,7 +9,8 @@ from smart_spatial_system.adaptive.providers import (
 
 def request():
     return DecisionRequest(
-        "r1", "ob1", {"count": 0}, {"CONTINUE": "Valid result", "ABSTAIN": "Insufficient evidence"}
+        "r1", "ob1", {"count": 0}, {"CONTINUE": "Valid result", "ABSTAIN": "Insufficient evidence"},
+        scope="tenant-a",
     )
 
 
@@ -39,6 +40,103 @@ def test_jev_wire_and_advisory():
     assert not result.can_act(observation_id="ob1", hard_checks_passed=True)
 
 
+def test_jev_accepts_provider_qualified_version_for_configured_alias():
+    data = response()
+    data["model"] = "typesafe/jev-1.14-20261014"
+
+    result = JevDecisionProvider(
+        lambda _: data,
+        model="jev-1.14",
+    ).evaluate(request())
+
+    assert result.status == "ok"
+    assert result.selected == "CONTINUE"
+
+
+def test_jev_accepts_only_zero_patch_identity_for_configured_alias():
+    data = response()
+
+    result = JevDecisionProvider(
+        lambda _: data,
+        model="jev-1.14",
+    ).evaluate(request())
+
+    assert result.status == "ok"
+    assert result.selected == "CONTINUE"
+
+    data["model"] = "jev-1.14.1"
+    rejected = JevDecisionProvider(lambda _: data, model="jev-1.14").evaluate(request())
+    assert rejected.status == "invalid_response"
+
+
+def test_jev_accepts_structured_gis_facts_without_raw_geometry_or_features():
+    state = {
+        "method": "distance_to",
+        "gis_request": {
+            "locale": "fa",
+            "user_text": "فاصلهٔ نزدیک‌ترین گزینه‌ها را بسنج",
+            "datasets": [
+                {"role": "source", "kind": "vector", "present": True,
+                 "crs": "EPSG:32639", "geometry_type": "Point", "feature_count": 2},
+                {"role": "target", "kind": "vector", "present": True,
+                 "crs": "EPSG:32639", "geometry_type": "Point", "feature_count": 3},
+            ],
+            "parameters": {"distance_unit": "metres"},
+            "preconditions": {"status": "ready", "operation_supported": True,
+                              "required_roles": ["source", "target"], "missing": []},
+        },
+    }
+    calls = []
+    provider = JevDecisionProvider(lambda payload: calls.append(payload) or response())
+    result = provider.evaluate(DecisionRequest("r", "o", state,
+                                               {"CONTINUE": "go", "ABSTAIN": "ask"}))
+
+    assert result.status == "ok"
+    assert calls[0]["state"]["gis_request"]["datasets"][0]["role"] == "source"
+    assert calls[0]["state"]["gis_request"]["parameters"]["distance_unit"] == "metres"
+
+
+def test_jev_structured_preconditions_are_validated_and_preserved():
+    state = {
+        "method": "distance_to",
+        "gis_request": {
+            "locale": "en", "user_text": "measure distance",
+            "datasets": [], "parameters": {},
+            "preconditions": {"status": "blocked", "operation_supported": True,
+                              "required_roles": ["source", "target"],
+                              "missing": ["target_features"]},
+        },
+    }
+    calls = []
+    provider = JevDecisionProvider(lambda payload: calls.append(payload) or response())
+    result = provider.evaluate(DecisionRequest("r", "o", state,
+                                               {"CONTINUE": "go", "ABSTAIN": "abstain"}))
+    assert result.status == "ok"
+    assert calls[0]["state"]["gis_request"]["preconditions"]["missing"] == ["target_features"]
+
+
+def test_jev_rejects_malformed_precondition_facts():
+    request_value = DecisionRequest(
+        "r", "o", {"method": "distance_to", "gis_request": {
+            "locale": "en", "user_text": "measure", "datasets": [], "parameters": {},
+            "preconditions": {"status": "ready", "operation_supported": "yes",
+                              "required_roles": [], "missing": []},
+        }}, {"ASK_USER": "ask"})
+    assert JevDecisionProvider(lambda _: response()).evaluate(request_value).status == "invalid_request"
+
+
+def test_jev_structured_gis_context_rejects_raw_feature_or_geometry_payloads():
+    request_value = DecisionRequest(
+        "r", "o", {"method": "distance_to", "gis_request": {
+            "locale": "en", "user_text": "measure",
+            "datasets": [{"role": "source", "kind": "vector", "present": True,
+                          "features": [{"coordinates": [1, 2]}]}],
+            "parameters": {},
+        }}, {"CONTINUE": "go", "ABSTAIN": "ask"})
+
+    assert JevDecisionProvider(lambda _: response()).evaluate(request_value).status == "invalid_request"
+
+
 @pytest.mark.parametrize(
     "bad", [None, {}, {"model": "other"}, {"model": "jev-1.14.0", "answers": {}}]
 )
@@ -61,11 +159,11 @@ def test_calibration_never_overrides_stale_or_failed_checks():
     result = JevDecisionProvider(
         lambda _: response(),
         calibration_profile=CalibrationProfile(
-            "test-v1", "adaptive_next_action", "jev-1.14.0", "adaptive_decision_v1", "und"
+            "manual", "adaptive_next_action", "jev-1.14.0", "adaptive_decision_v1", "und"
         ),
         threshold=0.85,
     ).evaluate(request())
-    assert result.can_act(observation_id="ob1", hard_checks_passed=True)
+    assert not result.can_act(observation_id="ob1", hard_checks_passed=True)
     assert not result.can_act(observation_id="old", hard_checks_passed=True)
     assert not result.can_act(observation_id="ob1", hard_checks_passed=False)
 
@@ -95,6 +193,29 @@ def test_http_transport_wire(monkeypatch):
     assert provider.evaluate(request()).status == "ok"
     assert str(seen[0].url) == "https://api.typesafe.ai/v1/systemone"
     assert seen[0].headers["Authorization"] == "Bearer secret-test-key"
+
+
+def test_jev_provider_requires_explicit_endpoint_model_and_credential(monkeypatch):
+    from smart_spatial_system.adaptive.providers import jev_provider_from_env
+
+    monkeypatch.setenv("JEV_API_ENDPOINT", "https://provider.test/v1/systemone")
+    monkeypatch.setenv("JEV_ALLOWED_HOSTS", "provider.test")
+    monkeypatch.setenv("JEV_API_KEY", "test-key")
+    monkeypatch.setenv("JEV_MODEL", "provider/jev-1.16")
+    provider = jev_provider_from_env()
+    assert provider.model == "provider/jev-1.16"
+    assert provider.transport.endpoint == "https://provider.test/v1/systemone"
+    monkeypatch.delenv("JEV_API_ENDPOINT")
+    with pytest.raises(ValueError, match="must be configured"):
+        jev_provider_from_env()
+
+
+def test_jev_transport_rejects_unapproved_endpoint_host():
+    from smart_spatial_system.adaptive.providers import JevHTTPTransport
+
+    with pytest.raises(ValueError, match="allowed host"):
+        JevHTTPTransport("test-key", endpoint="https://attacker.test/v1/systemone",
+                         allowed_hosts=("provider.test",))
 
 
 @pytest.mark.parametrize("kind", ["timeout", "redirect", "unauthorized", "malformed"])
@@ -261,17 +382,23 @@ def test_legacy_calibration_string_remains_advisory():
 
 def test_calibration_scope_matches_exact_task_model_schema_locale():
     from dataclasses import replace
-
-    from smart_spatial_system.adaptive.providers import CalibrationProfile
-
-    profile = CalibrationProfile(
-        "fixture", "adaptive_next_action", "jev-1.14.0", "adaptive_decision_v1", "und"
-    )
+    profile = CalibrationProfile("manual", "adaptive_next_action", "jev-1.14.0",
+                                 "adaptive_decision_v1", "und")
     provider = JevDecisionProvider(lambda _: response(), calibration_profile=profile, threshold=0.8)
-    assert provider.evaluate(request()).can_act(observation_id="ob1", hard_checks_passed=True)
-    for key in ("task", "schema", "locale"):
+    assert not provider.evaluate(request()).can_act(observation_id="ob1", hard_checks_passed=True)
+    for key in ("task", "schema", "locale", "scope"):
         result = provider.evaluate(replace(request(), **{key: "different"}))
         assert not result.can_act(observation_id="ob1", hard_checks_passed=True)
+
+
+def test_decision_result_reports_configured_model_and_profile_version_must_match():
+    profile = CalibrationProfile("manual", "adaptive_next_action", "jev-1.14.0",
+                                 "adaptive_decision_v1", "und")
+    provider = JevDecisionProvider(lambda _: response(), calibration_profile=profile,
+                                   threshold=0.8, model="provider/jev-1.16")
+    result = provider.evaluate(request())
+    assert result.model == "provider/jev-1.16"
+    assert result.calibration_profile is None
 
 
 @pytest.mark.parametrize(

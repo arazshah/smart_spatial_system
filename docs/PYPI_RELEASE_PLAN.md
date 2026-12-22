@@ -132,7 +132,9 @@ both uploads have finished.
 Verify afterwards:
 
 ```bash
-python -m venv /tmp/verify-geochat && source /tmp/verify-geochat/bin/activate
+verify_env="$(mktemp -d)"
+python -m venv "$verify_env"
+source "$verify_env/bin/activate"
 pip install geochat-sdk==1.0.0          # must pull geochat-kernel with it
 python -c "import geochat_sdk, geochat_kernel; print(geochat_sdk.__version__, geochat_kernel.__version__)"
 ```
@@ -182,7 +184,9 @@ repository (this also re-verifies the packaged-config fallback from
 `docs/PHASE8_BACKEND_PACKAGING_CLI_PLAN.md`):
 
 ```bash
-python -m venv /tmp/verify-venv && source /tmp/verify-venv/bin/activate
+verify_env="$(mktemp -d)"
+python -m venv "$verify_env"
+source "$verify_env/bin/activate"
 pip install "smart_spatial_system[postgis,raster,pdf]"
 smart-spatial-api serve --host 127.0.0.1 --port 8000
 curl -s http://127.0.0.1:8000/health

@@ -114,6 +114,16 @@ def test_adapter_reads_and_writes_layers_from_a_worker_thread(project):
     assert "No vector layer named 'nope'" in out["err"] and "'homes'" in out["err"]
 
 
+def test_default_bridge_uses_the_mcp_installation_site_not_checkout_root():
+    cmd, env = default_server_command()
+    if cmd[:3] == [sys.executable, "-m", "smart_spatial_system.cli"]:
+        import mcp
+
+        site = str(Path(mcp.__file__).resolve().parents[1])
+        assert env.get("PYTHONPATH", "").split(":", 1)[0] == site
+        assert str(ROOT) in env.get("PYTHONPATH", "").split(":")[1:]
+
+
 def test_full_pipeline_on_project_layers(project, bridge):
     llm = Scripted([
         {"role": "assistant", "content": None, "tool_calls": [call(1, "qgis_list_layers")]},

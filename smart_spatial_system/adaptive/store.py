@@ -93,6 +93,20 @@ class SQLiteRunStore:
             self._event(db, data["run_id"], {"state": "queued", "revision": 0})
             return data
 
+    def find_idempotent(self, payload, idempotency_key):
+        if idempotency_key is None:
+            return None
+        encoded = self._json(payload)
+        digest = hashlib.sha256(encoded.encode()).hexdigest()
+        with self._connect() as db:
+            row = db.execute("SELECT id,digest FROM runs WHERE context=? AND idem=?",
+                             (self.context_id, idempotency_key)).fetchone()
+            if row is None:
+                return None
+            if row[1] != digest:
+                raise ConflictError("idempotency payload mismatch")
+            return self._get(db, row[0])
+
     def get_run(self, run_id):
         with self._connect() as db:
             return self._get(db, run_id)
@@ -162,6 +176,27 @@ class SQLiteRunStore:
                 (self.context_id, run_id, kind, record_id, encoded),
             )
             self._event(db, run_id, {"kind": kind, "record_id": record_id})
+
+    def append_record_once(self, run_id, kind, record_id, payload):
+        """Atomically create a unique claim record; return False if it already exists."""
+        encoded = self._json(payload)
+        with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            self._get(db, run_id)
+            cursor = db.execute(
+                "INSERT OR IGNORE INTO records(context,run,kind,id,data) VALUES(?,?,?,?,?)",
+                (self.context_id, run_id, kind, record_id, encoded),
+            )
+            if cursor.rowcount:
+                self._event(db, run_id, {"kind": kind, "record_id": record_id})
+                return True
+            row = db.execute(
+                "SELECT data FROM records WHERE context=? AND run=? AND kind=? AND id=?",
+                (self.context_id, run_id, kind, record_id),
+            ).fetchone()
+            if row and row[0] != encoded:
+                raise ConflictError("immutable record conflict")
+            return False
 
     def records(self, run_id, kind):
         with self._connect() as db:
@@ -253,3 +288,54 @@ class SQLiteRunStore:
                 },
             )
             return data["epoch"]
+
+    def snapshot(self):
+        """Return a versioned, checksummed metadata snapshot for explicit migration."""
+        with self._connect() as db:
+            tables = {}
+            for name in ("runs", "events", "records"):
+                tables[name] = [list(row) for row in db.execute(f"SELECT * FROM {name}")]
+        body = {"format_version": 1, "context_id": self.context_id, **tables}
+        encoded = self._json(body).encode()
+        return {**body, "sha256": hashlib.sha256(encoded).hexdigest()}
+
+    def restore(self, snapshot, *, before_commit=None):
+        """Atomically restore a validated snapshot; failures leave target unchanged."""
+        if not isinstance(snapshot, dict) or snapshot.get("format_version") != 1:
+            raise ValueError("unsupported snapshot format")
+        if snapshot.get("context_id") != self.context_id:
+            raise ValueError("snapshot context mismatch")
+        body = {key: value for key, value in snapshot.items() if key != "sha256"}
+        encoded = self._json(body).encode()
+        if not hashlib.sha256(encoded).hexdigest() == snapshot.get("sha256"):
+            raise ValueError("snapshot checksum mismatch")
+        if set(body) != {"format_version", "context_id", "runs", "events", "records"}:
+            raise ValueError("invalid snapshot tables")
+        with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            existing = sum(db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+                           for table in ("runs", "events", "records"))
+            if existing:
+                raise ValueError("restore target must be empty")
+            for table, expected_width in (("runs", 5), ("records", 5)):
+                rows = body[table]
+                if not isinstance(rows, list) or any(
+                    not isinstance(row, list) or len(row) != expected_width for row in rows
+                ):
+                    raise ValueError("invalid snapshot rows")
+                placeholders = ",".join("?" for _ in range(expected_width))
+                db.executemany(f"INSERT INTO {table} VALUES({placeholders})", rows)
+            events = body["events"]
+            if not isinstance(events, list):
+                raise ValueError("invalid snapshot rows")
+            for row in events:
+                if not isinstance(row, list):
+                    raise ValueError("invalid snapshot rows")
+                if len(row) == 4:
+                    db.execute("INSERT INTO events VALUES(?,?,?,?)", row)
+                elif len(row) == 3 and row[0] == self.context_id:
+                    db.execute("INSERT INTO events(context,run,data) VALUES(?,?,?)", row)
+                else:
+                    raise ValueError("invalid snapshot rows")
+            if before_commit is not None:
+                before_commit()

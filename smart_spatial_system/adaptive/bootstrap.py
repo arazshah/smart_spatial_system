@@ -23,6 +23,8 @@ def create_adaptive_service(
     planning_provider=None,
     decision_provider=None,
     input_resolver=None,
+    artifact_store=None,
+    run_store=None,
 ):
     """Use a host-selected context; browser metadata must never select this root.
 
@@ -39,7 +41,7 @@ def create_adaptive_service(
         ]
 
     return AdaptiveRunService(
-        SQLiteRunStore(root / "runs.sqlite3", context_id),
+        run_store or SQLiteRunStore(root / "runs.sqlite3", context_id),
         _EnabledRegistry(orchestrator),
         root / "artifacts",
         context_id,
@@ -47,4 +49,5 @@ def create_adaptive_service(
         planning_provider=planning_provider,
         decision_provider=decision_provider,
         data_context=DataContextService(input_resolver or resolve_upload),
+        artifact_store=artifact_store,
     )

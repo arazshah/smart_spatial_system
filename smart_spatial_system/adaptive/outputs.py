@@ -60,6 +60,13 @@ def compose_result(run, outputs, manifests, observations):
             public["reports"].append(
                 {"name": node_id, "data": value, "artifact_id": artifact["id"]}
             )
+        elif artifact["type"] == "raster_layer":
+            public["rasters"].append({
+                "name": node_id,
+                "metadata": (value.get("metadata") or {}) if isinstance(value, dict) else {},
+                "artifact_id": artifact["id"],
+                "download_url": artifact["download_url"],
+            })
         elif artifact["type"] == "table":
             public["tables"].append({"name": node_id, "data": value, "artifact_id": artifact["id"]})
         if node_id not in public:
@@ -76,6 +83,7 @@ def compose_result(run, outputs, manifests, observations):
             "observation_id": item.get("observation_id"),
             "plan_revision": item.get("plan_revision"),
             "reason_codes": (item.get("assessment") or {}).get("reason_codes", []),
+            "uncertainty": (item.get("assessment") or {}).get("uncertainty"),
         }
         for item in observations
     ]
@@ -103,6 +111,30 @@ def compose_result(run, outputs, manifests, observations):
     }
     if public["reports"]:
         result["report"] = public["reports"][0]["data"]
+    from .reporting import compose_grounded_result
+
+    claims = []
+    for artifact in artifacts:
+        value = outputs[artifact["source_node"]]
+        accepted_item = run["accepted"][artifact["source_node"]]
+        if (isinstance(value, dict) and value.get("type") == "FeatureCollection"
+                and accepted_item.get("assessment_ref")):
+            claims.append({
+                "text": f"{len(value.get('features', []))} accepted features",
+                "value": len(value.get("features", [])),
+                "unit": "features",
+                "evidence_ref": artifact["id"],
+                "assessment_ref": accepted_item["assessment_ref"],
+                "assessment": "passed",
+            })
+    grounded = compose_grounded_result(
+        run_id=run["run_id"], claims=claims, unknowns=[key for key, state in coverage.items() if state != "satisfied"],
+        artifacts=[artifact["id"] for artifact in artifacts],
+        assessments=[accepted.get("assessment_ref") for accepted in run.get("accepted", {}).values()
+                     if accepted.get("assessment_ref")],
+    )
+    result["claims"] = grounded["claims"]
+    result["unknowns"] = grounded["unknowns"]
     return assemble_response(source="adaptive", raw=result, request_id=run["run_id"])
 
 
@@ -115,7 +147,8 @@ def load_artifact(service, run_id, artifact_id):
     node_id = artifact["source_node"]
     current = service.get(run_id)
     manifest = current["accepted"][node_id]["artifact"]
-    value = service.artifacts.get(manifest)
+    raw_service = getattr(service, "_service", service)
+    value = raw_service.artifacts.get(manifest)
     is_vector = isinstance(value, dict) and value.get("type") == "FeatureCollection"
     return (
         value,

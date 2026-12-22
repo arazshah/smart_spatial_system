@@ -1,0 +1,28 @@
+{
+  "properties": {
+    "artifact_id": {
+      "title": "Artifact Id",
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact_version": {
+      "title": "Artifact Version",
+      "type": "string",
+      "minLength": 1
+    },
+    "content_hash": {
+      "title": "Content Hash",
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "artifact_id",
+    "artifact_version",
+    "content_hash"
+  ],
+  "title": "EvidenceRef",
+  "type": "object",
+  "$id": "https://smart-spatial-system.local/schemas/evidence_ref_v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

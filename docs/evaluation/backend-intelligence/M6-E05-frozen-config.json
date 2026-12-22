@@ -1,0 +1,30 @@
+{
+  "freeze_version": 1,
+  "dataset_hash": "0168996dfcaee4e69cedbb977d0fa86bd4e4f0d5e503eb300f21411485ec7160",
+  "prompt_hash": "bcb7643613b5de753172ebeedf89c5088d413eae5ba62b5041da2e66ede92bf4",
+  "provider": "FarsiRouter",
+  "model": "jev-1.14",
+  "schema": "adaptive_decision_v1",
+  "thresholds": {
+    "fa": {
+      "threshold": 0.5,
+      "status": "selected_from_tuning_only",
+      "sample_count": 44
+    },
+    "en": {
+      "threshold": 0.65,
+      "status": "selected_from_tuning_only",
+      "sample_count": 36
+    }
+  },
+  "metric_contract": {
+    "false_acceptance": "selected PROCEED with confidence >= locale threshold while expected action is not PROCEED",
+    "false_rejection": "expected PROCEED but final thresholded prediction is not PROCEED",
+    "intervals": "Wilson 95% for binary proportions; bootstrap 95% for calibration and Brier when emitted"
+  },
+  "phase": "frozen-before-fresh-holdout",
+  "budget_cap_usd": 1.0,
+  "cumulative_upper_bound_before_holdout_usd": 0.005850444,
+  "auto_act": "disabled",
+  "freeze_sha256": "f3422cb01f04c56826d25cd829d3342903bcd9d30e8f197cc00e31e58ce3ab5e"
+}

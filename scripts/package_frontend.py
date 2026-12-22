@@ -11,7 +11,34 @@ import json
 import subprocess
 import tarfile
 import tomllib
+from html.parser import HTMLParser
 from pathlib import Path
+
+
+class _Entrypoints(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.js = []
+        self.css = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "script" and attrs.get("src"):
+            self.js.append(attrs["src"])
+        if tag == "link" and attrs.get("rel") == "stylesheet" and attrs.get("href"):
+            self.css.append(attrs["href"])
+
+
+def _entry_path(value, contents):
+    if not value or value.startswith(("//", "http:", "https:")) or "?" in value or "#" in value:
+        raise ValueError("Invalid frontend entrypoint.")
+    parts = Path(value.lstrip("/")).parts
+    if not parts or any(part in (".", "..") for part in parts):
+        raise ValueError("Invalid frontend entrypoint.")
+    name = "dist/" + "/".join(parts)
+    if name not in contents:
+        raise ValueError("Frontend entrypoint is missing from dist.")
+    return name
 
 
 def package(
@@ -42,12 +69,22 @@ def package(
             raise ValueError("Symlinked frontend assets are not permitted.")
         if path.is_file():
             contents["dist/" + str(path.relative_to(dist))] = path.read_bytes()
+    entries = _Entrypoints()
+    entries.feed(contents["dist/index.html"].decode("utf-8"))
+    entrypoints = {
+        "html": "dist/index.html",
+        "js": [_entry_path(value, contents) for value in entries.js],
+        "css": [_entry_path(value, contents) for value in entries.css],
+    }
+    if not entrypoints["js"]:
+        raise ValueError("Frontend JavaScript entrypoint is missing.")
     manifest = {
         "version": version,
         "pypi_version": version,
         "commit": commit,
         "contract_version": "1.0.0",
         "dirty": dirty,
+        "entrypoints": entrypoints,
         "files": {name: hashlib.sha256(data).hexdigest() for name, data in contents.items()},
     }
     contents["release-manifest.json"] = (

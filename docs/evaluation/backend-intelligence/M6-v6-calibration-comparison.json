@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "calibration_report": "docs/evaluation/backend-intelligence/M6-v6-calibration-structured.json",
+  "tuning_report": "docs/evaluation/backend-intelligence/M6-v6-tuning-structured.json",
+  "dataset_hash": "b0ff753ee700485b960928d88fc34cc02a1315c0a8237b148812506537d8497e",
+  "prompt_hash": "c22646530c8ff44aaf257d08a7be8321d77de48033e853aa6882de5113f7b946",
+  "model": "jev-1.14",
+  "method_fit_split": "calibration",
+  "method_evaluation_split": "tuning",
+  "locales": {
+    "fa": {
+      "raw": {
+        "temperature": 1.0,
+        "raw_or_calibrated": {
+          "sample_count": 63,
+          "correct": 63,
+          "false_acceptances": 0,
+          "proceed_precision": 1.0,
+          "proceed_recall": 1.0,
+          "far": 0.0,
+          "coverage": 1.0,
+          "abstention_rate": 0.0,
+          "multiclass_brier": 0.009168253968281321,
+          "threshold": 0.0
+        },
+        "thresholded": {
+          "sample_count": 63,
+          "correct": 63,
+          "false_acceptances": 0,
+          "proceed_precision": 1.0,
+          "proceed_recall": 1.0,
+          "far": 0.0,
+          "coverage": 1.0,
+          "abstention_rate": 0.0,
+          "multiclass_brier": 0.009168253968281321,
+          "threshold": 0.0
+        },
+        "threshold_selection": "selected_tuning_zero_fa"
+      },
+      "temperature": {
+        "temperature": 0.1,
+        "raw_or_calibrated": {
+          "sample_count": 63,
+          "correct": 63,
+          "false_acceptances": 0,
+          "proceed_precision": 1.0,
+          "proceed_recall": 1.0,
+          "far": 0.0,
+          "coverage": 1.0,
+          "abstention_rate": 0.0,
+          "multiclass_brier": 1.305585156082455e-05,
+          "threshold": 0.0
+        },
+        "thresholded": {
+          "sample_count": 63,
+          "correct": 63,
+          "false_acceptances": 0,
+          "proceed_precision": 1.0,
+          "proceed_recall": 1.0,
+          "far": 0.0,
+          "coverage": 1.0,
+          "abstention_rate": 0.0,
+          "multiclass_brier": 1.305585156082455e-05,
+          "threshold": 0.0
+        },
+        "threshold_selection": "selected_tuning_zero_fa"
+      },
+      "temperature_then_isotonic": {
+        "temperature": 0.1,
+        "raw_or_calibrated": {
+          "sample_count": 63,
+          "correct": 63,
+          "false_acceptances": 0,
+          "proceed_precision": 1.0,
+          "proceed_recall": 1.0,
+          "far": 0.0,
+          "coverage": 1.0,
+          "abstention_rate": 0.0,
+          "multiclass_brier": 0.011904761904761904,
+          "threshold": 0.0
+        },
+        "thresholded": {
+          "sample_count": 63,
+          "correct": 63,
+          "false_acceptances": 0,
+          "proceed_precision": 1.0,
+          "proceed_recall": 1.0,
+          "far": 0.0,
+          "coverage": 1.0,
+          "abstention_rate": 0.0,
+          "multiclass_brier": 0.011904761904761904,
+          "threshold": 0.0
+        },
+        "threshold_selection": "selected_tuning_zero_fa"
+      }
+    },
+    "en": {
+      "raw": {
+        "temperature": 1.0,
+        "raw_or_calibrated": {
+          "sample_count": 63,
+          "correct": 63,
+          "false_acceptances": 0,
+          "proceed_precision": 1.0,
+          "proceed_recall": 1.0,
+          "far": 0.0,
+          "coverage": 1.0,
+          "abstention_rate": 0.0,
+          "multiclass_brier": 0.026822222222232052,
+          "threshold": 0.0
+        },
+        "thresholded": {
+          "sample_count": 63,
+          "correct": 63,
+          "false_acceptances": 0,
+          "proceed_precision": 1.0,
+          "proceed_recall": 1.0,
+          "far": 0.0,
+          "coverage": 1.0,
+          "abstention_rate": 0.0,
+          "multiclass_brier": 0.026822222222232052,
+          "threshold": 0.0
+        },
+        "threshold_selection": "selected_tuning_zero_fa"
+      },
+      "temperature": {
+        "temperature": 0.35,
+        "raw_or_calibrated": {
+          "sample_count": 63,
+          "correct": 63,
+          "false_acceptances": 0,
+          "proceed_precision": 1.0,
+          "proceed_recall": 1.0,
+          "far": 0.0,
+          "coverage": 1.0,
+          "abstention_rate": 0.0,
+          "multiclass_brier": 0.007988579544595038,
+          "threshold": 0.0
+        },
+        "thresholded": {
+          "sample_count": 63,
+          "correct": 63,
+          "false_acceptances": 0,
+          "proceed_precision": 1.0,
+          "proceed_recall": 1.0,
+          "far": 0.0,
+          "coverage": 1.0,
+          "abstention_rate": 0.0,
+          "multiclass_brier": 0.007988579544595038,
+          "threshold": 0.0
+        },
+        "threshold_selection": "selected_tuning_zero_fa"
+      },
+      "temperature_then_isotonic": {
+        "temperature": 0.35,
+        "raw_or_calibrated": {
+          "sample_count": 63,
+          "correct": 62,
+          "false_acceptances": 1,
+          "proceed_precision": 0.9545454545454546,
+          "proceed_recall": 1.0,
+          "far": 0.023809523809523808,
+          "coverage": 1.0,
+          "abstention_rate": 0.0,
+          "multiclass_brier": 0.007936507936507936,
+          "threshold": 0.0
+        },
+        "thresholded": {
+          "sample_count": 63,
+          "correct": 62,
+          "false_acceptances": 0,
+          "proceed_precision": 1.0,
+          "proceed_recall": 1.0,
+          "far": 0.0,
+          "coverage": 0.9841269841269841,
+          "abstention_rate": 0.015873015873015928,
+          "multiclass_brier": 0.007936507936507936,
+          "threshold": 0.51
+        },
+        "threshold_selection": "selected_tuning_zero_fa"
+      }
+    }
+  }
+}

@@ -7,7 +7,7 @@
 **فناوری:** Python، FastAPI و ابزارهای موجود پروژه؛ فناوری‌های storage/worker فقط در بستهٔ D افزوده می‌شوند.
 **مشخصات:** [سند الزام‌ها](../../specs/2026-12-15-backend-spatial-intelligence-completion.fa.md).
 
-**وضعیت:** پیشنهادی؛ شروع نشده. **وابستگی:** A02 و B01؛ اتصال نهایی پس از C.
+**وضعیت:** D01–D09 پیاده‌سازی شد؛ Gate خروج بسته شد. شواهد نهایی در [گزارش M4](../../../evaluation/backend-intelligence/M4-progress.fa.md) است. **وابستگی:** A02 و B01؛ ادغام نهایی پس از C انجام شد.
 
 ## قواعد مشترک و تمرکز بازبینی
 
@@ -152,7 +152,21 @@
 
 ## gate خروج از بسته
 
-- [ ] همهٔ taskها و آزمون‌هایشان همراه baseline دامنه پاس‌اند.
-- [ ] contract/schema جدید مستند و شواهد coverage و fault injection ثبت شده است.
-- [ ] بازبین مستقل blocker باز ندارد؛ محدودیت‌ها و موارد خارج از دامنه اعلام شده‌اند.
-- [ ] برنامهٔ مادر با شواهد واقعی به‌روز شده؛ هیچ checkbox صرفاً بر اساس وجود فایل علامت نخورده است.
+- [x] D01–D09 و آزمون‌هایشان همراه regressionهای کامل پاس‌اند؛ suite نهایی **۲۹۷۰ passed، ۷ skipped، ۱۰ warnings** با PostgreSQL واقعی.
+- [x] contract/schemaها مستند شدند؛ شواهد migration/fault، recovery، queue fairness و load در [گزارش M4](../../../evaluation/backend-intelligence/M4-progress.fa.md) ثبت شده است.
+- [x] بازبینی مستقل correctness=`ACCEPT` و security=`APPROVED`؛ محدودیت‌های ACL میزبان و قیمت‌گذاری در گزارش آمده‌اند.
+- [x] برنامهٔ مادر و status تجمعی با شواهد واقعی به‌روز شدند.
+
+### دفتر نتیجه
+
+| task | نتیجه | آزمون/مدرک |
+|---|---|---|
+| D01 | انجام شد | `tests/test_runtime_port_contract.py` |
+| D02 | انجام شد | `tests/test_worker_lifecycle.py` |
+| D03 | انجام شد | `tests/test_scheduler_fairness.py`, `tests/test_adaptive_dispatcher.py`; صف legacy/adaptive مشترک |
+| D04 | انجام شد | `tests/test_storage_backend_parity.py`; PostgreSQL واقعی، migration rollback و worker dispatch |
+| D05 | انجام شد | `tests/test_backend_authorization_matrix.py`, `tests/test_adaptive_api.py`; source/provider revoke و export ACL |
+| D06 | انجام شد | `tests/test_backend_budgets.py`; token usage، قیمت نسخه‌دار، reserve و crash recovery |
+| D07 | انجام شد | `tests/test_analysis_replay.py` |
+| D08 | انجام شد | `tests/test_backend_telemetry.py` |
+| D09 | انجام شد | `tests/test_retention_and_cache.py` |

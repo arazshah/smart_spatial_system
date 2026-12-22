@@ -1,5 +1,10 @@
 .git
 .github
+.planning/
+.playwright-cli/
+build/
+dist/
+*.egg-info/
 var/
 outputs/
 output/

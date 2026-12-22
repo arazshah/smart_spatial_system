@@ -5,6 +5,7 @@ synchronously."""
 from __future__ import annotations
 
 import asyncio
+import importlib.util
 import json
 import os
 import shlex
@@ -34,9 +35,19 @@ def default_server_command(override: str = "") -> tuple[list[str], dict[str, str
         import s3geo
     except ImportError as exc:
         raise McpBridgeError("s3geo is not importable, cannot locate the MCP server.") from exc
-    site = Path(s3geo.__file__).resolve().parents[1]          # .../site-packages
-    for cand in (site.parents[2] / "bin" / "smart-spatial-api",
-                 site.parents[2] / "Scripts" / "smart-spatial-api.exe"):
+    mcp_spec = importlib.util.find_spec("mcp")
+    if mcp_spec and mcp_spec.origin:
+        # QGIS may import this plugin from a checkout while MCP dependencies live
+        # in a separate Python environment. The subprocess must use that environment.
+        site = Path(mcp_spec.origin).resolve().parents[1]
+        source_root = Path(s3geo.__file__).resolve().parents[1]
+        python_path = os.pathsep.join((str(site), str(source_root)))
+    else:
+        site = Path(s3geo.__file__).resolve().parents[1]      # .../site-packages
+        python_path = str(site)
+    prefix = Path(sys.prefix)
+    for cand in (prefix / "bin" / "smart-spatial-api",
+                 prefix / "Scripts" / "smart-spatial-api.exe"):
         if cand.exists():
             return [str(cand), "mcp"], {}
     # sys.executable is the QGIS binary inside QGIS, so look for a real interpreter
@@ -45,7 +56,7 @@ def default_server_command(override: str = "") -> tuple[list[str], dict[str, str
     if not py:
         raise McpBridgeError("No Python interpreter found to start the MCP server; set "
                              "'MCP server command' in the chat settings.")
-    return [py, "-m", "smart_spatial_system.cli", "mcp"], {"PYTHONPATH": str(site)}
+    return [py, "-m", "smart_spatial_system.cli", "mcp"], {"PYTHONPATH": python_path}
 
 
 class McpBridge:
@@ -101,7 +112,9 @@ class McpBridge:
 
         self._stop = asyncio.Event()
         params = StdioServerParameters(command=self.command[0], args=self.command[1:],
-                                       env=self.env)
+                                       env=self.env,
+                                       cwd=(self.env.get("PYTHONPATH", "").split(os.pathsep)[0] or None)
+                                       if "-m" in self.command else None)
         try:
             async with stdio_client(params) as (read, write):
                 async with ClientSession(read, write) as session:

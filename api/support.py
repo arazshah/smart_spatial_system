@@ -28,6 +28,24 @@ def service(request: Request) -> OrchestratorService:
     return request.app.state.service
 
 
+def run_legacy_admitted(request: Request, callback):
+    """Share hosted execution admission with adaptive runs when that host is enabled."""
+    scheduler = getattr(request.app.state, "adaptive_scheduler", None)
+    context_id = getattr(request.app.state, "legacy_admission_context", None)
+    if scheduler is None or context_id is None:
+        return callback()
+    from uuid import uuid4
+
+    from fastapi import HTTPException
+
+    from smart_spatial_system.adaptive.scheduler import ResourceBusyError
+
+    try:
+        return scheduler.run_inline(context_id, uuid4().hex, callback)
+    except ResourceBusyError:
+        raise HTTPException(429, "Execution capacity is full.", headers={"Retry-After": "5"}) from None
+
+
 def json_safe(value: Any) -> Any:
     """
     Convert application objects to JSON-safe values.

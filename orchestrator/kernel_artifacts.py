@@ -137,6 +137,16 @@ def _is_feature_collection(value: Any) -> bool:
     )
 
 
+def _is_raster_dict(value: Any) -> bool:
+    if not isinstance(value, dict) or not isinstance(value.get("metadata"), dict):
+        return False
+    metadata = value["metadata"]
+    data = value.get("data", value.get("array"))
+    return data is not None and (
+        "transform" in metadata or "affine_transform" in metadata
+    ) and ("band_count" in metadata or metadata.get("interpretation") == "spectral_index")
+
+
 def _feature_collection_feature_count(value: dict[str, Any]) -> int:
     features = value.get("features")
     return len(features) if isinstance(features, list) else 0
@@ -331,6 +341,18 @@ def output_to_artifact(
         )
 
     if isinstance(value, dict):
+        if _is_raster_dict(value):
+            base_metadata.setdefault("format", "raster")
+            base_metadata.setdefault("raster_metadata", value["metadata"])
+            return make_artifact(
+                kind=ArtifactKind.RASTER_REF,
+                title=title or value.get("name") or value.get("metadata", {}).get("method_id"),
+                payload={"format": "raster", "data": value},
+                source_node=source_node,
+                produced_by=produced_by,
+                primary=primary,
+                metadata=base_metadata,
+            )
         feature_collection = _as_feature_collection_dict(value)
         if feature_collection is not None:
             base_metadata.setdefault("format", "geojson")

@@ -59,6 +59,19 @@ from plugins._shared.vector_common import (
 
 PLUGIN_ID = "network_routing"
 
+
+class NoRouteError(ValueError):
+    """The versioned, complete graph was loaded but has no connecting route."""
+
+    structured_error = {
+        "code": "network.no_path",
+        "category": "validation",
+        "retryable": False,
+        "source": "network_routing",
+        "message": "No route exists in the declared complete network graph.",
+        "details": {},
+    }
+
 DEFAULTS = {"max_edges": 200_000, "max_origins": 50, "max_bands": 10}
 OUTPUTS = {"polygon", "lines", "both"}
 _ROUND = 9
@@ -303,7 +316,7 @@ def find_shortest_path(
     else:
         dist, previous = _dijkstra(graph, start, target=end)
         if end not in dist:
-            raise ValueError("No route exists between origin and destination (disconnected network).")
+            raise NoRouteError("No route exists between origin and destination (disconnected network).")
         coords = _route_coords(graph, previous, start, end)
         route_cost = dist[end]
         edge_count = 0
@@ -328,7 +341,8 @@ def find_shortest_path(
     }
     return make_vector_out(
         [feature], plugin_id=PLUGIN_ID, operation="shortest_path", source_info=info,
-        extra={"weight_field": weight_field, "node_crossings": bool(node_crossings)},
+        extra={"weight_field": weight_field, "node_crossings": bool(node_crossings),
+               **_network_contract(network)},
         user_metadata=metadata,
     )
 
@@ -461,9 +475,20 @@ def calculate_service_area(
     return make_vector_out(
         features, plugin_id=PLUGIN_ID, operation="service_area", source_info=info,
         extra={"cost_bands": bands, "origin_count": len(starts), "output": kind,
-               "buffer_distance": buffer_size, "weight_field": weight_field},
+               "buffer_distance": buffer_size, "weight_field": weight_field,
+               **_network_contract(network)},
         user_metadata=metadata,
     )
+
+
+def _network_contract(network: Any) -> dict[str, Any]:
+    """Carry declared graph provenance into outputs; never manufacture it."""
+    if not isinstance(network, dict):
+        return {}
+    metadata = network.get("metadata") or {}
+    contract = metadata.get("network") or {}
+    return {key: contract[key] for key in ("graph_version", "cost_unit", "directed", "coverage")
+            if key in contract}
 
 
 PLUGIN = auto_collect(

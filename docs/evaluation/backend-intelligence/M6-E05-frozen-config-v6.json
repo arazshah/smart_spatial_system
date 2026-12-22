@@ -1,0 +1,37 @@
+{
+  "freeze_version": 6,
+  "state": "frozen-before-v6-holdout-provider-call",
+  "provider": "FarsiRouter",
+  "model": "jev-1.14",
+  "schema": "adaptive_decision_v1",
+  "prompt_hash": "c22646530c8ff44aaf257d08a7be8321d77de48033e853aa6882de5113f7b946",
+  "dataset_hash_before_holdout": "b0ff753ee700485b960928d88fc34cc02a1315c0a8237b148812506537d8497e",
+  "dataset_hash": "0054eea32fe1668a4a6ca29a52250f44411a55877719832e542f32500cfbc0e3",
+  "tuning_split_hash": "6a5531adcdcad07372f916d4d013cc43705c8d1cd43b57cdc2c270c01e43525f",
+  "holdout_split_hash": "1b68651e75c94d9a1bfe1ec9b10b191dee95dc42c1f54d18f2b1138c184a6bb5",
+  "reference_label_sha256": "1b68651e75c94d9a1bfe1ec9b10b191dee95dc42c1f54d18f2b1138c184a6bb5",
+  "thresholds": {
+    "fa": {
+      "threshold": 0.55,
+      "status": "selected_from_tuning_only",
+      "sample_count": 63
+    },
+    "en": {
+      "threshold": 0.45,
+      "status": "selected_from_tuning_only",
+      "sample_count": 63
+    }
+  },
+  "acceptance_contract": {
+    "minimum_valid_samples_per_locale": 120,
+    "false_acceptances_required": 0,
+    "precision": "report with Wilson 95% CI",
+    "recall": "report with Wilson 95% CI; no numeric cutoff invented beyond approved spec",
+    "coverage_and_abstention": "report; no blanket abstention accepted",
+    "holdout_used_for_tuning": false
+  },
+  "v4_is_historical_only": true,
+  "cumulative_budget_cap_usd": 1.0,
+  "auto_act": "disabled",
+  "freeze_sha256": "71a45b052aee041b2cde97f7a155244066fe9e353363f8d57078d27df1ae5058"
+}

@@ -28,4 +28,24 @@ def test_model_suggestion_is_used_only_after_deterministic_checks():
         model_suggestion="PATCH",
     )
     assert decision.action == "PATCH"
-    assert decision.provider == "jev"
+    assert decision.provider == "model"
+
+
+def test_model_cannot_authorize_proceed_or_partial_for_unassessed_operation():
+    for suggestion in ("CONTINUE", "PARTIAL", "PROCEED", "RUN"):
+        decision = choose_next_action(
+            {"status": "needs_decision", "reason_codes": ["ambiguous_repair"]},
+            allow_partial=True,
+            model_suggestion=suggestion,
+        )
+        assert decision.action == "ASK_USER"
+        assert decision.provider == "deterministic"
+
+
+def test_unsupported_operation_stops_without_a_model_repair_vote():
+    decision = choose_next_action(
+        {"status": "rejected", "reason_codes": ["unsupported_operation"]},
+        model_suggestion="PATCH",
+    )
+    assert decision.action == "STOP"
+    assert decision.provider == "deterministic"

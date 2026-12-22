@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "wheel": {
+    "path": "/tmp/s3geo-m6-v9-wheel/smart_spatial_system-0.9.0-py3-none-any.whl",
+    "sha256": "80dc194fee8f5fe650d792f5ebdcde5840089880049f38503d9aca5f2352bd64"
+  },
+  "environment": {
+    "venv": "/tmp/s3geo-m6-venv9",
+    "cwd": "/tmp",
+    "installed_s3geo": "/tmp/s3geo-m6-venv9/lib/python3.12/site-packages/s3geo/__init__.py"
+  },
+  "command": "cd /tmp && /tmp/s3geo-m6-venv9/bin/python /home/araz/Projects/Career/smart_spatial_system/scripts/verify_s3geo_wheel.py",
+  "behavioral_smoke": {
+    "status": "passed",
+    "groups": [
+      "query-facade-with-scripted-provider",
+      "planning-and-dag-orchestration",
+      "vector-plugin-execution",
+      "optional-raster-h3-postgis-pdf-errors",
+      "filter-validation",
+      "distance-validation",
+      "ranking-validation",
+      "network-routing-and-validation",
+      "raster-provenance-and-validation",
+      "acceptance-coverage",
+      "provenance-and-replay",
+      "dataset-registry",
+      "semantic-binding",
+      "evidence-aggregation",
+      "sqlite-run-storage",
+      "scoped-cache",
+      "budget-ledger",
+      "object-artifact-integrity",
+      "worker-lifecycle",
+      "durable-scheduler",
+      "telemetry-allowlist",
+      "release-handoff-validation",
+      "authorized-analysis-application-e2e"
+    ],
+    "count": 23,
+    "s3geo_file": "/tmp/s3geo-m6-venv9/lib/python3.12/site-packages/s3geo/__init__.py"
+  },
+  "extras_positive": {
+    "venv": "/tmp/s3geo-m6-extras-venv9",
+    "extras": [
+      "postgis",
+      "raster",
+      "pdf",
+      "mcp",
+      "h3"
+    ],
+    "h3_feature_count": 1,
+    "raster_shape": [
+      2,
+      2
+    ],
+    "pdf_bytes": 9694,
+    "psycopg_imported": true,
+    "postgis_connection": "superseded by isolated PostGIS behavioral check below",
+    "mcp_tool_count": 82
+  },
+  "postgis_behavioral_check": {
+    "status": "passed-local-only",
+    "wheel": "same v9 wheel with postgis extra, installed outside checkout",
+    "database_image": "postgis/postgis:16-3.5-alpine",
+    "database_scope": "temporary loopback-only container; stopped after test",
+    "public_path": "s3geo.orchestrator.CapabilityRegistry -> fetch_postgis_layer",
+    "assertions": [
+      "database-backed query returned only the requested row",
+      "GeoJSON properties matched the selected PostGIS record",
+      "SRID metadata was EPSG:4326",
+      "where_applied was true"
+    ],
+    "production_or_staging_acceptance": "not performed"
+  },
+  "parspack_s3_canary": {
+    "status": "passed",
+    "operations": [
+      "put",
+      "get",
+      "sha256_verify",
+      "delete"
+    ],
+    "cleanup_confirmed": true,
+    "credentials_recorded": false
+  }
+}

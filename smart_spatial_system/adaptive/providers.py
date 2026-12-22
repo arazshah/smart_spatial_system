@@ -6,28 +6,9 @@ import json
 import math
 from dataclasses import dataclass, field
 from typing import Any, Callable, Mapping, Protocol
+from urllib.parse import urlsplit
 
-
-@dataclass(frozen=True)
-class CalibrationProfile:
-    """Trusted evaluation scope, supplied explicitly by the deployment operator."""
-
-    profile_id: str
-    task: str
-    model: str
-    schema: str
-    locale: str
-
-    def matches(self, request: "DecisionRequest") -> bool:
-        return all(
-            isinstance(v, str) and v
-            for v in (self.profile_id, self.task, self.model, self.schema, self.locale)
-        ) and (self.task, self.model, self.schema, self.locale) == (
-            request.task,
-            "jev-1.14.0",
-            request.schema,
-            request.locale,
-        )
+from .calibration import CalibrationProfile
 
 
 @dataclass(frozen=True)
@@ -42,6 +23,7 @@ class DecisionRequest:
     instructions: str = (
         "Which permitted next action fits the supplied evidence? Abstain if insufficient."
     )
+    scope: str = ""
 
 
 @dataclass(frozen=True)
@@ -90,15 +72,21 @@ class JevDecisionProvider:
         *,
         calibration_profile: CalibrationProfile | str | None = None,
         threshold: float = 1.0,
+        model: str = "jev-1.14.0",
     ):
         if not math.isfinite(threshold) or not 0 <= threshold <= 1:
             raise ValueError("Invalid decision threshold")
         self.transport = transport
         self.calibration_profile = calibration_profile
         self.threshold = threshold
+        if not isinstance(model, str) or not model:
+            raise ValueError("Explicit decision model required")
+        self.model = model
+        self.max_output_tokens = 65536
 
     def evaluate(self, request: DecisionRequest) -> DecisionResult:
-        base = dict(request_id=request.request_id, observation_id=request.observation_id)
+        base = dict(request_id=request.request_id, observation_id=request.observation_id,
+                    model=self.model)
         candidates = dict(request.candidates)
         if (
             "ABSTAIN" not in candidates
@@ -116,7 +104,7 @@ class JevDecisionProvider:
             payload = json.loads(
                 json.dumps(
                     {
-                        "model": "jev-1.14.0",
+                        "model": self.model,
                         "state": safe_provider_context(request.state),
                         "questions": {
                             "next_action": {
@@ -136,7 +124,12 @@ class JevDecisionProvider:
         except Exception:
             return DecisionResult(**base, status="provider_error")
         try:
-            if data["model"] != "jev-1.14.0":
+            if len(json.dumps(data, allow_nan=False).encode()) > 65536:
+                return DecisionResult(**base, status="invalid_response")
+        except Exception:
+            return DecisionResult(**base, status="invalid_response")
+        try:
+            if not _decision_model_matches(self.model, data["model"]):
                 raise ValueError
             answer = data["answers"]["next_action"]
             if answer.get("type") == "refusal":
@@ -178,7 +171,7 @@ class JevDecisionProvider:
                 calibration_profile=(
                     self.calibration_profile.profile_id
                     if isinstance(self.calibration_profile, CalibrationProfile)
-                    and self.calibration_profile.matches(request)
+                    and self.calibration_profile.matches_for_model(request, self.model)
                     else None
                 ),
                 threshold=self.threshold,
@@ -190,23 +183,58 @@ class JevDecisionProvider:
 class JevHTTPTransport:
     """Explicit key and finite timeout; no redirects, retries, or environment discovery."""
 
-    def __init__(self, api_key: str, *, timeout: float = 15):
-        if not api_key or not math.isfinite(timeout) or timeout <= 0:
-            raise ValueError("Explicit credentials and positive timeout required")
+    def __init__(self, api_key: str, *, timeout: float = 15,
+                 endpoint: str = "https://api.typesafe.ai/v1/systemone",
+                 allowed_hosts: tuple[str, ...] = ("api.typesafe.ai",)):
+        parsed = urlsplit(endpoint) if isinstance(endpoint, str) else None
+        hosts = {host.lower().rstrip(".") for host in allowed_hosts
+                 if isinstance(host, str) and host}
+        if (not api_key or not math.isfinite(timeout) or timeout <= 0 or parsed is None
+                or parsed.scheme != "https" or not parsed.hostname
+                or parsed.username or parsed.password or parsed.port not in (None, 443)
+                or parsed.query or parsed.fragment
+                or parsed.hostname.lower().rstrip(".") not in hosts):
+            raise ValueError("Jev endpoint must use HTTPS on an explicitly allowed host")
         self._api_key = api_key
         self.timeout = timeout
+        self.endpoint = endpoint
 
     def __call__(self, payload: dict) -> dict:
         import httpx
 
         with httpx.Client(timeout=self.timeout, follow_redirects=False) as client:
             response = client.post(
-                "https://api.typesafe.ai/v1/systemone",
+                self.endpoint,
                 json=payload,
                 headers={"Authorization": f"Bearer {self._api_key}"},
             )
             response.raise_for_status()
             return response.json()
+
+
+def jev_provider_from_env(*, calibration_profile=None, threshold=1.0):
+    """Build the explicitly configured Jev systemone client without key discovery."""
+    import os
+
+    endpoint = os.environ.get("JEV_API_ENDPOINT")
+    api_key = os.environ.get("JEV_API_KEY")
+    model = os.environ.get("JEV_MODEL")
+    allowed_hosts_raw = os.environ.get("JEV_ALLOWED_HOSTS", "")
+    timeout_raw = os.environ.get("JEV_TIMEOUT_SECONDS", "15")
+    try:
+        timeout = float(timeout_raw)
+    except ValueError as exc:
+        raise ValueError("Invalid JEV_TIMEOUT_SECONDS") from exc
+    allowed_hosts = tuple(host.strip().lower() for host in allowed_hosts_raw.split(",")
+                          if host.strip())
+    if not endpoint or not api_key or not model or not allowed_hosts:
+        raise ValueError(
+            "JEV_API_ENDPOINT, JEV_ALLOWED_HOSTS, JEV_API_KEY, and JEV_MODEL must be configured"
+        )
+    transport = JevHTTPTransport(api_key, timeout=timeout, endpoint=endpoint,
+                                 allowed_hosts=allowed_hosts)
+    return JevDecisionProvider(transport, calibration_profile=calibration_profile,
+                               threshold=threshold, model=model)
 
 
 class PlanningProviderError(ValueError):
@@ -216,12 +244,14 @@ class PlanningProviderError(ValueError):
 class _BoundedPlanningClient:
     def __init__(self, client):
         self.client = client
+        self.last_usage = None
 
     def complete(self, messages, **kwargs):
         if len(json.dumps(messages, allow_nan=False).encode()) > 262144:
             raise ValueError("Planning prompt budget exceeded")
         kwargs["max_tokens"] = min(kwargs.get("max_tokens") or 4096, 4096)
         response = self.client.complete(messages, **kwargs)
+        self.last_usage = getattr(self.client, "last_usage", None)
         if not isinstance(response, str) or len(response.encode()) > 65536:
             raise ValueError("Planning response budget exceeded")
         return response
@@ -233,6 +263,22 @@ def _identifier(value):
         and 0 < len(value) <= 120
         and all(c.isalnum() or c in "_-" for c in value)
     )
+
+
+def _decision_model_matches(configured: str, reported: Any) -> bool:
+    """Accept the pinned Jev alias and its exact zero-patch provider identity."""
+    if reported == configured:
+        return True
+    # FarsiRouter may report the configured minor alias with an explicit .0
+    # patch. Accept only that exact identity; later patch versions require a
+    # deliberate model/config freeze update.
+    if reported == f"{configured}.0":
+        return True
+    prefix = f"typesafe/{configured}-"
+    if not isinstance(reported, str) or not reported.startswith(prefix):
+        return False
+    version_date = reported[len(prefix):]
+    return len(version_date) == 8 and version_date.isdecimal()
 
 
 def _validate_edit(edit):
@@ -269,8 +315,12 @@ class LLMPlanningProvider:
 
     def __init__(self, client: Any):
         self.client = _BoundedPlanningClient(client)
+        self.model = getattr(client, "model", None) or type(client).__name__
+        self.max_output_tokens = 4096
+        self.last_usage = None
 
     def propose(self, goal: Any, context: Mapping[str, Any], evidence: Any = None) -> Any:
+        self.last_usage = None
         try:
             query = _goal_query(goal)
             context = safe_provider_context(context)
@@ -279,9 +329,11 @@ class LLMPlanningProvider:
             if evidence is None:
                 from orchestrator.planning.llm_spec_generator import LLMQuerySpecGenerator
 
-                return LLMQuerySpecGenerator(self.client).generate(
+                result = LLMQuerySpecGenerator(self.client).generate(
                     query, context=dict(context), system_hints=_BOUNDARY
                 )
+                self.last_usage = self.client.last_usage
+                return result
             from smart_spatial_system.adaptive.contracts import PlanPatch
 
             revision = context["plan_revision"]
@@ -337,8 +389,10 @@ class LLMPlanningProvider:
                 _validate_edit(edit)
             if data["evidence_refs"] != [observation]:
                 raise ValueError
+            self.last_usage = self.client.last_usage
             return PlanPatch(revision, tuple(data["edits"]), tuple(data["evidence_refs"]))
         except Exception:
+            self.last_usage = self.client.last_usage
             raise PlanningProviderError("Planning proposal was unavailable or invalid.") from None
 
 
@@ -368,6 +422,96 @@ _SAFE_METRICS = frozenset({
     "duplicate_count", "input_feature_count", "output_feature_count", "unmatched_count",
     "precision", "coverage_fraction", "extent_area", "geometry_count", "batch_count",
 })
+_GIS_REQUEST_FIELDS = frozenset({"locale", "user_text", "datasets", "parameters", "preconditions"})
+_GIS_DATASET_FIELDS = frozenset({
+    "role", "kind", "present", "crs", "geometry_type", "feature_count",
+    "field_names", "band_names", "nodata_present", "transform_present",
+    "node_count", "edge_count", "coverage_status", "unit",
+})
+_GIS_PARAMETER_FIELDS = frozenset({
+    "distance", "max_distance", "distance_unit", "unit", "source_crs", "target_crs",
+    "field", "score_field", "field_type", "condition", "predicate", "origin",
+    "destination", "cost_field", "output_format", "summary_field", "index",
+    "resampling", "threshold", "radius", "budget", "method",
+})
+
+
+def _safe_gis_request(value: Any) -> dict:
+    """Validate a language-neutral, metadata-only GIS request projection."""
+    if not isinstance(value, Mapping) or set(value) - _GIS_REQUEST_FIELDS:
+        raise ValueError("Invalid structured GIS request")
+    locale = value.get("locale")
+    user_text = value.get("user_text")
+    datasets = value.get("datasets")
+    parameters = value.get("parameters")
+    if locale not in {"fa", "en", "und"} or not isinstance(user_text, str) or len(user_text) > 2000:
+        raise ValueError("Invalid structured GIS request identity")
+    if not isinstance(datasets, (list, tuple)) or len(datasets) > 40:
+        raise ValueError("Invalid structured GIS datasets")
+    safe_datasets = []
+    for dataset in datasets:
+        if not isinstance(dataset, Mapping) or set(dataset) - _GIS_DATASET_FIELDS:
+            raise ValueError("Unknown GIS dataset metadata")
+        role, kind, present = dataset.get("role"), dataset.get("kind"), dataset.get("present")
+        if (not isinstance(role, str) or not role or len(role) > 40
+                or kind not in {"vector", "raster", "network", "table", "unknown"}
+                or not isinstance(present, bool)):
+            raise ValueError("Invalid GIS dataset role or kind")
+        safe_dataset = {"role": role, "kind": kind, "present": present}
+        for key in ("crs", "geometry_type", "coverage_status", "unit"):
+            item = dataset.get(key)
+            if item is not None and (not isinstance(item, str) or len(item) > 120):
+                raise ValueError("Invalid GIS dataset descriptor")
+            if key in dataset:
+                safe_dataset[key] = item
+        for key in ("feature_count", "node_count", "edge_count"):
+            item = dataset.get(key)
+            if key in dataset and (isinstance(item, bool) or not isinstance(item, int) or item < 0):
+                raise ValueError("Invalid GIS dataset count")
+            if key in dataset:
+                safe_dataset[key] = item
+        for key in ("nodata_present", "transform_present"):
+            item = dataset.get(key)
+            if key in dataset and not isinstance(item, bool):
+                raise ValueError("Invalid GIS dataset metadata flag")
+            if key in dataset:
+                safe_dataset[key] = item
+        for key in ("field_names", "band_names"):
+            items = dataset.get(key)
+            if key in dataset and (not isinstance(items, (list, tuple)) or len(items) > 100
+                                   or any(not isinstance(item, str) or len(item) > 120
+                                          for item in items)):
+                raise ValueError("Invalid GIS dataset names")
+            if key in dataset:
+                safe_dataset[key] = list(items)
+        safe_datasets.append(safe_dataset)
+    if not isinstance(parameters, Mapping) or set(parameters) - _GIS_PARAMETER_FIELDS:
+        raise ValueError("Unknown GIS request parameters")
+    safe_parameters = {}
+    for key, item in parameters.items():
+        if (item is not None and not isinstance(item, (str, int, float, bool))) or (
+            isinstance(item, float) and not math.isfinite(item)
+        ) or (isinstance(item, str) and len(item) > 120):
+            raise ValueError("Invalid GIS request parameter")
+        safe_parameters[key] = item
+    preconditions = value.get("preconditions")
+    if (not isinstance(preconditions, Mapping)
+            or set(preconditions) != {"status", "operation_supported", "required_roles", "missing"}
+            or preconditions.get("status") not in {"ready", "blocked", "unsupported"}
+            or not isinstance(preconditions.get("operation_supported"), bool)):
+        raise ValueError("Invalid GIS prerequisite facts")
+    for key in ("required_roles", "missing"):
+        items = preconditions.get(key)
+        if (not isinstance(items, (list, tuple)) or len(items) > 40
+                or any(not isinstance(item, str) or not item.isascii()
+                       or not item.replace("_", "").isalnum() for item in items)):
+            raise ValueError("Invalid GIS prerequisite identifiers")
+    safe_preconditions = {"status": preconditions["status"],
+                          "operation_supported": preconditions["operation_supported"],
+                          "required_roles": list(preconditions["required_roles"]),
+                          "missing": list(preconditions["missing"])}
+    return {"locale": locale, "user_text": user_text, "datasets": safe_datasets,
+            "parameters": safe_parameters, "preconditions": safe_preconditions}
 
 
 def safe_provider_context(value: Mapping[str, Any], *, _depth: int = 0) -> dict:
@@ -388,6 +532,8 @@ def safe_provider_context(value: Mapping[str, Any], *, _depth: int = 0) -> dict:
             result[key] = safe_extent_metadata(item)
         elif key == "current_plan":
             result[key] = safe_plan_metadata(item)
+        elif key == "gis_request":
+            result[key] = _safe_gis_request(item)
         elif key == "metrics":
             if not isinstance(item, Mapping) or set(item) - _SAFE_METRICS:
                 raise ValueError("Unknown provider metric")

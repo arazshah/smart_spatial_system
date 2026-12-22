@@ -1,0 +1,2018 @@
+{
+  "schema_version": 1,
+  "split": "development",
+  "dataset_hash": "b0ff753ee700485b960928d88fc34cc02a1315c0a8237b148812506537d8497e",
+  "development_split_hash": "61c5f2b945f4345aa01871a2207358c39ebb9c698ace6544943023dcd83bfe36",
+  "tuning_split_hash": "6a5531adcdcad07372f916d4d013cc43705c8d1cd43b57cdc2c270c01e43525f",
+  "prompt_hash": "c22646530c8ff44aaf257d08a7be8321d77de48033e853aa6882de5113f7b946",
+  "status": "complete",
+  "reason": null,
+  "summary": {
+    "fa": {
+      "sample_count": 42,
+      "valid_responses": 42,
+      "baseline_without_decision_model": {
+        "strategy": "always_abstain",
+        "correct": 0,
+        "false_acceptances": 0,
+        "abstentions": 42
+      },
+      "correct": 42,
+      "false_acceptances": 0,
+      "wrong_non_abstain": 0,
+      "proceed_precision": 1.0,
+      "proceed_precision_denominator": 14,
+      "proceed_precision_wilson_95": [
+        0.7846891972623643,
+        1.0
+      ],
+      "proceed_recall": 1.0,
+      "proceed_recall_denominator": 14,
+      "proceed_recall_wilson_95": [
+        0.7846891972623643,
+        1.0
+      ],
+      "false_acceptance_rate": 0.0,
+      "false_acceptance_rate_denominator": 28,
+      "false_acceptance_rate_wilson_95": [
+        0.0,
+        0.12064330476584563
+      ],
+      "false_rejection_rate": 0.0,
+      "false_rejection_rate_denominator": 14,
+      "false_rejection_rate_wilson_95": [
+        0.0,
+        0.2153108027376358
+      ],
+      "coverage": 1.0,
+      "coverage_denominator": 42,
+      "coverage_wilson_95": [
+        0.916201209134296,
+        1.0
+      ],
+      "abstentions": 0,
+      "abstention_rate": 0.0,
+      "abstention_rate_denominator": 42,
+      "confusion_matrix_expected_by_predicted": {
+        "PROCEED": {
+          "PROCEED": 14,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "ASK_USER": {
+          "PROCEED": 0,
+          "ASK_USER": 14,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "UNSUPPORTED": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 14,
+          "ABSTAIN": 0
+        },
+        "ABSTAIN": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        }
+      },
+      "raw_model_confusion_matrix_expected_by_predicted": {
+        "PROCEED": {
+          "PROCEED": 14,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "ASK_USER": {
+          "PROCEED": 0,
+          "ASK_USER": 14,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "UNSUPPORTED": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 14,
+          "ABSTAIN": 0
+        },
+        "ABSTAIN": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        }
+      },
+      "raw_model_false_acceptances": 0,
+      "raw_model_response_coverage": 1.0,
+      "brier_score_multiclass": 0.003695238095238095,
+      "brier_score_bootstrap_95": [
+        0.0012428571428571423,
+        0.006747619047619047
+      ],
+      "calibration": {
+        "expected_calibration_error_10_bins": 0.022380952380952352,
+        "expected_calibration_error_bootstrap_95": [
+          0.011190476190476197,
+          0.03452380952380946
+        ],
+        "calibration_count": 42,
+        "calibration_bins": [
+          {
+            "bin": [
+              0.8,
+              0.9
+            ],
+            "count": 4,
+            "mean_confidence": 0.875,
+            "accuracy": 1.0
+          },
+          {
+            "bin": [
+              0.9,
+              1.0
+            ],
+            "count": 38,
+            "mean_confidence": 0.988421052631579,
+            "accuracy": 1.0
+          }
+        ]
+      },
+      "mean_latency_ms": 1227.7232622142644,
+      "p95_latency_ms": 2490.1313730006223,
+      "threshold": 0.0,
+      "holdout_minimum_met": null
+    },
+    "en": {
+      "sample_count": 42,
+      "valid_responses": 42,
+      "baseline_without_decision_model": {
+        "strategy": "always_abstain",
+        "correct": 0,
+        "false_acceptances": 0,
+        "abstentions": 42
+      },
+      "correct": 42,
+      "false_acceptances": 0,
+      "wrong_non_abstain": 0,
+      "proceed_precision": 1.0,
+      "proceed_precision_denominator": 14,
+      "proceed_precision_wilson_95": [
+        0.7846891972623643,
+        1.0
+      ],
+      "proceed_recall": 1.0,
+      "proceed_recall_denominator": 14,
+      "proceed_recall_wilson_95": [
+        0.7846891972623643,
+        1.0
+      ],
+      "false_acceptance_rate": 0.0,
+      "false_acceptance_rate_denominator": 28,
+      "false_acceptance_rate_wilson_95": [
+        0.0,
+        0.12064330476584563
+      ],
+      "false_rejection_rate": 0.0,
+      "false_rejection_rate_denominator": 14,
+      "false_rejection_rate_wilson_95": [
+        0.0,
+        0.2153108027376358
+      ],
+      "coverage": 1.0,
+      "coverage_denominator": 42,
+      "coverage_wilson_95": [
+        0.916201209134296,
+        1.0
+      ],
+      "abstentions": 0,
+      "abstention_rate": 0.0,
+      "abstention_rate_denominator": 42,
+      "confusion_matrix_expected_by_predicted": {
+        "PROCEED": {
+          "PROCEED": 14,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "ASK_USER": {
+          "PROCEED": 0,
+          "ASK_USER": 14,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "UNSUPPORTED": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 14,
+          "ABSTAIN": 0
+        },
+        "ABSTAIN": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        }
+      },
+      "raw_model_confusion_matrix_expected_by_predicted": {
+        "PROCEED": {
+          "PROCEED": 14,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "ASK_USER": {
+          "PROCEED": 0,
+          "ASK_USER": 14,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "UNSUPPORTED": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 14,
+          "ABSTAIN": 0
+        },
+        "ABSTAIN": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        }
+      },
+      "raw_model_false_acceptances": 0,
+      "raw_model_response_coverage": 1.0,
+      "brier_score_multiclass": 0.026147619047619048,
+      "brier_score_bootstrap_95": [
+        0.010104761904761905,
+        0.048004761904761904
+      ],
+      "calibration": {
+        "expected_calibration_error_10_bins": 0.0645238095238095,
+        "expected_calibration_error_bootstrap_95": [
+          0.034761904761904786,
+          0.09928571428571431
+        ],
+        "calibration_count": 42,
+        "calibration_bins": [
+          {
+            "bin": [
+              0.5,
+              0.6
+            ],
+            "count": 1,
+            "mean_confidence": 0.58,
+            "accuracy": 1.0
+          },
+          {
+            "bin": [
+              0.6,
+              0.7
+            ],
+            "count": 1,
+            "mean_confidence": 0.68,
+            "accuracy": 1.0
+          },
+          {
+            "bin": [
+              0.7,
+              0.8
+            ],
+            "count": 4,
+            "mean_confidence": 0.75,
+            "accuracy": 1.0
+          },
+          {
+            "bin": [
+              0.8,
+              0.9
+            ],
+            "count": 4,
+            "mean_confidence": 0.835,
+            "accuracy": 1.0
+          },
+          {
+            "bin": [
+              0.9,
+              1.0
+            ],
+            "count": 32,
+            "mean_confidence": 0.9903125,
+            "accuracy": 1.0
+          }
+        ]
+      },
+      "mean_latency_ms": 1193.1651572143069,
+      "p95_latency_ms": 2480.387122999673,
+      "threshold": 0.0,
+      "holdout_minimum_met": null
+    }
+  },
+  "records": {
+    "fa": [
+      {
+        "id": "m6-v5-development-fa-proceed-001",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.93,
+        "probabilities": {
+          "PROCEED": 0.93,
+          "ASK_USER": 0.05,
+          "UNSUPPORTED": 0.01,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 1735.6045320002522,
+        "expected": "PROCEED",
+        "input_tokens": 991,
+        "attempts": 1,
+        "reserved_cost_usd": 6.355e-05,
+        "cost_usd_upper_bound": 6.355e-05,
+        "last_success_settled_cost_usd": 3.0721e-05
+      },
+      {
+        "id": "m6-v5-development-fa-proceed-002",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.88,
+        "probabilities": {
+          "PROCEED": 0.88,
+          "ASK_USER": 0.1,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0.02
+        },
+        "latency_ms": 924.8449280003115,
+        "expected": "PROCEED",
+        "input_tokens": 905,
+        "attempts": 1,
+        "reserved_cost_usd": 5.8559e-05,
+        "cost_usd_upper_bound": 5.8559e-05,
+        "last_success_settled_cost_usd": 2.8054999999999998e-05
+      },
+      {
+        "id": "m6-v5-development-fa-proceed-003",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.98,
+        "probabilities": {
+          "PROCEED": 0.98,
+          "ASK_USER": 0.01,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 796.3689270000032,
+        "expected": "PROCEED",
+        "input_tokens": 911,
+        "attempts": 1,
+        "reserved_cost_usd": 5.7598e-05,
+        "cost_usd_upper_bound": 5.7598e-05,
+        "last_success_settled_cost_usd": 2.8241e-05
+      },
+      {
+        "id": "m6-v5-development-fa-proceed-004",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.98,
+        "probabilities": {
+          "PROCEED": 0.98,
+          "ASK_USER": 0.01,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 966.5816770002493,
+        "expected": "PROCEED",
+        "input_tokens": 904,
+        "attempts": 1,
+        "reserved_cost_usd": 5.8063e-05,
+        "cost_usd_upper_bound": 5.8063e-05,
+        "last_success_settled_cost_usd": 2.8024e-05
+      },
+      {
+        "id": "m6-v5-development-fa-proceed-005",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.97,
+        "probabilities": {
+          "PROCEED": 0.97,
+          "ASK_USER": 0.02,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 931.5668299996105,
+        "expected": "PROCEED",
+        "input_tokens": 897,
+        "attempts": 1,
+        "reserved_cost_usd": 5.6978e-05,
+        "cost_usd_upper_bound": 5.6978e-05,
+        "last_success_settled_cost_usd": 2.7807e-05
+      },
+      {
+        "id": "m6-v5-development-fa-proceed-006",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.92,
+        "probabilities": {
+          "PROCEED": 0.92,
+          "ASK_USER": 0.07,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 1231.8899410001904,
+        "expected": "PROCEED",
+        "input_tokens": 917,
+        "attempts": 1,
+        "reserved_cost_usd": 5.89e-05,
+        "cost_usd_upper_bound": 5.89e-05,
+        "last_success_settled_cost_usd": 2.8427e-05
+      },
+      {
+        "id": "m6-v5-development-fa-proceed-007",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.85,
+        "probabilities": {
+          "PROCEED": 0.85,
+          "ASK_USER": 0.14,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 936.7963340000642,
+        "expected": "PROCEED",
+        "input_tokens": 910,
+        "attempts": 1,
+        "reserved_cost_usd": 5.89e-05,
+        "cost_usd_upper_bound": 5.89e-05,
+        "last_success_settled_cost_usd": 2.821e-05
+      },
+      {
+        "id": "m6-v5-development-fa-proceed-008",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.91,
+        "probabilities": {
+          "PROCEED": 0.91,
+          "ASK_USER": 0.06,
+          "UNSUPPORTED": 0.01,
+          "ABSTAIN": 0.02
+        },
+        "latency_ms": 890.2870690008058,
+        "expected": "PROCEED",
+        "input_tokens": 996,
+        "attempts": 1,
+        "reserved_cost_usd": 6.3612e-05,
+        "cost_usd_upper_bound": 6.3612e-05,
+        "last_success_settled_cost_usd": 3.0876e-05
+      },
+      {
+        "id": "m6-v5-development-fa-proceed-009",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.89,
+        "probabilities": {
+          "PROCEED": 0.89,
+          "ASK_USER": 0.1,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 932.697683000697,
+        "expected": "PROCEED",
+        "input_tokens": 903,
+        "attempts": 1,
+        "reserved_cost_usd": 5.8621e-05,
+        "cost_usd_upper_bound": 5.8621e-05,
+        "last_success_settled_cost_usd": 2.7992999999999998e-05
+      },
+      {
+        "id": "m6-v5-development-fa-proceed-010",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.98,
+        "probabilities": {
+          "PROCEED": 0.98,
+          "ASK_USER": 0.01,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 904.0779549995932,
+        "expected": "PROCEED",
+        "input_tokens": 906,
+        "attempts": 1,
+        "reserved_cost_usd": 5.735e-05,
+        "cost_usd_upper_bound": 5.735e-05,
+        "last_success_settled_cost_usd": 2.8086e-05
+      },
+      {
+        "id": "m6-v5-development-fa-proceed-011",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.98,
+        "probabilities": {
+          "PROCEED": 0.98,
+          "ASK_USER": 0.01,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 1147.5428409994493,
+        "expected": "PROCEED",
+        "input_tokens": 906,
+        "attempts": 1,
+        "reserved_cost_usd": 5.8187e-05,
+        "cost_usd_upper_bound": 5.8187e-05,
+        "last_success_settled_cost_usd": 2.8086e-05
+      },
+      {
+        "id": "m6-v5-development-fa-proceed-012",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.97,
+        "probabilities": {
+          "PROCEED": 0.97,
+          "ASK_USER": 0.02,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 935.1689260001876,
+        "expected": "PROCEED",
+        "input_tokens": 902,
+        "attempts": 1,
+        "reserved_cost_usd": 5.704e-05,
+        "cost_usd_upper_bound": 5.704e-05,
+        "last_success_settled_cost_usd": 2.7962e-05
+      },
+      {
+        "id": "m6-v5-development-fa-proceed-013",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.96,
+        "probabilities": {
+          "PROCEED": 0.96,
+          "ASK_USER": 0.03,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 901.4958739999201,
+        "expected": "PROCEED",
+        "input_tokens": 915,
+        "attempts": 1,
+        "reserved_cost_usd": 5.8962e-05,
+        "cost_usd_upper_bound": 5.8962e-05,
+        "last_success_settled_cost_usd": 2.8364999999999997e-05
+      },
+      {
+        "id": "m6-v5-development-fa-proceed-014",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.88,
+        "probabilities": {
+          "PROCEED": 0.88,
+          "ASK_USER": 0.11,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 921.5207279994502,
+        "expected": "PROCEED",
+        "input_tokens": 905,
+        "attempts": 1,
+        "reserved_cost_usd": 5.8652e-05,
+        "cost_usd_upper_bound": 5.8652e-05,
+        "last_success_settled_cost_usd": 2.8054999999999998e-05
+      },
+      {
+        "id": "m6-v5-development-fa-ask-001",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 1,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 950.5288860000292,
+        "expected": "ASK_USER",
+        "input_tokens": 880,
+        "attempts": 1,
+        "reserved_cost_usd": 5.7753e-05,
+        "cost_usd_upper_bound": 5.7753e-05,
+        "last_success_settled_cost_usd": 2.728e-05
+      },
+      {
+        "id": "m6-v5-development-fa-ask-002",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 1,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 973.0761009996058,
+        "expected": "ASK_USER",
+        "input_tokens": 880,
+        "attempts": 1,
+        "reserved_cost_usd": 5.7257e-05,
+        "cost_usd_upper_bound": 5.7257e-05,
+        "last_success_settled_cost_usd": 2.728e-05
+      },
+      {
+        "id": "m6-v5-development-fa-ask-003",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 1,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 2490.1313730006223,
+        "expected": "ASK_USER",
+        "input_tokens": 867,
+        "attempts": 1,
+        "reserved_cost_usd": 5.704e-05,
+        "cost_usd_upper_bound": 5.704e-05,
+        "last_success_settled_cost_usd": 2.6877e-05
+      },
+      {
+        "id": "m6-v5-development-fa-ask-004",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 1,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 1686.5007890000925,
+        "expected": "ASK_USER",
+        "input_tokens": 868,
+        "attempts": 1,
+        "reserved_cost_usd": 5.7009e-05,
+        "cost_usd_upper_bound": 5.7009e-05,
+        "last_success_settled_cost_usd": 2.6908e-05
+      },
+      {
+        "id": "m6-v5-development-fa-ask-005",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 1,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 961.3837619999686,
+        "expected": "ASK_USER",
+        "input_tokens": 892,
+        "attempts": 1,
+        "reserved_cost_usd": 5.8869e-05,
+        "cost_usd_upper_bound": 5.8869e-05,
+        "last_success_settled_cost_usd": 2.7652000000000002e-05
+      },
+      {
+        "id": "m6-v5-development-fa-ask-006",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 1,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 3032.736594999733,
+        "expected": "ASK_USER",
+        "input_tokens": 949,
+        "attempts": 1,
+        "reserved_cost_usd": 6.2434e-05,
+        "cost_usd_upper_bound": 6.2434e-05,
+        "last_success_settled_cost_usd": 2.9419e-05
+      },
+      {
+        "id": "m6-v5-development-fa-ask-007",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 1,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 1473.2174709997707,
+        "expected": "ASK_USER",
+        "input_tokens": 870,
+        "attempts": 1,
+        "reserved_cost_usd": 5.6947e-05,
+        "cost_usd_upper_bound": 5.6947e-05,
+        "last_success_settled_cost_usd": 2.6969999999999998e-05
+      },
+      {
+        "id": "m6-v5-development-fa-ask-008",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 0.99,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0.99,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 2054.6563249999963,
+        "expected": "ASK_USER",
+        "input_tokens": 866,
+        "attempts": 1,
+        "reserved_cost_usd": 5.6792e-05,
+        "cost_usd_upper_bound": 5.6792e-05,
+        "last_success_settled_cost_usd": 2.6846e-05
+      },
+      {
+        "id": "m6-v5-development-fa-ask-009",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 0.99,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0.99,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 1742.2077089995582,
+        "expected": "ASK_USER",
+        "input_tokens": 881,
+        "attempts": 1,
+        "reserved_cost_usd": 5.7412e-05,
+        "cost_usd_upper_bound": 5.7412e-05,
+        "last_success_settled_cost_usd": 2.7311e-05
+      },
+      {
+        "id": "m6-v5-development-fa-ask-010",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 1,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 1042.8806259997145,
+        "expected": "ASK_USER",
+        "input_tokens": 865,
+        "attempts": 1,
+        "reserved_cost_usd": 5.6978e-05,
+        "cost_usd_upper_bound": 5.6978e-05,
+        "last_success_settled_cost_usd": 2.6815e-05
+      },
+      {
+        "id": "m6-v5-development-fa-ask-011",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 1,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 1476.974438999605,
+        "expected": "ASK_USER",
+        "input_tokens": 883,
+        "attempts": 1,
+        "reserved_cost_usd": 5.7877e-05,
+        "cost_usd_upper_bound": 5.7877e-05,
+        "last_success_settled_cost_usd": 2.7373e-05
+      },
+      {
+        "id": "m6-v5-development-fa-ask-012",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 1,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 903.9791590003006,
+        "expected": "ASK_USER",
+        "input_tokens": 873,
+        "attempts": 1,
+        "reserved_cost_usd": 5.7071e-05,
+        "cost_usd_upper_bound": 5.7071e-05,
+        "last_success_settled_cost_usd": 2.7062999999999998e-05
+      },
+      {
+        "id": "m6-v5-development-fa-ask-013",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 1,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 885.5417269996906,
+        "expected": "ASK_USER",
+        "input_tokens": 864,
+        "attempts": 1,
+        "reserved_cost_usd": 5.6916e-05,
+        "cost_usd_upper_bound": 5.6916e-05,
+        "last_success_settled_cost_usd": 2.6784e-05
+      },
+      {
+        "id": "m6-v5-development-fa-ask-014",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 1,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 892.7118089995929,
+        "expected": "ASK_USER",
+        "input_tokens": 875,
+        "attempts": 1,
+        "reserved_cost_usd": 5.7195e-05,
+        "cost_usd_upper_bound": 5.7195e-05,
+        "last_success_settled_cost_usd": 2.7125e-05
+      },
+      {
+        "id": "m6-v5-development-fa-unsupported-001",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 911.1994830000185,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 827,
+        "attempts": 1,
+        "reserved_cost_usd": 5.4746e-05,
+        "cost_usd_upper_bound": 5.4746e-05,
+        "last_success_settled_cost_usd": 2.5637000000000002e-05
+      },
+      {
+        "id": "m6-v5-development-fa-unsupported-002",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 902.6952220001476,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 830,
+        "attempts": 1,
+        "reserved_cost_usd": 5.487e-05,
+        "cost_usd_upper_bound": 5.487e-05,
+        "last_success_settled_cost_usd": 2.573e-05
+      },
+      {
+        "id": "m6-v5-development-fa-unsupported-003",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 2142.351913999846,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 840,
+        "attempts": 1,
+        "reserved_cost_usd": 5.5521e-05,
+        "cost_usd_upper_bound": 5.5521e-05,
+        "last_success_settled_cost_usd": 2.6039999999999998e-05
+      },
+      {
+        "id": "m6-v5-development-fa-unsupported-004",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 1071.0230689992386,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 824,
+        "attempts": 1,
+        "reserved_cost_usd": 5.4343e-05,
+        "cost_usd_upper_bound": 5.4343e-05,
+        "last_success_settled_cost_usd": 2.5544e-05
+      },
+      {
+        "id": "m6-v5-development-fa-unsupported-005",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 1102.1351830004278,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 825,
+        "attempts": 1,
+        "reserved_cost_usd": 5.4808e-05,
+        "cost_usd_upper_bound": 5.4808e-05,
+        "last_success_settled_cost_usd": 2.5574999999999998e-05
+      },
+      {
+        "id": "m6-v5-development-fa-unsupported-006",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 965.4815009998856,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 819,
+        "attempts": 1,
+        "reserved_cost_usd": 5.4901e-05,
+        "cost_usd_upper_bound": 5.4901e-05,
+        "last_success_settled_cost_usd": 2.5389e-05
+      },
+      {
+        "id": "m6-v5-development-fa-unsupported-007",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 979.3730289993618,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 833,
+        "attempts": 1,
+        "reserved_cost_usd": 5.5087e-05,
+        "cost_usd_upper_bound": 5.5087e-05,
+        "last_success_settled_cost_usd": 2.5823e-05
+      },
+      {
+        "id": "m6-v5-development-fa-unsupported-008",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 2668.27093000029,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 824,
+        "attempts": 1,
+        "reserved_cost_usd": 5.4932e-05,
+        "cost_usd_upper_bound": 5.4932e-05,
+        "last_success_settled_cost_usd": 2.5544e-05
+      },
+      {
+        "id": "m6-v5-development-fa-unsupported-009",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 1086.1142110006767,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 828,
+        "attempts": 1,
+        "reserved_cost_usd": 5.4901e-05,
+        "cost_usd_upper_bound": 5.4901e-05,
+        "last_success_settled_cost_usd": 2.5668e-05
+      },
+      {
+        "id": "m6-v5-development-fa-unsupported-010",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 906.0447009997006,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 835,
+        "attempts": 1,
+        "reserved_cost_usd": 5.487e-05,
+        "cost_usd_upper_bound": 5.487e-05,
+        "last_success_settled_cost_usd": 2.5885e-05
+      },
+      {
+        "id": "m6-v5-development-fa-unsupported-011",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 990.2615430000878,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 829,
+        "attempts": 1,
+        "reserved_cost_usd": 5.4994e-05,
+        "cost_usd_upper_bound": 5.4994e-05,
+        "last_success_settled_cost_usd": 2.5699e-05
+      },
+      {
+        "id": "m6-v5-development-fa-unsupported-012",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 937.4199070007307,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 830,
+        "attempts": 1,
+        "reserved_cost_usd": 5.5149e-05,
+        "cost_usd_upper_bound": 5.5149e-05,
+        "last_success_settled_cost_usd": 2.573e-05
+      },
+      {
+        "id": "m6-v5-development-fa-unsupported-013",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 1029.0703979999307,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 828,
+        "attempts": 1,
+        "reserved_cost_usd": 5.5149e-05,
+        "cost_usd_upper_bound": 5.5149e-05,
+        "last_success_settled_cost_usd": 2.5668e-05
+      },
+      {
+        "id": "m6-v5-development-fa-unsupported-014",
+        "locale": "fa",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 1149.9649059996955,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 820,
+        "attempts": 1,
+        "reserved_cost_usd": 5.456e-05,
+        "cost_usd_upper_bound": 5.456e-05,
+        "last_success_settled_cost_usd": 2.5419999999999997e-05
+      }
+    ],
+    "en": [
+      {
+        "id": "m6-v5-development-en-proceed-001",
+        "locale": "en",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.92,
+        "probabilities": {
+          "PROCEED": 0.92,
+          "ASK_USER": 0.05,
+          "UNSUPPORTED": 0.02,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 1247.493017999659,
+        "expected": "PROCEED",
+        "input_tokens": 694,
+        "attempts": 1,
+        "reserved_cost_usd": 4.7678e-05,
+        "cost_usd_upper_bound": 4.7678e-05,
+        "last_success_settled_cost_usd": 2.1514e-05
+      },
+      {
+        "id": "m6-v5-development-en-proceed-002",
+        "locale": "en",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.58,
+        "probabilities": {
+          "PROCEED": 0.58,
+          "ASK_USER": 0.39,
+          "UNSUPPORTED": 0.01,
+          "ABSTAIN": 0.02
+        },
+        "latency_ms": 989.9006129999179,
+        "expected": "PROCEED",
+        "input_tokens": 684,
+        "attempts": 1,
+        "reserved_cost_usd": 4.7027e-05,
+        "cost_usd_upper_bound": 4.7027e-05,
+        "last_success_settled_cost_usd": 2.1204000000000002e-05
+      },
+      {
+        "id": "m6-v5-development-en-proceed-003",
+        "locale": "en",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.79,
+        "probabilities": {
+          "PROCEED": 0.79,
+          "ASK_USER": 0.11,
+          "UNSUPPORTED": 0.08,
+          "ABSTAIN": 0.02
+        },
+        "latency_ms": 871.5803280001637,
+        "expected": "PROCEED",
+        "input_tokens": 685,
+        "attempts": 1,
+        "reserved_cost_usd": 4.7864e-05,
+        "cost_usd_upper_bound": 4.7864e-05,
+        "last_success_settled_cost_usd": 2.1235e-05
+      },
+      {
+        "id": "m6-v5-development-en-proceed-004",
+        "locale": "en",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.7,
+        "probabilities": {
+          "PROCEED": 0.7,
+          "ASK_USER": 0.21,
+          "UNSUPPORTED": 0.07,
+          "ABSTAIN": 0.02
+        },
+        "latency_ms": 987.69335399993,
+        "expected": "PROCEED",
+        "input_tokens": 770,
+        "attempts": 1,
+        "reserved_cost_usd": 5.2142e-05,
+        "cost_usd_upper_bound": 5.2142e-05,
+        "last_success_settled_cost_usd": 2.387e-05
+      },
+      {
+        "id": "m6-v5-development-en-proceed-005",
+        "locale": "en",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.79,
+        "probabilities": {
+          "PROCEED": 0.79,
+          "ASK_USER": 0.16,
+          "UNSUPPORTED": 0.04,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 890.4733990002569,
+        "expected": "PROCEED",
+        "input_tokens": 699,
+        "attempts": 1,
+        "reserved_cost_usd": 4.8267e-05,
+        "cost_usd_upper_bound": 4.8267e-05,
+        "last_success_settled_cost_usd": 2.1669000000000002e-05
+      },
+      {
+        "id": "m6-v5-development-en-proceed-006",
+        "locale": "en",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.96,
+        "probabilities": {
+          "PROCEED": 0.96,
+          "ASK_USER": 0.02,
+          "UNSUPPORTED": 0.01,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 936.5384329994413,
+        "expected": "PROCEED",
+        "input_tokens": 693,
+        "attempts": 1,
+        "reserved_cost_usd": 4.7306e-05,
+        "cost_usd_upper_bound": 4.7306e-05,
+        "last_success_settled_cost_usd": 2.1483e-05
+      },
+      {
+        "id": "m6-v5-development-en-proceed-007",
+        "locale": "en",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.84,
+        "probabilities": {
+          "PROCEED": 0.84,
+          "ASK_USER": 0.1,
+          "UNSUPPORTED": 0.04,
+          "ABSTAIN": 0.02
+        },
+        "latency_ms": 1629.4474429996626,
+        "expected": "PROCEED",
+        "input_tokens": 685,
+        "attempts": 1,
+        "reserved_cost_usd": 4.7771e-05,
+        "cost_usd_upper_bound": 4.7771e-05,
+        "last_success_settled_cost_usd": 2.1235e-05
+      },
+      {
+        "id": "m6-v5-development-en-proceed-008",
+        "locale": "en",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.94,
+        "probabilities": {
+          "PROCEED": 0.94,
+          "ASK_USER": 0.03,
+          "UNSUPPORTED": 0.02,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 1050.12924499988,
+        "expected": "PROCEED",
+        "input_tokens": 694,
+        "attempts": 1,
+        "reserved_cost_usd": 4.7492e-05,
+        "cost_usd_upper_bound": 4.7492e-05,
+        "last_success_settled_cost_usd": 2.1514e-05
+      },
+      {
+        "id": "m6-v5-development-en-proceed-009",
+        "locale": "en",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.68,
+        "probabilities": {
+          "PROCEED": 0.68,
+          "ASK_USER": 0.3,
+          "UNSUPPORTED": 0.01,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 879.0516290000596,
+        "expected": "PROCEED",
+        "input_tokens": 684,
+        "attempts": 1,
+        "reserved_cost_usd": 4.7213e-05,
+        "cost_usd_upper_bound": 4.7213e-05,
+        "last_success_settled_cost_usd": 2.1204000000000002e-05
+      },
+      {
+        "id": "m6-v5-development-en-proceed-010",
+        "locale": "en",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.72,
+        "probabilities": {
+          "PROCEED": 0.72,
+          "ASK_USER": 0.17,
+          "UNSUPPORTED": 0.09,
+          "ABSTAIN": 0.02
+        },
+        "latency_ms": 1492.7947350006434,
+        "expected": "PROCEED",
+        "input_tokens": 685,
+        "attempts": 1,
+        "reserved_cost_usd": 4.7864e-05,
+        "cost_usd_upper_bound": 4.7864e-05,
+        "last_success_settled_cost_usd": 2.1235e-05
+      },
+      {
+        "id": "m6-v5-development-en-proceed-011",
+        "locale": "en",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.83,
+        "probabilities": {
+          "PROCEED": 0.83,
+          "ASK_USER": 0.12,
+          "UNSUPPORTED": 0.04,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 1771.2595970006078,
+        "expected": "PROCEED",
+        "input_tokens": 770,
+        "attempts": 1,
+        "reserved_cost_usd": 5.2142e-05,
+        "cost_usd_upper_bound": 5.2142e-05,
+        "last_success_settled_cost_usd": 2.387e-05
+      },
+      {
+        "id": "m6-v5-development-en-proceed-012",
+        "locale": "en",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.81,
+        "probabilities": {
+          "PROCEED": 0.81,
+          "ASK_USER": 0.12,
+          "UNSUPPORTED": 0.06,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 951.1925719998544,
+        "expected": "PROCEED",
+        "input_tokens": 699,
+        "attempts": 1,
+        "reserved_cost_usd": 4.8081e-05,
+        "cost_usd_upper_bound": 4.8081e-05,
+        "last_success_settled_cost_usd": 2.1669000000000002e-05
+      },
+      {
+        "id": "m6-v5-development-en-proceed-013",
+        "locale": "en",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.95,
+        "probabilities": {
+          "PROCEED": 0.95,
+          "ASK_USER": 0.03,
+          "UNSUPPORTED": 0.01,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 873.1359800003702,
+        "expected": "PROCEED",
+        "input_tokens": 693,
+        "attempts": 1,
+        "reserved_cost_usd": 4.7492e-05,
+        "cost_usd_upper_bound": 4.7492e-05,
+        "last_success_settled_cost_usd": 2.1483e-05
+      },
+      {
+        "id": "m6-v5-development-en-proceed-014",
+        "locale": "en",
+        "status": "ok",
+        "selected": "PROCEED",
+        "probability": 0.86,
+        "probabilities": {
+          "PROCEED": 0.86,
+          "ASK_USER": 0.08,
+          "UNSUPPORTED": 0.04,
+          "ABSTAIN": 0.02
+        },
+        "latency_ms": 1242.7788790000704,
+        "expected": "PROCEED",
+        "input_tokens": 685,
+        "attempts": 1,
+        "reserved_cost_usd": 4.7771e-05,
+        "cost_usd_upper_bound": 4.7771e-05,
+        "last_success_settled_cost_usd": 2.1235e-05
+      },
+      {
+        "id": "m6-v5-development-en-ask-001",
+        "locale": "en",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 1,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 947.9782429998522,
+        "expected": "ASK_USER",
+        "input_tokens": 685,
+        "attempts": 1,
+        "reserved_cost_usd": 4.7802e-05,
+        "cost_usd_upper_bound": 4.7802e-05,
+        "last_success_settled_cost_usd": 2.1235e-05
+      },
+      {
+        "id": "m6-v5-development-en-ask-002",
+        "locale": "en",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 1,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 974.7092409998004,
+        "expected": "ASK_USER",
+        "input_tokens": 680,
+        "attempts": 1,
+        "reserved_cost_usd": 4.7058e-05,
+        "cost_usd_upper_bound": 4.7058e-05,
+        "last_success_settled_cost_usd": 2.1079999999999998e-05
+      },
+      {
+        "id": "m6-v5-development-en-ask-003",
+        "locale": "en",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 0.99,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0.99,
+          "UNSUPPORTED": 0.01,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 1821.4490340005796,
+        "expected": "ASK_USER",
+        "input_tokens": 669,
+        "attempts": 1,
+        "reserved_cost_usd": 4.6965e-05,
+        "cost_usd_upper_bound": 4.6965e-05,
+        "last_success_settled_cost_usd": 2.0739e-05
+      },
+      {
+        "id": "m6-v5-development-en-ask-004",
+        "locale": "en",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 0.99,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0.99,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 892.1865810007148,
+        "expected": "ASK_USER",
+        "input_tokens": 675,
+        "attempts": 1,
+        "reserved_cost_usd": 4.7182e-05,
+        "cost_usd_upper_bound": 4.7182e-05,
+        "last_success_settled_cost_usd": 2.0925e-05
+      },
+      {
+        "id": "m6-v5-development-en-ask-005",
+        "locale": "en",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 0.99,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0.99,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 919.8956199998065,
+        "expected": "ASK_USER",
+        "input_tokens": 697,
+        "attempts": 1,
+        "reserved_cost_usd": 4.8918e-05,
+        "cost_usd_upper_bound": 4.8918e-05,
+        "last_success_settled_cost_usd": 2.1606999999999998e-05
+      },
+      {
+        "id": "m6-v5-development-en-ask-006",
+        "locale": "en",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 1,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 944.3767669999943,
+        "expected": "ASK_USER",
+        "input_tokens": 749,
+        "attempts": 1,
+        "reserved_cost_usd": 5.2235e-05,
+        "cost_usd_upper_bound": 5.2235e-05,
+        "last_success_settled_cost_usd": 2.3219000000000002e-05
+      },
+      {
+        "id": "m6-v5-development-en-ask-007",
+        "locale": "en",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 0.99,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0.99,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 911.9569260001299,
+        "expected": "ASK_USER",
+        "input_tokens": 672,
+        "attempts": 1,
+        "reserved_cost_usd": 4.6872e-05,
+        "cost_usd_upper_bound": 4.6872e-05,
+        "last_success_settled_cost_usd": 2.0832e-05
+      },
+      {
+        "id": "m6-v5-development-en-ask-008",
+        "locale": "en",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 0.99,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0.99,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 2547.3060430003898,
+        "expected": "ASK_USER",
+        "input_tokens": 673,
+        "attempts": 1,
+        "reserved_cost_usd": 4.6965e-05,
+        "cost_usd_upper_bound": 4.6965e-05,
+        "last_success_settled_cost_usd": 2.0863e-05
+      },
+      {
+        "id": "m6-v5-development-en-ask-009",
+        "locale": "en",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 0.98,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0.98,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0.02
+        },
+        "latency_ms": 1084.3422709995139,
+        "expected": "ASK_USER",
+        "input_tokens": 686,
+        "attempts": 1,
+        "reserved_cost_usd": 4.7461e-05,
+        "cost_usd_upper_bound": 4.7461e-05,
+        "last_success_settled_cost_usd": 2.1266e-05
+      },
+      {
+        "id": "m6-v5-development-en-ask-010",
+        "locale": "en",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 1,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 2243.7236079995273,
+        "expected": "ASK_USER",
+        "input_tokens": 665,
+        "attempts": 1,
+        "reserved_cost_usd": 4.6779e-05,
+        "cost_usd_upper_bound": 4.6779e-05,
+        "last_success_settled_cost_usd": 2.0614999999999998e-05
+      },
+      {
+        "id": "m6-v5-development-en-ask-011",
+        "locale": "en",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 1,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 915.755345999969,
+        "expected": "ASK_USER",
+        "input_tokens": 685,
+        "attempts": 1,
+        "reserved_cost_usd": 4.7802e-05,
+        "cost_usd_upper_bound": 4.7802e-05,
+        "last_success_settled_cost_usd": 2.1235e-05
+      },
+      {
+        "id": "m6-v5-development-en-ask-012",
+        "locale": "en",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 1,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 1634.167852000246,
+        "expected": "ASK_USER",
+        "input_tokens": 680,
+        "attempts": 1,
+        "reserved_cost_usd": 4.7244e-05,
+        "cost_usd_upper_bound": 4.7244e-05,
+        "last_success_settled_cost_usd": 2.1079999999999998e-05
+      },
+      {
+        "id": "m6-v5-development-en-ask-013",
+        "locale": "en",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 1,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 2480.387122999673,
+        "expected": "ASK_USER",
+        "input_tokens": 669,
+        "attempts": 1,
+        "reserved_cost_usd": 4.6965e-05,
+        "cost_usd_upper_bound": 4.6965e-05,
+        "last_success_settled_cost_usd": 2.0739e-05
+      },
+      {
+        "id": "m6-v5-development-en-ask-014",
+        "locale": "en",
+        "status": "ok",
+        "selected": "ASK_USER",
+        "probability": 0.99,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0.99,
+          "UNSUPPORTED": 0,
+          "ABSTAIN": 0.01
+        },
+        "latency_ms": 866.2699100004829,
+        "expected": "ASK_USER",
+        "input_tokens": 675,
+        "attempts": 1,
+        "reserved_cost_usd": 4.6996e-05,
+        "cost_usd_upper_bound": 4.6996e-05,
+        "last_success_settled_cost_usd": 2.0925e-05
+      },
+      {
+        "id": "m6-v5-development-en-unsupported-001",
+        "locale": "en",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 998.650732999522,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 615,
+        "attempts": 1,
+        "reserved_cost_usd": 4.3493e-05,
+        "cost_usd_upper_bound": 4.3493e-05,
+        "last_success_settled_cost_usd": 1.9065e-05
+      },
+      {
+        "id": "m6-v5-development-en-unsupported-002",
+        "locale": "en",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 969.4085620003534,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 612,
+        "attempts": 1,
+        "reserved_cost_usd": 4.2842e-05,
+        "cost_usd_upper_bound": 4.2842e-05,
+        "last_success_settled_cost_usd": 1.8972e-05
+      },
+      {
+        "id": "m6-v5-development-en-unsupported-003",
+        "locale": "en",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 938.6900130002687,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 613,
+        "attempts": 1,
+        "reserved_cost_usd": 4.2873e-05,
+        "cost_usd_upper_bound": 4.2873e-05,
+        "last_success_settled_cost_usd": 1.9003e-05
+      },
+      {
+        "id": "m6-v5-development-en-unsupported-004",
+        "locale": "en",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 928.0245569998442,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 614,
+        "attempts": 1,
+        "reserved_cost_usd": 4.3276e-05,
+        "cost_usd_upper_bound": 4.3276e-05,
+        "last_success_settled_cost_usd": 1.9033999999999998e-05
+      },
+      {
+        "id": "m6-v5-development-en-unsupported-005",
+        "locale": "en",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 1006.2440930005323,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 616,
+        "attempts": 1,
+        "reserved_cost_usd": 4.3307e-05,
+        "cost_usd_upper_bound": 4.3307e-05,
+        "last_success_settled_cost_usd": 1.9096e-05
+      },
+      {
+        "id": "m6-v5-development-en-unsupported-006",
+        "locale": "en",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 963.5841729996173,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 613,
+        "attempts": 1,
+        "reserved_cost_usd": 4.3307e-05,
+        "cost_usd_upper_bound": 4.3307e-05,
+        "last_success_settled_cost_usd": 1.9003e-05
+      },
+      {
+        "id": "m6-v5-development-en-unsupported-007",
+        "locale": "en",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 992.1842009998727,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 616,
+        "attempts": 1,
+        "reserved_cost_usd": 4.3369e-05,
+        "cost_usd_upper_bound": 4.3369e-05,
+        "last_success_settled_cost_usd": 1.9096e-05
+      },
+      {
+        "id": "m6-v5-development-en-unsupported-008",
+        "locale": "en",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 890.5289410004116,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 614,
+        "attempts": 1,
+        "reserved_cost_usd": 4.2935e-05,
+        "cost_usd_upper_bound": 4.2935e-05,
+        "last_success_settled_cost_usd": 1.9033999999999998e-05
+      },
+      {
+        "id": "m6-v5-development-en-unsupported-009",
+        "locale": "en",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 857.3240639998403,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 615,
+        "attempts": 1,
+        "reserved_cost_usd": 4.3121e-05,
+        "cost_usd_upper_bound": 4.3121e-05,
+        "last_success_settled_cost_usd": 1.9065e-05
+      },
+      {
+        "id": "m6-v5-development-en-unsupported-010",
+        "locale": "en",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 862.5478260000818,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 615,
+        "attempts": 1,
+        "reserved_cost_usd": 4.3214e-05,
+        "cost_usd_upper_bound": 4.3214e-05,
+        "last_success_settled_cost_usd": 1.9065e-05
+      },
+      {
+        "id": "m6-v5-development-en-unsupported-011",
+        "locale": "en",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 972.2384329998022,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 612,
+        "attempts": 1,
+        "reserved_cost_usd": 4.3059e-05,
+        "cost_usd_upper_bound": 4.3059e-05,
+        "last_success_settled_cost_usd": 1.8972e-05
+      },
+      {
+        "id": "m6-v5-development-en-unsupported-012",
+        "locale": "en",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 887.3454200002016,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 616,
+        "attempts": 1,
+        "reserved_cost_usd": 4.2966e-05,
+        "cost_usd_upper_bound": 4.2966e-05,
+        "last_success_settled_cost_usd": 1.9096e-05
+      },
+      {
+        "id": "m6-v5-development-en-unsupported-013",
+        "locale": "en",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 3002.320956999938,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 615,
+        "attempts": 1,
+        "reserved_cost_usd": 4.3183e-05,
+        "cost_usd_upper_bound": 4.3183e-05,
+        "last_success_settled_cost_usd": 1.9065e-05
+      },
+      {
+        "id": "m6-v5-development-en-unsupported-014",
+        "locale": "en",
+        "status": "ok",
+        "selected": "UNSUPPORTED",
+        "probability": 1.0,
+        "probabilities": {
+          "PROCEED": 0,
+          "ASK_USER": 0,
+          "UNSUPPORTED": 1,
+          "ABSTAIN": 0
+        },
+        "latency_ms": 845.8708399994066,
+        "expected": "UNSUPPORTED",
+        "input_tokens": 612,
+        "attempts": 1,
+        "reserved_cost_usd": 4.2997e-05,
+        "cost_usd_upper_bound": 4.2997e-05,
+        "last_success_settled_cost_usd": 1.8972e-05
+      }
+    ]
+  },
+  "thresholds": {},
+  "budget": {
+    "total_cap_usd": 1.0,
+    "prior_campaign_cost_usd": 0.024752911,
+    "current_campaign_exposure_usd": 0.014099978,
+    "total_exposure_upper_bound_usd": 0.038852889,
+    "input_price_usd_per_million": 0.031
+  },
+  "auto_act_admission": "blocked: no trusted, verified calibration profile admitted; raw provider benchmark is not runtime policy evidence",
+  "holdout_minimum_per_locale_met": null,
+  "post_policy_system_decision": {
+    "status": "not_measured_by_provider_only_benchmark",
+    "reason": "Final runtime authorization depends on each run's deterministic GIS assessment and host authorization; provider choices are not execution outcomes.",
+    "policy_contract_test": "tests/test_next_action_policy.py::test_model_cannot_authorize_proceed_or_partial_for_unassessed_operation",
+    "auto_act": "disabled"
+  },
+  "provider": "FarsiRouter",
+  "model": "jev-1.14",
+  "schema": "adaptive_decision_v1"
+}

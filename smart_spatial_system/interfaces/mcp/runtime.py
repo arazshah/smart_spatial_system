@@ -74,7 +74,8 @@ def _default_artifacts_dir() -> Path:
 
 class ToolRuntime:
     def __init__(
-        self, registry: Any, settings: McpSettings, *, store: ArtifactStore | None = None
+        self, registry: Any, settings: McpSettings, *, store: ArtifactStore | None = None,
+        adaptive_application: Any | None = None,
     ) -> None:
         self.settings = settings
         all_specs = build_tool_specs(registry)
@@ -96,7 +97,46 @@ class ToolRuntime:
             )
         if self.store is not None:
             self.specs.update(self._builtin_specs())
+        if adaptive_application is not None:
+            self.specs.update(self._adaptive_specs(adaptive_application))
         self._limiter = anyio.CapacityLimiter(settings.max_concurrency)
+
+    @staticmethod
+    def _adaptive_specs(application):
+        """Expose adaptive tools only for a host-bound, re-authorizing facade."""
+        from .catalog import ToolSpec
+
+        if not getattr(application, "enforce_authorization", False):
+            raise ValueError("MCP adaptive tools require an authorization-enforcing application")
+        for action in ("execute", "export"):
+            try:
+                application.require_action(action)
+            except Exception:
+                raise ValueError("MCP adaptive action is not granted to the configured principal")
+
+        def spec(name, description, properties, required, handler):
+            return ToolSpec(
+                name=name, description=description,
+                input_schema={"type": "object", "properties": properties,
+                              "required": required, "additionalProperties": False},
+                risks=frozenset(), handler=handler, params=tuple(properties),
+                path_params=(), url_params=(), output_kind="json", long_running=False,
+                builtin=True,
+            )
+
+        return {
+            "analysis_submit": spec(
+                "analysis_submit", "Submit an adaptive analysis in the host-bound private scope.",
+                {"query": {"type": "string", "minLength": 1, "maxLength": 20000},
+                 "inputs": {"type": "object"}}, ["query", "inputs"],
+                lambda query, inputs: application.submit(query=query, inputs=inputs),
+            ),
+            "analysis_result": spec(
+                "analysis_result", "Read an accepted adaptive analysis result in the private scope.",
+                {"run_id": {"type": "string", "minLength": 1, "maxLength": 128}}, ["run_id"],
+                lambda run_id: application.result(run_id),
+            ),
+        }
 
     # ------------------------------------------------------------------ builtins
     def _builtin_specs(self) -> dict[str, ToolSpec]:

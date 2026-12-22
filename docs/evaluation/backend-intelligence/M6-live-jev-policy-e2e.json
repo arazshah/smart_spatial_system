@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "test_kind": "single live provider Policy Engine E2E; not holdout",
+  "date": "2026-12-22",
+  "freeze": {
+    "version": 6,
+    "sha256": "71a45b052aee041b2cde97f7a155244066fe9e353363f8d57078d27df1ae5058",
+    "holdout_repeated": false,
+    "holdout_thresholds_changed": false
+  },
+  "provider": {
+    "provider_class": "JevDecisionProvider",
+    "transport_class": "JevHTTPTransport",
+    "endpoint_host": "api.farsirouter.ir",
+    "configured_model": "jev-1.14",
+    "response_model": "jev-1.14.0",
+    "live_http_transport_called": true,
+    "raw_selected": "ABSTAIN",
+    "raw_confidence": 0.34,
+    "raw_probabilities": {
+      "ABSTAIN": 0.56,
+      "ASK_USER": 0.34,
+      "PATCH_PLAN": 0.1
+    },
+    "runtime_threshold": 0.9,
+    "trusted_calibration_profile": null
+  },
+  "scenario": {
+    "holdout_independent_input": true,
+    "expected_runtime_state": "waiting_for_input",
+    "actual_runtime_state": "waiting_for_input",
+    "final_reason": "plugin_reported_failure",
+    "patch_count": 0,
+    "plugin_invocations": 1,
+    "decision_match": true,
+    "auto_act": "disabled"
+  },
+  "cost": {
+    "price_source": "https://farsirouter.ir/models/jev-1.14",
+    "input_usd_per_million": 0.031,
+    "output_usd_per_million": 0.0,
+    "reserved_worst_case_usd": 0.000066836,
+    "input_tokens": 1023,
+    "settled_cost_usd": 0.000031713,
+    "prior_campaign_usd": 0.024752911,
+    "ledger_exposure_after_usd": 0.02596684,
+    "cumulative_upper_bound_after_usd": 0.050719751,
+    "remaining_under_one_usd_cap": 0.949280249
+  },
+  "evidence": {
+    "payload_sha256": "6eb05c06b00e299055b318702c3b520d8a190235417461b9737b213739e9feb8",
+    "ledger": "/home/araz/.cache/smart-spatial-system/m6-jev-budget.sqlite",
+    "runtime_database": "/tmp/m6-live-jev-policy-e2e-live/runs.db"
+  }
+}

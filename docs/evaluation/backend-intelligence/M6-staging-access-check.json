@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "status": "postgis_read_only_smoke_passed; application_staging_acceptance_pending",
+  "date": "2026-12-22",
+  "postgis_staging": {
+    "dsn_configured": true,
+    "connection_attempted": true,
+    "initial_connection_result": "authentication rejected by PostgreSQL; owner updated credentials and reconnect succeeded",
+    "connection_result": "passed",
+    "postgis_version": "3.5",
+    "public_s3geo_path": "s3geo.orchestrator.CapabilityRegistry -> fetch_postgis_layer",
+    "read_only_behavior": "passed: public.osm_places, geom IS NOT NULL, one row returned, output CRS EPSG:4326",
+    "configured_expected_srid": 4326,
+    "configured_expected_srid_valid_in_database": true,
+    "observed_spatial_layer_srids": [4326, 32638],
+    "database_queries_executed": true,
+    "schema_or_data_changed": false,
+    "secret_or_dsn_logged": false,
+    "required_action": "PostGIS read-only smoke is complete for the selected staging dataset. No further database credential action is needed."
+  },
+  "staging_application": {
+    "base_url_configured": false,
+    "api_token_configured": false,
+    "release_id_configured": false,
+    "resource_limits_configured": false,
+    "rollback_owner_configured": true,
+    "rollback_owner_role": "project_owner",
+    "rollback_method_configured": false,
+    "acceptance_tests_executed": false
+  },
+  "production": {
+    "modified": false,
+    "tested": false
+  }
+}

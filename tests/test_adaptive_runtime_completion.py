@@ -17,6 +17,16 @@ def test_transient_retry_is_durable_and_bounded(tmp_path):
     assert service.process_next(run["run_id"])["invocations"] == 1
 
 
+def test_plan_manifest_is_committed_with_immutable_plan(tmp_path):
+    service = make_service(tmp_path)
+    run = service.submit("filter sites", {"sites": fc([20])}, query_spec=filter_spec())
+    run = service.process_next(run["run_id"])
+    manifests = service.store.records(run["run_id"], "manifests")
+    assert len(manifests) == 1
+    assert manifests[0]["data_hashes"] == [run["payload"]["inputs"]["sha256"]]
+    assert "api_key" not in str(manifests[0]).lower()
+
+
 def test_goal_clarification_versions_preserve_original_request(tmp_path):
     service = make_service(tmp_path)
     run = service.submit("filter sites", {"sites": fc([20])})

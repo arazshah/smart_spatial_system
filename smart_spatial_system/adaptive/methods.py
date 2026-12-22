@@ -23,6 +23,6 @@ def distance_method_catalog():
     return (
         MethodContract("direct_distance", "direct_distance", "Point", "m", "projected", None, False, 100_000, "distance", "low", True, 0.01),
         MethodContract("geodesic_distance", "geodesic_distance", "Point", "m", "geographic", None, False, 100_000, "distance", "medium", False),
-        MethodContract("network_distance", "network_distance", "Point", "m", "network", None, False, 50_000, "network", "high", False),
-        MethodContract("travel_time", "travel_time", "Point", "seconds", "network", None, False, 50_000, "network", "high", False),
+        MethodContract("network_distance", "network_distance", "Point", "m", "network", None, False, 50_000, "network", "high", True),
+        MethodContract("travel_time", "travel_time", "Point", "seconds", "network", None, False, 50_000, "network", "high", True),
     )

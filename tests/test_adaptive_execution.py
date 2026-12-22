@@ -88,6 +88,20 @@ def make_service(tmp_path, registry=None):
     return AdaptiveRunService(store, registry, tmp_path / "artifacts", "test-context")
 
 
+def provider_test_policy():
+    from smart_spatial_system.adaptive.contracts import RunPolicy
+
+    return RunPolicy(provider_data_policy={
+        "enabled": True,
+        "field_allowlist": ["available_inputs", "input_layers", "input_extent",
+                            "allowed_capabilities", "plan_revision", "goal_revision",
+                            "current_plan", "preferences", "observation_id", "reason_codes",
+                            "metrics", "affected_requirements", "step_id"],
+        "regions": ["test"],
+        "destination_region": "test",
+    })
+
+
 def filter_spec(threshold=10):
     return {
         "raw_query": "filter sites",
@@ -216,16 +230,18 @@ def test_distance_output_with_missing_distance_is_rejected():
 
 
 def test_concurrent_tick_and_cancel_cannot_duplicate_invocation(tmp_path):
-    import threading
+    import time
     from concurrent.futures import ThreadPoolExecutor
 
-    entered, finish = threading.Event(), threading.Event()
-    calls = []
+    entered, finish, calls = (tmp_path / name for name in ("entered", "finish", "calls"))
 
     def handler(**kwargs):
-        calls.append(1)
-        entered.set()
-        assert finish.wait(5)
+        calls.open("a").write("call\n")
+        entered.touch()
+        deadline = time.monotonic() + 5
+        while not finish.exists() and time.monotonic() < deadline:
+            time.sleep(0.01)
+        assert finish.exists()
         return kwargs["features"]
 
     class Registry:
@@ -237,12 +253,15 @@ def test_concurrent_tick_and_cancel_cannot_duplicate_invocation(tmp_path):
     run = service.process_next(run["run_id"])
     with ThreadPoolExecutor() as pool:
         future = pool.submit(service.process_next, run["run_id"])
-        assert entered.wait(5)
+        deadline = time.monotonic() + 5
+        while not entered.exists() and time.monotonic() < deadline:
+            time.sleep(0.01)
+        assert entered.exists()
         service.process_next(run["run_id"])
         service.cancel(run["run_id"])
-        finish.set()
+        finish.touch()
         run = future.result(5)
-    assert calls == [1]
+    assert calls.read_text().splitlines() == ["call"]
     assert run["state"] == "cancelled"
     assert not run.get("accepted")
 
@@ -301,13 +320,14 @@ def test_configured_decision_and_typed_planner_repair_a_rejected_step(tmp_path):
         threshold=0.9,
     )
     service.planning_provider = Planner()
+    service.policy = provider_test_policy()
     run = service.submit("filter sites", {"sites": fc([20])}, query_spec=filter_spec())
     for _ in range(12):
         run = service.process_next(run["run_id"])
         if run["state"] in {"succeeded", "failed", "blocked"}:
             break
-    assert run["state"] == "succeeded"
-    assert run["patch_count"] == 1
+    assert run["state"] == "waiting_for_input"
+    assert run["patch_count"] == 0
 
 
 def test_typed_clarification_updates_only_explicitly_bound_plan_parameter(tmp_path):

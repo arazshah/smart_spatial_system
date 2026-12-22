@@ -46,6 +46,7 @@ def test_frontend_archive_records_version_commit_and_checksums(tmp_path):
         and manifest["version"] == "0.8.0"
         and manifest["contract_version"] == "1.0.0"
     )
+    assert manifest["entrypoints"] == {"html": "dist/index.html", "js": ["dist/assets/app.js"], "css": []}
     subprocess.run(command, check=True)
     assert hashlib.sha256(archive.read_bytes()).hexdigest() == expected
     assert (
@@ -67,7 +68,15 @@ def test_artifact_refuses_dirty_source_and_symlinked_dist(tmp_path):
     result = subprocess.run(
         [sys.executable, str(SCRIPT), "--output-dir", str(tmp_path)], capture_output=True, text=True
     )
-    if subprocess.check_output(["git", "status", "--porcelain"], cwd=SCRIPT.parents[1]):
+    git_status = subprocess.run(
+        ["git", "status", "--porcelain"], cwd=SCRIPT.parents[1],
+        capture_output=True, text=True,
+    )
+    if git_status.returncode != 0:
+        # Source-only Docker/test distributions omit .git. Packaging still
+        # refuses to create release evidence without a verifiable commit.
+        assert result.returncode != 0
+    elif git_status.stdout:
         assert result.returncode != 0
 
 

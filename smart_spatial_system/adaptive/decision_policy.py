@@ -8,7 +8,7 @@ _HARD_FAILURES = {
     "permission_denied", "invalid_input", "invalid_output_or_storage", "input_resolution_failed",
     "snapshot_or_capability_changed", "dataset_batch_integrity_failure", "runtime_version_changed",
     "policy_changed", "capability_not_allowed", "dataset_reference_invalid",
-    "cross_scope_access_denied", "provider_cost_unverifiable",
+    "cross_scope_access_denied", "provider_cost_unverifiable", "unsupported_operation",
 }
 
 
@@ -28,8 +28,11 @@ def choose_next_action(assessment, *, allow_partial=False, model_suggestion=None
     if status == "rejected":
         return DecisionRecord("PATCH", rationale=reasons[0] if reasons else "assessment_rejected")
     if status == "needs_decision":
-        allowed = {"CONTINUE", "PATCH", "ASK_USER", "PARTIAL", "STOP"}
+        # A provider may only advise on the bounded repair branch. It cannot
+        # assert that a GIS operation is safe to run or authorize partial output.
+        # Those transitions require a fresh deterministic assessment.
+        allowed = {"PATCH", "ASK_USER", "STOP"}
         if model_suggestion in allowed:
-            return DecisionRecord(model_suggestion, provider="jev", rationale="bounded_model_suggestion")
+            return DecisionRecord(model_suggestion, provider="model", rationale="bounded_model_suggestion")
         return DecisionRecord("ASK_USER", rationale="model_abstained_or_invalid")
     return DecisionRecord("STOP", rationale="unrecognized_assessment")

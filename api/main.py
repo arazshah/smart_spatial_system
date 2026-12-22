@@ -152,6 +152,11 @@ def create_app(
     policy_dependency: Callable | None = None,
     adaptive_service: object | None = None,
     adaptive_access_dependency: Callable | None = None,
+    adaptive_authorizer: object | None = None,
+    adaptive_scheduler: object | None = None,
+    adaptive_services: dict | None = None,
+    legacy_admission_context: str | None = None,
+    run_adaptive_dispatcher: bool = True,
 ) -> FastAPI:
     """
     Create FastAPI app.
@@ -162,14 +167,39 @@ def create_app(
     final_api_config = api_config or APIConfig()
     if adaptive_service is not None and adaptive_access_dependency is None:
         raise ValueError("Adaptive execution requires an explicit access dependency.")
+    if adaptive_service is not None and not callable(getattr(adaptive_authorizer, "authorize", None)):
+        raise ValueError("Adaptive execution requires a host action authorizer.")
+    adaptive_service_map = adaptive_services or (
+        {adaptive_service.context_id: adaptive_service} if adaptive_service is not None else {}
+    )
+    if adaptive_service is not None and (
+        adaptive_service.context_id not in adaptive_service_map
+        or any(scope != svc.context_id for scope, svc in adaptive_service_map.items())
+    ):
+        raise ValueError("Every adaptive worker must have a trusted context binding.")
+    if adaptive_service is not None and adaptive_scheduler is None:
+        from smart_spatial_system.adaptive.scheduler import Scheduler
+
+        store = getattr(adaptive_service, "store", None)
+        path = getattr(store, "path", getattr(adaptive_service, "_store_path", ":memory:"))
+        adaptive_scheduler = Scheduler(
+            ":memory:" if path == ":memory:" else str(path) + ".queue.sqlite"
+        )
+    for candidate in adaptive_service_map.values():
+        candidate.action_authorizer = adaptive_authorizer
+        candidate.require_action_authorizer = True
+        candidate.scheduler = adaptive_scheduler
 
     @asynccontextmanager
     async def lifespan(app):
         dispatcher = None
-        if adaptive_service is not None and callable(getattr(adaptive_service, "process_next", None)):
+        if (adaptive_service is not None and run_adaptive_dispatcher
+                and callable(getattr(adaptive_service, "process_next", None))):
             from smart_spatial_system.adaptive.dispatcher import AdaptiveDispatcher
 
-            dispatcher = AdaptiveDispatcher(adaptive_service)
+            dispatcher = AdaptiveDispatcher(
+                adaptive_service, scheduler=adaptive_scheduler, services=adaptive_services
+            )
             app.state.adaptive_dispatcher = dispatcher
             dispatcher.start()
         try:
@@ -195,6 +225,11 @@ def create_app(
 
     app.state.service = service or OrchestratorService(
         service_config or OrchestratorServiceConfig()
+    )
+    app.state.adaptive_scheduler = adaptive_scheduler
+    app.state.legacy_admission_context = (
+        legacy_admission_context
+        or (adaptive_service.context_id if adaptive_service is not None else None)
     )
     app.state.api_key = final_api_config.api_key
     if auth_dependency is None:
@@ -225,6 +260,9 @@ def create_app(
         from api.routers.analysis_runs import router as analysis_runs_router
 
         app.state.adaptive_service = adaptive_service
+        app.state.adaptive_authorizer = adaptive_authorizer
+        app.state.adaptive_scheduler = adaptive_scheduler
+        app.state.adaptive_dispatcher_external = not run_adaptive_dispatcher
         app.include_router(
             analysis_runs_router,
             dependencies=[*protected, Depends(adaptive_access_dependency)],

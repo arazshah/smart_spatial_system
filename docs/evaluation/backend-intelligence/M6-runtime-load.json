@@ -1,0 +1,33 @@
+{
+  "completed_runs": 100,
+  "contexts": 20,
+  "elapsed_ms": 322.60611899982905,
+  "gis_workload": {
+    "contexts": 20,
+    "elapsed_ms": 186906.70743900046,
+    "features_per_context": 3000,
+    "max_rss_kib": 270088,
+    "mean_context_ms": 177786.52805074997,
+    "nearest_sources": 60000,
+    "output_items": 3069120,
+    "p95_context_ms": 186846.84207600003,
+    "probe": "concurrent_large_gis_plugin_workload",
+    "raster_cells_processed": 2949120,
+    "raster_dimensions": [
+      384,
+      384
+    ],
+    "schema_version": 1,
+    "scope_limit": "local plugin-level GIS workload; not a hosted API/worker end-to-end capacity claim",
+    "spatial_join_sources": 60000,
+    "target_points": 400,
+    "target_polygons": 400
+  },
+  "isolation_checks": 20,
+  "max_rss_kib": 249400,
+  "mean_run_transition_ms": 44.61230260994853,
+  "p95_run_transition_ms": 58.24386499989487,
+  "probe": "sqlite_context_run_persistence",
+  "runs_per_context": 5,
+  "schema_version": 1
+}

@@ -20,7 +20,12 @@ async def classify_operation(request: Request) -> None:
     if root and path.startswith(root + "/"):
         path = path[len(root):]
     if path == "/analysis-runs" or path.startswith("/analysis-runs/"):
-        if method == "GET":
+        if method == "GET" and (
+            any(path.endswith(suffix) for suffix in ("/events", "/result"))
+            or "/artifacts/" in path
+        ):
+            operation = "analysis-runs.export"
+        elif method == "GET":
             operation = "analysis-runs.read"
         elif path.endswith("/cancellation"):
             operation = "analysis-runs.cancel"

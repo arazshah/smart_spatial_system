@@ -14,7 +14,7 @@ FROM python:3.11-slim AS base
 # these cover weasyprint's PDF rendering (pdf_renderer plugin) and a few
 # transitive geospatial wheel requirements.
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libgdal-dev \
+    git \
     libpango-1.0-0 \
     libpangocairo-1.0-0 \
     libharfbuzz-subset0 \
@@ -24,7 +24,7 @@ WORKDIR /app
 
 # Install dependencies first so this layer is cached across code-only changes.
 COPY requirements.lock ./
-RUN pip install --no-cache-dir -r requirements.lock
+RUN pip install --no-cache-dir --retries 10 --timeout 180 -r requirements.lock
 
 COPY . .
 

@@ -23,6 +23,15 @@ ALLOWED_OPS = frozenset(
         "summarize_vector",
         "display_vector",
         "build_report",
+        "network_distance",
+        "travel_time",
+        "shortest_path",
+        "service_area",
+        "calculate_scientific_index",
+        "raster_stats",
+        "calculate_raster_statistics",
+        "ndvi",
+        "ndmi",
     }
 )
 DISTANCE_OPS = frozenset(
@@ -58,6 +67,14 @@ def evaluate_inputs(node, kwargs: dict, goal: dict) -> dict:
     op = node.metadata.get("logical_op")
     if op not in ALLOWED_OPS:
         return _result("rejected", ["unsupported_operation"])
+    if op in {"network_distance", "travel_time", "shortest_path", "service_area"}:
+        from .domain_adapters.network import validate_network_inputs
+
+        return validate_network_inputs(node, kwargs, goal)
+    if op in {"calculate_scientific_index", "raster_stats", "calculate_raster_statistics", "ndvi", "ndmi"}:
+        from .domain_adapters.raster import validate_raster_inputs
+
+        return validate_raster_inputs(node, kwargs, goal)
     if op in DISTANCE_OPS:
         measurement = goal.get("measurement") or {}
         method = measurement.get("method") or measurement.get("kind")
@@ -109,6 +126,18 @@ def evaluate_inputs(node, kwargs: dict, goal: dict) -> dict:
 
 
 def evaluate_output(node, kwargs: dict, output: Any, goal: dict) -> dict:
+    if node.metadata.get("logical_op") in {
+        "network_distance", "travel_time", "shortest_path", "service_area"
+    }:
+        from .domain_adapters.network import validate_network_result
+
+        return validate_network_result(node, kwargs, output, goal)
+    if node.metadata.get("logical_op") in {
+        "calculate_scientific_index", "raster_stats", "calculate_raster_statistics", "ndvi", "ndmi"
+    }:
+        from .domain_adapters.raster import validate_raster_result
+
+        return validate_raster_result(node, kwargs, output, goal)
     value = json_value(output)
     if isinstance(value, dict) and isinstance(value.get("features"), list) and "type" not in value:
         value = {"type": "FeatureCollection", **value}
@@ -272,6 +301,20 @@ def goal_coverage(goal: dict, spec, outputs: dict) -> dict:
                     status = "satisfied"
             elif kind in {"report", "table", "json"} and isinstance(value, dict):
                 if all(field in value for field in fields):
+                    status = "satisfied"
+            elif kind == "raster" and isinstance(value, dict):
+                metadata = value.get("metadata") or {}
+                data = value.get("data", value.get("array"))
+                method = constraints.get("method")
+                if (
+                    data is not None
+                    and metadata.get("transform")
+                    and metadata.get("crs")
+                    and metadata.get("nodata") is not None
+                    and metadata.get("method_id")
+                    and (method is None or metadata.get("method_id") == method)
+                    and all(field in metadata for field in fields)
+                ):
                     status = "satisfied"
         coverage[requirement["requirement_id"]] = status
     return coverage

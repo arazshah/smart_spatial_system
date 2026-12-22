@@ -31,6 +31,7 @@ class BandProvenance(BaseModel):
     current_resolution: float | None = Field(default=None, gt=0)
     grid_id: str | None = None
     source: str | None = None
+    units: str | None = None
 
 
     @field_serializer('nodata', when_used='json')

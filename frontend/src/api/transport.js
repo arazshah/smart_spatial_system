@@ -64,7 +64,7 @@ function artifactPath(value) {
   } else if (config.baseUrl.startsWith('/') && config.baseUrl && path.startsWith(`${config.baseUrl}/`)) {
     path = path.slice(config.baseUrl.length);
   }
-  if (!/^\/(requests\/[^/]+\/(outputs\/files|documents)\/[^/]+|uploads\/[^/]+\/file)$/.test(path)) throw new Error('Invalid artifact path.');
+  if (!/^\/(requests\/[^/]+\/(outputs\/files|documents)\/[^/]+|uploads\/[^/]+\/file|analysis-runs\/[^/]+\/artifacts\/[^/]+)$/.test(path)) throw new Error('Invalid artifact path.');
   for (const part of path.split('/').slice(1)) {
     const decoded = decodeURIComponent(part);
     if (decoded === '.' || decoded === '..' || /[\\/?#]/.test(decoded) || [...decoded].some(char => char.charCodeAt(0) < 32)) throw new Error('Invalid artifact path.');

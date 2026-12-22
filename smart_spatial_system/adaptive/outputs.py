@@ -60,6 +60,13 @@ def compose_result(run, outputs, manifests, observations):
             public["reports"].append(
                 {"name": node_id, "data": value, "artifact_id": artifact["id"]}
             )
+        elif artifact["type"] == "raster_layer":
+            public["rasters"].append({
+                "name": node_id,
+                "metadata": (value.get("metadata") or {}) if isinstance(value, dict) else {},
+                "artifact_id": artifact["id"],
+                "download_url": artifact["download_url"],
+            })
         elif artifact["type"] == "table":
             public["tables"].append({"name": node_id, "data": value, "artifact_id": artifact["id"]})
         if node_id not in public:
@@ -140,7 +147,8 @@ def load_artifact(service, run_id, artifact_id):
     node_id = artifact["source_node"]
     current = service.get(run_id)
     manifest = current["accepted"][node_id]["artifact"]
-    value = service.artifacts.get(manifest)
+    raw_service = getattr(service, "_service", service)
+    value = raw_service.artifacts.get(manifest)
     is_vector = isinstance(value, dict) and value.get("type") == "FeatureCollection"
     return (
         value,

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import dataclasses
 import fcntl
+import functools
 import inspect
 import json
 import os
@@ -43,6 +44,7 @@ from .execution import (
 from .goals import resolve_intent
 from .intent import interpret_request
 from .store import ConflictError
+from .workers import ResourceLimits, WorkerSupervisor
 
 TERMINAL_STATES = frozenset({"succeeded", "partially_succeeded", "failed", "blocked", "cancelled"})
 _SEMANTIC_PARAMS = frozenset(
@@ -157,18 +159,25 @@ class AdaptiveRunService:
         decision_provider=None,
         planning_provider=None,
         data_context=None,
+        telemetry=None,
+        budget_ledger=None,
+        artifact_store=None,
+        scheduler=None,
     ):
         if not context_id or store.context_id != context_id:
             raise ValueError("Trusted context must match store")
         self.store = store
         self.context_id = context_id
+        self._store_path = Path(getattr(store, "path", Path(artifact_root) / "adaptive-state"))
         self.policy = policy or RunPolicy()
         self.port = StepExecutionPort(registry)
-        self.artifacts = PrivateArtifactStore(
-            artifact_root,
-            context_id=store.context_id,
+        self.worker_supervisor = WorkerSupervisor(max_workers=1)
+        self.artifacts = artifact_store or PrivateArtifactStore(
+            artifact_root, context_id=store.context_id,
             max_storage_bytes=self.policy.max_artifact_storage_bytes,
         )
+        if getattr(self.artifacts, "context_id", None) != store.context_id:
+            raise ValueError("artifact store scope must match run store")
         from .context import DataContextService
 
         self.data_context = data_context or DataContextService()
@@ -177,13 +186,25 @@ class AdaptiveRunService:
             raise ValueError("dataset registry scope must match run context")
         self.decision_provider = decision_provider
         self.planning_provider = planning_provider
+        if telemetry is None:
+            from .telemetry import SafeTelemetry
+
+            telemetry = SafeTelemetry()
+        self.telemetry = telemetry
+        self.telemetry_failures = 0
+        if budget_ledger is None:
+            from .budgets import BudgetLedger
+
+            budget_ledger = BudgetLedger(str(self._store_path) + ".budgets.sqlite")
+        self.budget_ledger = budget_ledger
+        self.scheduler = scheduler
         from .conversation_store import ScopedConversationStore
 
         self.conversation_memory = ScopedConversationStore(
-            str(store.path) + ".conversation-memory.sqlite"
+            str(self._store_path) + ".conversation-memory.sqlite"
         )
         self._owner = "adaptive:" + context_id
-        self._lock_path = Path(str(store.path) + ".adaptive-runner.lock")
+        self._lock_path = Path(str(self._store_path) + ".adaptive-runner.lock")
 
     def save_preferences(self, conversation_id, preferences, *, opt_out=False):
         self.conversation_memory.save(
@@ -195,6 +216,58 @@ class AdaptiveRunService:
 
     def delete_preferences(self, conversation_id):
         return self.conversation_memory.delete(self.context_id, conversation_id)
+
+    def collect_garbage(self, *, older_than_seconds=30 * 86400, now=None):
+        """Reconcile live refs and GC under the run lock shared with writers."""
+        from contextlib import nullcontext
+
+        from .retention import collect_garbage
+
+        with self._runner_lock() as acquired:
+            if not acquired:
+                raise ConflictError("An invocation is active")
+
+            def live_references():
+                refs = set()
+                clock = time.time() if now is None else now
+                retention_cutoff = clock - older_than_seconds
+                for run in self.store.list_runs():
+                    terminal = run.get("state") in TERMINAL_STATES
+                    expired = (terminal and not run.get("pinned")
+                               and run.get("submitted_at", clock) < retention_cutoff)
+                    if expired:
+                        continue
+                    initial = run.get("payload", {}).get("inputs")
+                    if isinstance(initial, dict) and initial.get("sha256"):
+                        refs.add(initial["sha256"])
+                    for accepted in (run.get("accepted") or {}).values():
+                        manifest = accepted.get("artifact")
+                        if isinstance(manifest, dict) and manifest.get("sha256"):
+                            refs.add(manifest["sha256"])
+                    for attempt in self.store.records(run["run_id"], "attempts"):
+                        manifest = attempt.get("artifact")
+                        if isinstance(manifest, dict) and manifest.get("sha256"):
+                            refs.add(manifest["sha256"])
+                return refs
+
+            return collect_garbage(
+                self.artifacts,
+                live_refs=live_references,
+                reference_lock=nullcontext(),
+                older_than_seconds=older_than_seconds,
+                now=now,
+            )
+
+    def pin_run(self, run_id, pinned=True):
+        if not isinstance(pinned, bool):
+            raise ValueError("pinned must be boolean")
+        with self._runner_lock() as acquired:
+            if not acquired:
+                raise ConflictError("An invocation is active")
+            run = self.get(run_id)
+            return self.store.transition(
+                run_id, run["revision"], run["state"], epoch=run["epoch"], pinned=pinned
+            )
 
     @contextmanager
     def _runner_lock(self):
@@ -209,10 +282,27 @@ class AdaptiveRunService:
             finally:
                 fcntl.flock(stream, fcntl.LOCK_UN)
 
-    def submit(self, query, inputs, goal=None, query_spec=None, idempotency_key=None, conversation_id=None):
+    def submit(self, query, inputs, goal=None, query_spec=None, idempotency_key=None,
+               conversation_id=None, principal_id=None):
+        with self._runner_lock() as acquired:
+            if not acquired:
+                raise ConflictError("An invocation is active")
+            return self._submit_under_runner_lock(
+                query, inputs, goal, query_spec, idempotency_key, conversation_id, principal_id
+            )
+
+    def _submit_under_runner_lock(self, query, inputs, goal, query_spec, idempotency_key,
+                                  conversation_id, principal_id):
         supplied_spec = query_spec is not None
         if not isinstance(query, str) or not query.strip() or not isinstance(inputs, dict):
             raise ValueError("A query and named vector inputs are required")
+        resource_refs = self._input_resource_refs(inputs)
+        authorizer = getattr(self, "action_authorizer", None)
+        if authorizer is not None and any(
+            not authorizer.authorize(principal_id, self.context_id, "execute", ref).allowed
+            for ref in resource_refs
+        ):
+            raise PermissionError("source resource access denied")
         if self.data_context is not None:
             inputs = self.data_context.prepare(inputs)
         for name, value in inputs.items():
@@ -300,8 +390,25 @@ class AdaptiveRunService:
             "query_spec": spec,
             "policy": _plain(self.policy),
             "conversation_id": conversation_id,
+            "principal_id": principal_id,
+            "authorized_resources": resource_refs,
         }
-        run = self.store.create_run(payload, idempotency_key=idempotency_key)
+        existing = getattr(self.store, "find_idempotent", lambda *_: None)(payload, idempotency_key)
+        if existing is not None:
+            return existing
+        candidate_id = str(uuid.uuid4())
+        if self.scheduler is not None:
+            self.scheduler.enqueue(self.context_id, candidate_id)
+        try:
+            run = self.store.create_run(
+                payload, idempotency_key=idempotency_key, run_id=candidate_id
+            )
+        except Exception:
+            if self.scheduler is not None:
+                self.scheduler.discard_unstarted(self.context_id, candidate_id)
+            raise
+        if self.scheduler is not None and run["run_id"] != candidate_id:
+            self.scheduler.discard_unstarted(self.context_id, candidate_id)
         return run
 
     def get(self, run_id):
@@ -360,6 +467,7 @@ class AdaptiveRunService:
                 ("goals", str(goal["revision"]), goal),
                 ("plans", str(plan_revision), {"plan_revision": plan_revision,
                     "query_spec": data, "hash": fingerprint(data)}),
+                self._manifest_record(run["payload"], plan, plan_revision),
                 ("acceptance", str(goal["revision"]), {"goal_revision": goal["revision"],
                     "plan_revision": plan_revision, "requirements": [
                         {"requirement_id": item["requirement_id"],
@@ -378,9 +486,60 @@ class AdaptiveRunService:
             )
 
     def _transition(self, run, state, **updates):
-        return self.store.transition(
+        changed = self.store.transition(
             run["run_id"], run["revision"], state, epoch=run["epoch"], **updates
         )
+        try:
+            self.telemetry.record_transition({
+                "run_id": run["run_id"],
+                "goal_id": run.get("goal", {}).get("goal_id"),
+                "stage": state,
+                "status": state,
+            })
+        except Exception:
+            # Telemetry outage must not change the durable control decision.
+            self.telemetry_failures += 1
+        return changed
+
+    def _execute_isolated(self, node, inputs, state, attempt_id, *, run_id=None, runtime_version=None):
+        from .execution import StepOutcome
+        from .runtime_ports import RuntimeBridge
+
+        limits = ResourceLimits(
+            timeout_seconds=min(self.policy.worker_timeout_seconds, self.policy.deadline_seconds),
+            memory_bytes=self.policy.worker_memory_bytes,
+            cpu_seconds=self.policy.worker_cpu_seconds,
+        )
+        override = self.port.__dict__.get("execute")
+        if override is not None:
+            target = functools.partial(override, node, initial_inputs=inputs, state=state)
+        else:
+            target = functools.partial(
+                self.port.execute_resolved, node, inputs, state,
+                self.port.resolver(node.capability_name),
+            )
+        version = runtime_version or fingerprint(node)
+        trusted_run_id = run_id or f"{self.context_id}:dataset"
+
+        def execute_request(request):
+            if request.run_id != trusted_run_id or request.step_id != node.id:
+                raise ValueError("runtime request identity mismatch")
+            handle = self.worker_supervisor.start(target, attempt_id=request.attempt_id, limits=limits)
+            return self.worker_supervisor.result(handle)
+
+        bridge = RuntimeBridge(execute_request, runtime_version=version)
+        request = bridge.request(
+            run_id=trusted_run_id, attempt_id=attempt_id, step_id=node.id, runtime_version=version
+        )
+        try:
+            return bridge.execute_once(request)
+        except TimeoutError:
+            return StepOutcome(False, None, [], "worker timed out",
+                               {"retryable": True, "code": "timeout"})
+        except RuntimeError as exc:
+            return StepOutcome(False, None, [], "worker failed",
+                               {"retryable": False, "code": "worker_failed",
+                                "issue_class": type(exc).__name__})
 
     def _compile(self, query_spec):
         spec = _spec(query_spec)
@@ -402,6 +561,40 @@ class AdaptiveRunService:
             self.port.resolver(node.capability_name)
         return spec, plan
 
+    def _provider_projection(self, payload):
+        from .authorization import project_provider_data
+
+        policy = dict(self.policy.provider_data_policy)
+        return project_provider_data(payload, policy)
+
+    @staticmethod
+    def _input_resource_refs(inputs):
+        refs = []
+        for value in inputs.values():
+            if isinstance(value, dict):
+                for key in ("source_ref", "upload_ref", "dataset_ref"):
+                    ref = value.get(key)
+                    if isinstance(ref, str) and ref:
+                        refs.append(ref)
+        return sorted(set(refs))
+
+    def _manifest_record(self, payload, plan, revision):
+        from .reproducibility import create_manifest
+
+        versions = self._runtime_versions(plan)
+        for label, provider in (("planning_provider", self.planning_provider),
+                                ("decision_provider", self.decision_provider)):
+            if provider is not None:
+                versions[label] = str(getattr(provider, "model", type(provider).__name__))
+        manifest = create_manifest(
+            versions,
+            seed=payload.get("seed"),
+            environment={"python": f"{os.sys.version_info.major}.{os.sys.version_info.minor}"},
+            data_hashes=[payload["inputs"]["sha256"]],
+            config={"policy": payload.get("policy", {})},
+        )
+        return ("manifests", str(revision), manifest)
+
     def _plan(self, run):
         payload = run["payload"]
         if payload["goal"].get("interpretation_ambiguities"):
@@ -411,6 +604,8 @@ class AdaptiveRunService:
         candidate = payload.get("query_spec")
         if candidate is None and self.planning_provider is not None:
             try:
+                if not self._run_authorized(run, "provider"):
+                    return self._transition(run, "blocked", reason="provider_authorization_revoked")
                 layers = self.artifacts.get(payload["inputs"])
                 context = {
                     "available_inputs": sorted(layers),
@@ -419,8 +614,15 @@ class AdaptiveRunService:
                     "allowed_capabilities": sorted(ALLOWED_OPS),
                 }
                 goal = self._goal_contract(payload["goal"])
-                run = self._reserve_model(run, {"goal": payload["goal"], "context": context})
-                candidate = self.planning_provider.propose(goal, context, None)
+                run = self._reserve_model(
+                    run, {"goal": payload["goal"], "context": context}, self.planning_provider
+                )
+                try:
+                    candidate = self.planning_provider.propose(
+                        goal, self._provider_projection(context), None
+                    )
+                finally:
+                    self._settle_model(run, self.planning_provider)
                 if candidate is not None:
                     # Preserve compatibility for explicit legacy goals. Text-derived
                     # contracts take the strict independent binding path.
@@ -440,7 +642,8 @@ class AdaptiveRunService:
                     data = query_spec_to_dict(spec)
                     return self.store.commit_step(
                         run["run_id"], run["revision"], "running", epoch=run["epoch"],
-                        records=[("plans", "1", {"plan_revision": 1, "query_spec": data, "hash": fingerprint(data)})],
+                        records=[("plans", "1", {"plan_revision": 1, "query_spec": data, "hash": fingerprint(data)}),
+                                 self._manifest_record(payload, plan, 1)],
                         query_spec=data, plan_revision=1, accepted={}, invocations=0,
                         patch_count=0, retry_counts={}, active_attempt=None,
                         plan_hashes=[fingerprint(data)], runtime_versions=self._runtime_versions(plan),
@@ -483,7 +686,8 @@ class AdaptiveRunService:
             "running",
             epoch=run["epoch"],
             records=[
-                ("plans", "1", {"plan_revision": 1, "query_spec": data, "hash": fingerprint(data)})
+                ("plans", "1", {"plan_revision": 1, "query_spec": data, "hash": fingerprint(data)}),
+                self._manifest_record(payload, plan, 1),
             ],
             query_spec=data,
             plan_revision=1,
@@ -503,6 +707,8 @@ class AdaptiveRunService:
             run = self.get(run_id)
             if not acquired or run["state"] in TERMINAL_STATES:
                 return run
+            if not self._run_authorized(run, "execute"):
+                return self._transition(run, "blocked", reason="authorization_revoked")
             if run["state"] == "waiting_for_input":
                 if (
                     time.time() - run.get("submitted_at", time.time())
@@ -543,6 +749,18 @@ class AdaptiveRunService:
                 return run
             return self._step(run)
 
+    def _run_authorized(self, run, action):
+        authorizer = getattr(self, "action_authorizer", None)
+        if authorizer is None:
+            return not getattr(self, "require_action_authorizer", False)
+        principal = run.get("payload", {}).get("principal_id")
+        if not authorizer.authorize(principal, self.context_id, action).allowed:
+            return False
+        return all(
+            authorizer.authorize(principal, self.context_id, action, resource).allowed
+            for resource in run.get("payload", {}).get("authorized_resources", ())
+        )
+
     def _execute_dataset_filter_batches(self, node, inputs, state, dataset_name, ref, registry,
                                         goal, first_batch, deadline_at):
         output_features = []
@@ -567,7 +785,7 @@ class AdaptiveRunService:
             input_assessment = evaluate_inputs(node, kwargs, goal)
             if input_assessment["status"] != "passed":
                 return (StepOutcome(False, None, [], "batch input rejected"), input_assessment)
-            outcome = self.port.execute(node, initial_inputs=batch_inputs, state=state)
+            outcome = self._execute_isolated(node, batch_inputs, state, str(uuid.uuid4()))
             if not outcome.success:
                 return (outcome, {"status": "rejected", "reason_codes": ["capability_execution_failed"],
                                   "metrics": {"batch_count": batch_count}})
@@ -604,7 +822,7 @@ class AdaptiveRunService:
         operation = next((item for item in spec.operations if item.output == logical_output), None)
         if operation is None or operation.op not in {
             "spatial_nearest", "distance", "direct_distance", "geodesic_distance",
-            "network_distance", "travel_time",
+            "network_distance", "travel_time", "shortest_path", "service_area",
         }:
             return None
         goal = self._current_goal(run)
@@ -629,6 +847,8 @@ class AdaptiveRunService:
             "geodesic_distance": {"geodesic_distance"},
             "network_distance": {"network_distance"},
             "travel_time": {"travel_time"},
+            "shortest_path": {"network_distance", "travel_time"},
+            "service_area": {"network_distance", "travel_time"},
         }
         if requested not in compatible_methods.get(operation.op, set()):
             return {"status": "infeasible", "reason_codes": ["method_operation_mismatch"], "metrics": {}}
@@ -643,7 +863,34 @@ class AdaptiveRunService:
             return {"status": "unknown", "reason_codes": ["method_executor_unavailable"],
                     "metrics": {"method_id": contract.id}}
         if contract.crs_kind == "network":
-            return {"status": "unknown", "reason_codes": ["network_topology_not_assessed"], "metrics": {}}
+            registry = getattr(self.data_context, "dataset_registry", None)
+            if registry is None:
+                return {"status": "unknown", "reason_codes": ["network_profile_unavailable"], "metrics": {}}
+            network_name = operation.inputs.get("network")
+            if isinstance(network_name, str) and network_name.startswith("$inputs."):
+                network_name = network_name.removeprefix("$inputs.")
+            network_ref = inputs.get(network_name)
+            if isinstance(network_ref, dict) and set(network_ref) == {"dataset_ref"}:
+                network_ref = network_ref["dataset_ref"]
+            try:
+                network_ref = registry.resolve_dataset(network_ref)
+                metadata = registry.metadata(network_ref)
+            except (ValueError, LookupError, OSError):
+                return {"status": "unknown", "reason_codes": ["network_profile_unavailable"], "metrics": {}}
+            network_contract = metadata.get("network") or {}
+            if not network_contract.get("graph_version"):
+                return {"status": "unknown", "reason_codes": ["graph_version_missing"], "metrics": {}}
+            if network_contract.get("coverage") != "complete":
+                return {"status": "unknown", "reason_codes": ["network_coverage_incomplete"], "metrics": {}}
+            if network_contract.get("directed") is not False:
+                return {"status": "unknown", "reason_codes": ["network_direction_unsupported"], "metrics": {}}
+            expected_unit = {"network_distance": {"m", "meter", "meters"},
+                             "travel_time": {"s", "sec", "seconds"}}[requested]
+            if network_contract.get("cost_unit") not in expected_unit:
+                return {"status": "unknown", "reason_codes": ["network_cost_unit_mismatch"], "metrics": {}}
+            return {"status": "passed", "reason_codes": [], "metrics": {
+                "method_id": contract.id, "graph_version": network_contract["graph_version"],
+                "cost_unit": network_contract["cost_unit"]}}
         registry = getattr(self.data_context, "dataset_registry", None)
         if registry is None:
             return {"status": "unknown", "reason_codes": ["method_profile_unavailable"], "metrics": {}}
@@ -914,6 +1161,8 @@ class AdaptiveRunService:
         if dataset_inputs and any(kwargs.get(key) is not None for key in ("sort_by", "limit", "offset")):
             return self._transition(run, "blocked", reason="dataset_filter_requires_global_ordering")
         attempt_id = str(uuid.uuid4())
+        if not self._run_authorized(run, "execute"):
+            return self._transition(run, "blocked", reason="authorization_revoked")
         run = self._transition(
             run, "running", active_attempt=attempt_id, invocations=run.get("invocations", 0) + 1
         )
@@ -926,13 +1175,20 @@ class AdaptiveRunService:
                     run.get("submitted_at", run.get("created_at", time.time())) +
                     self.policy.deadline_seconds)
             else:
-                outcome = self.port.execute(node, initial_inputs=inputs, state=state)
+                outcome = self._execute_isolated(
+                    node, inputs, state, attempt_id, run_id=run["run_id"],
+                    runtime_version=run.get("runtime_versions", {}).get(node.id),
+                )
             if outcome.success and not dataset_inputs:
                 assessment = evaluate_output(node, kwargs, outcome.output, self._current_goal(run))
             elif not outcome.success:
+                structured = outcome.structured_error if outcome else None
+                reason = ("network_no_path" if isinstance(structured, dict)
+                          and structured.get("code") == "network.no_path"
+                          else "capability_execution_failed")
                 assessment = {
                     "status": "rejected",
-                    "reason_codes": ["capability_execution_failed"],
+                    "reason_codes": [reason],
                     "metrics": {},
                 }
             manifest = self.artifacts.put(outcome.output) if outcome.success else None
@@ -946,6 +1202,16 @@ class AdaptiveRunService:
             manifest = None
         if isinstance(assessment, dict):
             assessment["uncertainty"] = self._run_uncertainty(inputs)
+            safe_metrics = {
+                key: value for key, value in (assessment.get("metrics") or {}).items()
+                if key in {"feature_count", "matched_count", "duration_seconds", "cost_usd"}
+                and isinstance(value, (int, float))
+            }
+            safe_metrics["step_duration_seconds"] = time.monotonic() - started
+            try:
+                self.telemetry.record_assessment(safe_metrics)
+            except Exception:
+                self.telemetry_failures += 1
         current = self.get(run["run_id"])
         observation = {
             "observation_id": attempt_id,
@@ -968,6 +1234,18 @@ class AdaptiveRunService:
             ("observations", attempt_id, observation),
             ("assessments", attempt_id, assessment),
         ]
+        try:
+            self.telemetry.record_transition({
+                "run_id": run["run_id"],
+                "goal_id": self._current_goal(run).get("goal_id"),
+                "plan_id": str(run["plan_revision"]),
+                "attempt_id": attempt_id,
+                "stage": "attempt",
+                "status": assessment["status"],
+                "issue_class": (assessment.get("reason_codes") or [None])[0],
+            })
+        except Exception:
+            self.telemetry_failures += 1
         if current["epoch"] != run["epoch"]:
             raise ConflictError("Run fencing epoch changed during invocation")
         if current["state"] == "cancel_requested":
@@ -1195,6 +1473,8 @@ class AdaptiveRunService:
                         "parent": run.get("plan_revision"),
                     },
                 )
+                ,
+                self._manifest_record(run["payload"], plan, revision),
             ],
             query_spec=data,
             plan_revision=revision,
@@ -1207,6 +1487,12 @@ class AdaptiveRunService:
         )
 
     def clarify(self, run_id, question_id, expected_revision, answer):
+        with self._runner_lock() as acquired:
+            if not acquired:
+                raise ConflictError("An invocation is active")
+            return self._clarify(run_id, question_id, expected_revision, answer)
+
+    def _clarify(self, run_id, question_id, expected_revision, answer):
         run = self.get(run_id)
         if run["revision"] != expected_revision or run["state"] != "waiting_for_input":
             raise ConflictError("Stale clarification")
@@ -1276,7 +1562,8 @@ class AdaptiveRunService:
                            "value": answer["value"], "goal_revision": goal["revision"]}),
                          ("plans", str(revision), {"plan_revision": revision,
                           "query_spec": data, "hash": fingerprint(data),
-                          "parent": run.get("plan_revision")})],
+                          "parent": run.get("plan_revision")}),
+                         self._manifest_record(run["payload"], plan, revision)],
                 goal=goal, query_spec=data, plan_revision=revision, accepted={},
                 runtime_versions=self._runtime_versions(plan),
                 plan_hashes=[*run.get("plan_hashes", []), fingerprint(data)],
@@ -1331,7 +1618,7 @@ class AdaptiveRunService:
             )
             expected_revision = run["revision"]
         if run.get("query_spec") is not None:
-            return self.apply_patch(run_id, answer["query_spec"], expected_revision)
+            return self._apply_patch(run_id, answer["query_spec"], expected_revision)
         payload = dict(run["payload"])
         # Original payload remains immutable. Plan supplied through clarification
         # becomes a separate revision, not an edit to the stored request.
@@ -1346,6 +1633,7 @@ class AdaptiveRunService:
             records=[
                 ("clarifications", question_id, {"query_spec": data}),
                 ("plans", "1", {"plan_revision": 1, "query_spec": data, "hash": fingerprint(data)}),
+                self._manifest_record(payload, plan, 1),
             ],
             query_spec=data,
             plan_revision=1,
@@ -1377,16 +1665,74 @@ class AdaptiveRunService:
         if len(canonical(value)) > 2 * 1024 * 1024:
             raise ValueError("Payload budget exceeded")
 
-    def _reserve_model(self, run, value):
+    def _provider_price(self, provider):
+        model = getattr(provider, "model", None) or type(provider).__name__
+        return self.policy.provider_pricing.get(model) or self.policy.provider_pricing.get("*")
+
+    def _model_reservation_amount(self, value, provider):
+        price = self._provider_price(provider)
+        if price is None:
+            return 0.0
+        input_bytes = len(canonical(value))
+        input_rate = price["input_usd_per_million"]
+        output_rate = price["output_usd_per_million"]
+        # Prompt bytes are a conservative input token upper bound. Output is bounded
+        # by the provider adapters and reserved at their configured token ceiling.
+        output_limit = getattr(provider, "max_output_tokens", 4096)
+        return (input_bytes * input_rate + output_limit * output_rate) / 1_000_000
+
+    def _reserve_model(self, run, value, provider=None):
         if run.get("model_calls", 0) >= self.policy.max_model_calls:
             raise ValueError("model_call_budget_exhausted")
         if len(canonical(value)) > self.policy.max_provider_input_bytes:
             raise ValueError("provider_input_budget_exhausted")
-        if self.policy.max_provider_cost is not None:
-            # No pricing estimator is currently certified. Never pretend that
-            # an unknown monetary reservation satisfies a monetary cap.
+        price = self._provider_price(provider) if provider is not None else None
+        if self.policy.max_provider_cost is not None and price is None:
             raise ValueError("provider_cost_unverifiable")
+        reservation_id = f"model:{run['run_id']}:{run.get('model_calls', 0) + 1}"
+        if self.budget_ledger is not None:
+            amount = self._model_reservation_amount(value, provider) if price is not None else 0.0
+            self.budget_ledger.reserve(
+                f"{self.context_id}:{run['run_id']}",
+                reservation_id,
+                amount,
+                max_invocations=self.policy.max_model_calls,
+                max_cost=(self.policy.max_provider_cost if self.policy.max_provider_cost is not None
+                          else 1e100),
+                price_version=price.get("price_version") if price is not None else None,
+            )
         return self._transition(run, run["state"], model_calls=run.get("model_calls", 0) + 1)
+
+    def _settle_model(self, run, provider, result=None):
+        if self.budget_ledger is None:
+            return
+        reservation_id = f"model:{run['run_id']}:{run.get('model_calls', 0)}"
+        price = self._provider_price(provider) if provider is not None else None
+        raw_usage = getattr(result, "usage", None)
+        if raw_usage is None:
+            raw_usage = getattr(provider, "last_usage", None)
+        raw_usage = raw_usage if isinstance(raw_usage, dict) else {}
+        input_tokens = raw_usage.get("input_tokens", raw_usage.get("prompt_tokens"))
+        output_tokens = raw_usage.get("output_tokens", raw_usage.get("completion_tokens"))
+        if type(input_tokens) is not int or input_tokens < 0:
+            input_tokens = None
+        if type(output_tokens) is not int or output_tokens < 0:
+            output_tokens = None
+        if price is not None and input_tokens is not None and output_tokens is not None:
+            actual_cost = (
+                input_tokens * price["input_usd_per_million"]
+                + output_tokens * price["output_usd_per_million"]
+            ) / 1_000_000
+        elif price is not None:
+            # Missing usage is settled at the full reserved ceiling, never as $0.
+            actual_cost = self.budget_ledger.reserved_amount(reservation_id)
+        else:
+            actual_cost = None
+        self.budget_ledger.settle(
+            reservation_id, actual_cost, input_tokens=input_tokens,
+            output_tokens=output_tokens,
+            price_version=price.get("price_version") if price is not None else None,
+        )
 
     def _auto_repair(self, run):
         from .contracts import PlanPatch
@@ -1395,6 +1741,8 @@ class AdaptiveRunService:
         from .providers import DecisionRequest
 
         question = run.get("question") or {}
+        if self.decision_provider is not None and not self._run_authorized(run, "provider"):
+            return self._transition(run, "blocked", reason="provider_authorization_revoked")
         observation_id = question.get("question_id")
         if run.get("judged_observation") == observation_id:
             return run
@@ -1462,18 +1810,24 @@ class AdaptiveRunService:
             if run.get("payload", {}).get("conversation_id") else {},
         }
         try:
-            run = self._reserve_model(run, {"context": context, "evidence": evidence})
+            if not self._run_authorized(run, "provider"):
+                return self._transition(run, "blocked", reason="provider_authorization_revoked")
+            projected_context = self._provider_projection({**context, **evidence})
             request = DecisionRequest(
-                str(uuid.uuid4()),
-                observation_id,
-                {**context, **evidence},
+                str(uuid.uuid4()), observation_id, projected_context,
                 {
                     "PATCH_PLAN": "Request a bounded plan repair preserving all goal constraints",
                     "ASK_USER": "Obtain missing data or clarify the goal",
                     "ABSTAIN": "Evidence is insufficient to choose a repair",
                 },
             )
-            decision = self.decision_provider.evaluate(request)
+            run = self._reserve_model(run, {"context": context, "evidence": evidence},
+                                      self.decision_provider)
+            decision = None
+            try:
+                decision = self.decision_provider.evaluate(request)
+            finally:
+                self._settle_model(run, self.decision_provider, decision)
             current = self.get(run["run_id"])
             if current["state"] == "cancel_requested":
                 return self._transition(current, "cancelled", reason="cancelled_after_decision")
@@ -1501,12 +1855,21 @@ class AdaptiveRunService:
                                                   "evidence_ref": observation_id})
             if model_policy.action != "PATCH":
                 return run
+            if not self._run_authorized(run, "provider"):
+                return self._transition(run, "blocked", reason="provider_authorization_revoked")
             run = self._reserve_model(
-                run, {"context": context, "evidence": evidence, "goal": self._current_goal(run)}
+                run, {"context": context, "evidence": evidence, "goal": self._current_goal(run)},
+                self.planning_provider,
             )
-            proposal = self.planning_provider.propose(
-                self._goal_contract(self._current_goal(run)), context, evidence
-            )
+            proposal = None
+            try:
+                proposal = self.planning_provider.propose(
+                    self._goal_contract(self._current_goal(run)),
+                    self._provider_projection(context),
+                    self._provider_projection(evidence),
+                )
+            finally:
+                self._settle_model(run, self.planning_provider)
             if (
                 not isinstance(proposal, PlanPatch)
                 or proposal.base_revision != run["plan_revision"]
@@ -1617,3 +1980,62 @@ class AdaptiveRunService:
         outputs = {key: self.artifacts.get(value["artifact"]) for key, value in accepted.items()}
         manifests = {key: value["artifact"] for key, value in accepted.items()}
         return compose_result(run, outputs, manifests, self.store.records(run_id, "observations"))
+
+    def prepare_effect(self, run_id, intent):
+        run = self.get(run_id)
+        authorization = self._effect_authorization(run, intent)
+        from .effects import prepare_effect
+
+        return prepare_effect(self.store, run_id, intent, authorization)
+
+    def dispatch_effect(self, run_id, effect_id, exporter):
+        run = self.get(run_id)
+        intent = self._effect_intent(run_id, effect_id)
+        authorization = self._effect_authorization(run, intent)
+        from .effects import dispatch_private_export
+
+        return dispatch_private_export(
+            self.store, run_id, effect_id, authorization, exporter
+        )
+
+    def reconcile_effect(self, run_id, effect_id, *, resolution):
+        run = self.get(run_id)
+        intent = self._effect_intent(run_id, effect_id)
+        authorization = self._effect_authorization(run, intent)
+        from .effects import reconcile_effect
+
+        return reconcile_effect(self.store, run_id, effect_id, resolution=resolution,
+                                authorization=authorization)
+
+    def _effect_intent(self, run_id, effect_id):
+        rows = self.store.records(run_id, "effects")
+        current = next((row for row in reversed(rows) if row.get("effect_id") == effect_id), None)
+        if current is None or not isinstance(current.get("intent"), dict):
+            raise KeyError(effect_id)
+        return current["intent"]
+
+    def _effect_authorization(self, run, intent):
+        from .effects import EffectAuthorization
+
+        resource = intent.get("artifact_ref") if isinstance(intent, dict) else None
+        principal = run.get("payload", {}).get("principal_id")
+        destination = intent.get("destination_scope") if isinstance(intent, dict) else None
+        authorizer = getattr(self, "action_authorizer", None)
+        run_allowed = self._run_authorized(run, "export")
+        accepted_refs = set()
+        for value in (run.get("accepted") or {}).values():
+            manifest = value.get("artifact") if isinstance(value, dict) else None
+            if (isinstance(manifest, dict)
+                    and manifest.get("context_id") == self.context_id
+                    and isinstance(manifest.get("sha256"), str)
+                    and len(manifest["sha256"]) == 64
+                    and all(char in "0123456789abcdef" for char in manifest["sha256"])):
+                accepted_refs.add(manifest["sha256"])
+        target_in_scope = isinstance(resource, str) and resource in accepted_refs
+        target_allowed = bool(
+            authorizer and destination == self.context_id and target_in_scope
+            and authorizer.authorize(principal, self.context_id, "export", resource).allowed
+        )
+        if not run_allowed or not target_allowed:
+            raise PermissionError("effect authorization denied for run scope or artifact")
+        return EffectAuthorization(True, "granted", self.context_id, resource)

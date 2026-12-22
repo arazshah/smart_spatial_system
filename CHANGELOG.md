@@ -1,3 +1,10 @@
+## 0.10.0 — 2026-12-22 (local release; publication not performed)
+
+- Extend the opt-in adaptive backend with deterministic GIS preconditions, bounded decision and planning providers, durable budgets, worker/runtime controls, provenance and replay support.
+- Expand S3Geo's public adaptive, planning, storage and orchestration access paths; validate the Wheel outside the checkout and exercise PostGIS read-only access.
+- Add M6 evaluation, runtime, fault and local Compose evidence. E05 still awaits independent review; E07 and M6 host acceptance remain open. Auto-act stays disabled.
+- This is a local package build only; no server deployment or PyPI publication was performed.
+
 ## 0.9.0 — 2026-12-15
 
 - افزودن orchestration تطبیقی opt-in وکتوری: هدف ثابت، ارزیابی مرحله، repair محدود، coverage، checkpoint و SQLite خصوصی.

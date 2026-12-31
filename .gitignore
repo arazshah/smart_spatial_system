@@ -63,3 +63,4 @@ venv/
 /dist/
 /frontend/test-results/
 /frontend/playwright-report/
+/.playwright-cli/

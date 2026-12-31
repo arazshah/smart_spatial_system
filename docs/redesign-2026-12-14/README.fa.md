@@ -6,10 +6,12 @@
 
 | وضعیت | نتیجه |
 |---|---|
-| آماده‌سازی upstream | build و تست‌های واحد/مرورگر پاس؛ smoke بستهٔ استخراج‌شده در ادامهٔ همین run انجام می‌شود |
+| آماده‌سازی upstream | آماده؛ build، ۸۱ تست واحد، ۶ تست مرورگر و smoke بستهٔ استخراج‌شده پاس شده‌اند |
 | اتصال میزبان S3Geo | آماده نیست؛ وابستگی‌های بخش بعد باید در میزبان پیاده‌سازی و آزموده شوند |
 | انتشار عمومی artifact | انجام نشده؛ candidate محلی با manifest و checksum ثبت می‌شود |
 | استقرار staging/live | انجام نشده؛ به این مأموریت مجوز نداده شده است |
+
+شواهد این run: `npm ci` موفق؛ `npm audit fix` وابستگی‌های آسیب‌پذیر را رفع کرد و audit نهایی ۰ آسیب‌پذیری گزارش کرد؛ `npm run lint` با ۵ هشدار قدیمی در `App.jsx`, `MapStage.jsx`, `WorkbenchDrawer.jsx` و بدون error؛ `npm run build` موفق؛ `.venv/bin/python -m pytest -q` برابر با 3076 passed و 6 skipped؛ smoke آرشیو extraction‌شده با desktop/mobile، CSP و زیرمسیر `/workbench/` موفق.
 
 ## طراحی و Gateها
 

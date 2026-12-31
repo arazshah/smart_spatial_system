@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S3Geo — Adaptive spatial studio · Design preview</title>
+<link rel="stylesheet" href="../../system/tokens.css"><link rel="stylesheet" href="prototype.css"><link rel="stylesheet" href="v3.css"><link rel="icon" href="assets/icons/layers.svg">
+</head>
+<body>
+<a class="skip-link" href="#workspace">Skip to workspace</a>
+<div id="app"></div>
+<dialog id="review" aria-labelledby="review-title"><form method="dialog"><div class="dialog-head"><h2 id="review-title">Explore the design</h2><button class="icon-button" aria-label="Close review controls" value="close"><img src="assets/icons/x.svg" alt=""></button></div><p class="muted">A visual prototype with sample data. No live services are connected.</p><label>Screen<select id="review-screen"></select></label><label>State<select id="review-state"><option value="success">Success</option><option value="empty">Empty</option><option value="loading">Loading</option><option value="error">Error</option><option value="denied">Permission denied</option><option value="unknown">Capability unknown</option><option value="offline">Offline</option><option value="expired">Session expired</option></select></label><label>Profile<select id="review-profile"><option value="hosted">Hosted</option><option value="standalone">Self-hosted</option></select></label><div class="dialog-actions"><button class="button primary" value="apply">Apply view</button></div></form></dialog>
+<dialog id="project-dialog" aria-labelledby="project-dialog-title"><form method="dialog"><div class="dialog-head"><h2 id="project-dialog-title">Create a project</h2><button class="icon-button" aria-label="Close create project" formnovalidate><img src="assets/icons/x.svg" alt=""></button></div><p class="muted">Keep your data, analyses and results together.</p><label>Project name<input id="project-name" required placeholder="e.g. Urban access study" maxlength="80"></label><label>Description <span class="optional">Optional</span><textarea rows="3" placeholder="What are you exploring?"></textarea></label><p class="fine">Design preview only. Nothing is saved to a server.</p><div class="dialog-actions"><button class="button" formnovalidate>Cancel</button><button class="button primary" id="create-fixture">Create sample project</button></div></form></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="assets/map-data.js"></script>
+<script src="prototype.js"></script>
+<script src="v3.js"></script>
+</body></html>

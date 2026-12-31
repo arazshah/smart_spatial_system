@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { submitAdaptiveRun, getAdaptiveRun, getAdaptiveEvents, getAdaptiveResult, answerAdaptiveQuestion, cancelAdaptiveRun } from '../api/adaptive';
+import { submitAdaptiveRun, getAdaptiveRun, getAdaptiveEvents, getAdaptiveResult, answerAdaptiveQuestion, cancelAdaptiveRun, reviseAdaptiveGoal } from '../api/adaptive';
 
 const terminal = new Set(['succeeded','partially_succeeded','failed','blocked','cancelled']);
-const publicRun = value => value && Object.fromEntries(['run_id','state','revision','question','reason','coverage','submitted_at'].filter(key => Object.hasOwn(value,key)).map(key => [key,value[key]]));
+const publicRun = value => value && Object.fromEntries(['run_id','state','revision','question','reason','coverage','submitted_at','conversation_id'].filter(key => Object.hasOwn(value,key)).map(key => [key,value[key]]));
 const validInputs = inputs => inputs && typeof inputs === 'object' && !Array.isArray(inputs) && Object.keys(inputs).length > 0 && Object.values(inputs).every(value => value && Object.keys(value).length === 1 && typeof value.upload_ref === 'string' && /^[A-Za-z0-9_-]{1,200}$/.test(value.upload_ref));
 
 export function useAdaptiveRun(capabilities = {}) {
@@ -30,11 +30,14 @@ export function useAdaptiveRun(capabilities = {}) {
       const detail = await getAdaptiveRun(id,controller.signal);
       if (token !== epoch.current) return;
       applyRun(detail);
-      const items = await getAdaptiveEvents(id,eventCursor.current,100,controller.signal);
+      const page = await getAdaptiveEvents(id,eventCursor.current,100,controller.signal);
       if (token !== epoch.current) return;
-      if (Array.isArray(items) && items.length) {
-        eventCursor.current = items.at(-1).sequence;
-        setEvents(previous => [...previous,...items.map(item => Object.fromEntries(['sequence','state','revision'].filter(key => Object.hasOwn(item,key)).map(key => [key,item[key]])))]);
+      const items = page?.schema_version === 1 && Array.isArray(page.events) ? page.events : [];
+      if (items.length) {
+        const previousCursor = eventCursor.current;
+        const unseen = items.filter(item => Number.isSafeInteger(item.sequence) && item.sequence > previousCursor);
+        if (Number.isSafeInteger(page.next_cursor) && page.next_cursor >= eventCursor.current) eventCursor.current = page.next_cursor;
+        if (unseen.length) setEvents(previous => [...previous,...unseen.map(item => Object.fromEntries(['sequence','state','revision'].filter(key => Object.hasOwn(item,key)).map(key => [key,item[key]])))]);
       }
       if (terminal.has(detail.state)) {
         const final = await getAdaptiveResult(id,controller.signal);
@@ -64,6 +67,12 @@ export function useAdaptiveRun(capabilities = {}) {
     finally { setBusy(false); }
   };
   const refreshCurrent = async id => { runRef.current = {run_id:id}; await refresh(); };
+  const openRun = async id => {
+    if (!available) throw new Error('Adaptive analysis is unavailable in this workspace.');
+    stop(); runRef.current = {run_id:id}; setRun({run_id:id}); setResult(null); setEvents([]); setError(null); eventCursor.current = 0; setObserving(true); setBusy(true);
+    try {await refreshCurrent(id);}
+    finally {setBusy(false);}
+  };
   const answer = async text => {
     const current = runRef.current;
     if (current?.state !== 'waiting_for_input' || !current.question?.question_id || !Number.isSafeInteger(current.revision)) throw new Error('No current question to answer.');
@@ -81,6 +90,14 @@ export function useAdaptiveRun(capabilities = {}) {
     catch (failure) { setError(failure); throw failure; }
     finally { setBusy(false); }
   };
+  const reviseGoal = async (requirements,query_spec) => {
+    const current = runRef.current;
+    if (!current || !Number.isSafeInteger(current.revision)) throw new Error('Refresh the run before revising its goal.');
+    setBusy(true);
+    try {const next = await reviseAdaptiveGoal(current.run_id,{expected_revision:current.revision,requirements,query_spec}); applyRun(next); await refresh(); return publicRun(next);}
+    catch (failure) {setError(failure); if (failure.status === 409) await refresh(); throw failure;}
+    finally {setBusy(false);}
+  };
   const reset = () => { stop(); runRef.current = null; eventCursor.current = 0; setRun(null); setEvents([]); setResult(null); setError(null); };
-  return {available,run,result,events,error,busy,observing,submit,refresh,answer,cancel,stopObserving:() => { stop(); setObserving(false); },resumeObserving:() => { setObserving(true); refresh(); },reset};
+  return {available,run,result,events,error,busy,observing,submit,refresh,openRun,answer,cancel,reviseGoal,stopObserving:() => { stop(); setObserving(false); },resumeObserving:() => { setObserving(true); refresh(); },reset};
 }

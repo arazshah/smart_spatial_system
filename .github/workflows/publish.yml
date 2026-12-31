@@ -3,14 +3,23 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing immutable version tag to build and publish (for example v0.10.2)
+        required: true
+        type: string
 permissions:
   contents: read
+env:
+  RELEASE_TAG: ${{ github.event.inputs.release_tag || github.ref_name }}
 jobs:
   build:
     name: Verify and build release
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RELEASE_TAG }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -22,9 +31,12 @@ jobs:
       - name: Require a matching version tag
         run: |
           python - <<'PY'
-          import os, tomllib
+          import os, subprocess, tomllib
           version = tomllib.load(open('pyproject.toml','rb'))['project']['version']
-          assert os.environ['GITHUB_REF'] == f'refs/tags/v{version}', 'Publish only the matching version tag.'
+          tag = os.environ['RELEASE_TAG']
+          assert tag == f'v{version}', 'Publish only the matching version tag.'
+          checked_out_tag = subprocess.check_output(['git', 'describe', '--tags', '--exact-match', 'HEAD'], text=True).strip()
+          assert checked_out_tag == tag, 'The checked-out commit must be the requested immutable tag.'
           PY
       - name: Install system dependencies
         run: |
@@ -56,7 +68,8 @@ jobs:
           npm run build
       - name: Package frontend with provenance and checksum
         run: |
-          python scripts/package_frontend.py --expected-version "${GITHUB_REF_NAME#v}" --expected-commit "$GITHUB_SHA"
+          git status --porcelain --untracked-files=normal
+          python scripts/package_frontend.py --expected-version "${RELEASE_TAG#v}" --expected-commit "$(git rev-parse HEAD)"
           mkdir -p /tmp/frontend-smoke
           tar -xzf artifacts/frontend-release/*-frontend.tar.gz -C /tmp/frontend-smoke
           node scripts/verify_frontend_archive.mjs /tmp/frontend-smoke/dist
@@ -97,6 +110,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RELEASE_TAG }}
       - uses: actions/download-artifact@v4
         with:
           name: frontend-release
@@ -105,6 +120,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          NOTES_FILE="docs/releases/${GITHUB_REF_NAME}.md"
+          NOTES_FILE="docs/releases/${RELEASE_TAG}.md"
           test -f "$NOTES_FILE" || { echo "Missing release notes: $NOTES_FILE"; exit 1; }
-          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$NOTES_FILE" frontend-release/*
+          gh release create "$RELEASE_TAG" --verify-tag --title "$RELEASE_TAG" --notes-file "$NOTES_FILE" frontend-release/*

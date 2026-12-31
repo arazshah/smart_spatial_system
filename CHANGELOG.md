@@ -75,6 +75,21 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   release with the plugin zip from inside Actions.
 - `examples/qgis`: use the library directly from the QGIS Python Console.
 
+## [0.10.2] - 2026-12-31
+
+### Added
+
+- Redesigned the English LTR cartographic workbench across projects, data, analysis, map, results, history, and account flows.
+- Added adaptive API 0.10.1 workflow support, scoped host history integration, policy-gated controls, and a verified standalone frontend release archive.
+
+### Security
+
+- Updated frontend dependencies and verified the release with zero reported npm audit vulnerabilities.
+
+### Fixed
+
+- Serialize concurrent SQLite evaluation-budget initialization so parallel reservations cannot observe a partially initialized ledger.
+
 ## [0.6.2] - 2026-11-19
 
 Hardening found while testing the MCP server end to end with a real client.

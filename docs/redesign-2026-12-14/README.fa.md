@@ -2,7 +2,7 @@
 
 ## وضعیت مأموریت
 
-بازطراحی فرانت بر مبنای نسخهٔ upstream `0.10.1` پیاده‌سازی شده و Gate طراحی، Gate 3.5 و بازبینی امنیت فرانت تأیید شده‌اند. نسخهٔ محصول و بسته‌بندی فرانت `0.10.1` است. رابط کاربر انگلیسی و LTR است.
+بازطراحی فرانت بر مبنای نسخهٔ upstream `0.10.2` پیاده‌سازی شده و Gate طراحی، Gate 3.5 و بازبینی امنیت فرانت تأیید شده‌اند. نسخهٔ محصول و بسته‌بندی فرانت `0.10.2` است. رابط کاربر انگلیسی و LTR است.
 
 | وضعیت | نتیجه |
 |---|---|
@@ -15,7 +15,7 @@
 
 ## طراحی و Gateها
 
-- جهت بصری Cartographic Studio v2 که کاربر پذیرفته بود حفظ شده و جریان‌های adaptive نسخهٔ 0.10.1 به آن اضافه شده‌اند.
+- جهت بصری Cartographic Studio v2 که کاربر پذیرفته بود حفظ شده و جریان‌های adaptive نسخهٔ API `0.10.1` به آن اضافه شده‌اند. بستهٔ انتشار محصول `0.10.2` است.
 - Prototype و QA مرورگر: [design-v3.fa.md](../../.planning/design/screens/workbench-v3/design.fa.md) و screenshotهای prototype؛ Design Gate نهایی ACCEPT.
 - بازبینی فاز: Gate 3.5 ACCEPT. بازبینی امنیت upstream ACCEPT؛ میزبان هنوز نیازمند اتصال policy و نشست است.
 - Spec و plan: `.planning/specs/07-cartographic-workbench-0.10.1.md` و `.planning/plans/08-cartographic-workbench-0.10.1.md`.

@@ -55,6 +55,10 @@ class EvaluationBudget:
             db.execute("CREATE TABLE IF NOT EXISTS reservations ("
                        "reservation_id TEXT PRIMARY KEY, amount_nanos INTEGER NOT NULL, "
                        "status TEXT NOT NULL CHECK(status IN ('reserved', 'settled')))" )
+            # Serialize first-time initialization across threads/processes. With
+            # autocommit, another constructor could otherwise observe the first
+            # config row before the second row has been inserted.
+            db.execute("BEGIN IMMEDIATE")
             configured = dict(db.execute("SELECT key, value FROM budget_config"))
             expected = {"cap_nanos": self._cap_nanos,
                         "price_nanos_per_million": self._price_nanos_per_million}
@@ -63,6 +67,7 @@ class EvaluationBudget:
             if not configured:
                 db.executemany("INSERT INTO budget_config(key, value) VALUES (?, ?)",
                                expected.items())
+            db.commit()
         os.chmod(self.path, 0o600)
 
     @contextmanager

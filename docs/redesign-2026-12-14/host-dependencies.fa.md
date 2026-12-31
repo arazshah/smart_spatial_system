@@ -8,7 +8,7 @@
 
 مدل domain مشترک UI شامل profile/branding، نشست، capabilities، upload constraints/readiness، dataset metadata/preview، draft/plan، job، history page، artifact و basemap است. adapter تنها محل ترجمهٔ U/G/V باشد؛ component بین namespaceها سوییچ نکند. actionهای میزبان hookهای واقعی را فراخوانی کنند؛ login یا صف دوم در upstream ساخته نشود. نام hook نهایی در plan پیاده‌سازی تثبیت و با fixture/provider test قفل شود؛ اسم‌های این سند endpoint موجود نیستند.
 
-## قرارداد مصرف‌شده در فرانت 0.10.1
+## قرارداد مصرف‌شده در فرانت 0.10.2 (Adaptive API 0.10.1)
 
 این فرانت قرارداد bootstrap فعلی را version-upgrade نکرده است؛ قابلیت‌های جدید opt-in می‌مانند تا میزبان آن‌ها را با provider test متصل کند:
 

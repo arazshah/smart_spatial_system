@@ -66,6 +66,8 @@ jobs:
           npx playwright install --with-deps chromium
           npm run test:e2e
           npm run build
+      - name: Remove generated browser QA screenshots from the source checkout
+        run: git restore -- docs/redesign-2026-12-14/production-desktop.png docs/redesign-2026-12-14/production-mobile.png
       - name: Package frontend with provenance and checksum
         run: |
           git status --porcelain --untracked-files=normal

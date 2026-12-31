@@ -16,7 +16,7 @@ it('requires explicit capability and valid upload references', async () => {
 it('projects private detail away and loads accepted partial result', async () => {
   api.submitAdaptiveRun.mockResolvedValue({run_id:'r1',state:'queued',revision:0,payload:{secret:'x'}});
   api.getAdaptiveRun.mockResolvedValue({run_id:'r1',state:'partially_succeeded',revision:3,coverage:{analysis:'unknown'},payload:{secret:'x'},accepted:{private:'x'}});
-  api.getAdaptiveEvents.mockResolvedValue([{sequence:1,state:'queued',revision:0}]);
+  api.getAdaptiveEvents.mockResolvedValue({schema_version:1,events:[{sequence:1,state:'queued',revision:0}],next_cursor:1});
   api.getAdaptiveResult.mockResolvedValue({run_state:'partially_succeeded',status:'partial_success',success:false,coverage:{analysis:'unknown'},layers:[],artifacts:[],outputs:{},warnings:['Requirement analysis: unknown']});
   const {result} = renderHook(() => useAdaptiveRun({adaptiveRuns:true}));
   await act(async () => { await result.current.submit({query:'sites value > 10',inputs:{sites:{upload_ref:'u1'}}},'key-1'); });
@@ -29,7 +29,7 @@ it('projects private detail away and loads accepted partial result', async () =>
 it('answers only the current question and revision', async () => {
   api.submitAdaptiveRun.mockResolvedValue({run_id:'r1',state:'waiting_for_input',revision:2,question:{question_id:'plan',text:'Specify a filter'}});
   api.getAdaptiveRun.mockResolvedValue({run_id:'r1',state:'waiting_for_input',revision:2,question:{question_id:'plan',text:'Specify a filter'}});
-  api.getAdaptiveEvents.mockResolvedValue([]);
+  api.getAdaptiveEvents.mockResolvedValue({schema_version:1,events:[],next_cursor:0});
   api.answerAdaptiveQuestion.mockResolvedValue({run_id:'r1',state:'queued',revision:3});
   const {result} = renderHook(() => useAdaptiveRun({adaptiveRuns:true}));
   await act(async () => { await result.current.submit({query:'filter sites',inputs:{sites:{upload_ref:'u1'}}},'key'); });

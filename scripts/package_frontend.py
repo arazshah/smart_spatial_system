@@ -71,6 +71,7 @@ def package(
             contents["dist/" + str(path.relative_to(dist))] = path.read_bytes()
     entries = _Entrypoints()
     entries.feed(contents["dist/index.html"].decode("utf-8"))
+    frontend_package = json.loads((root / "frontend/package.json").read_text())
     entrypoints = {
         "html": "dist/index.html",
         "js": [_entry_path(value, contents) for value in entries.js],
@@ -81,6 +82,8 @@ def package(
     manifest = {
         "version": version,
         "pypi_version": version,
+        "frontend_version": frontend_package.get("version", version),
+        "adaptive_api_version": "0.10.1",
         "commit": commit,
         "contract_version": "1.0.0",
         "dirty": dirty,

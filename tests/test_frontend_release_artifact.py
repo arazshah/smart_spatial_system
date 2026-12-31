@@ -13,6 +13,8 @@ def test_frontend_archive_records_version_commit_and_checksums(tmp_path):
     root = tmp_path / "repo"
     root.mkdir()
     (root / "pyproject.toml").write_text('[project]\nversion="0.8.0"\n')
+    (root / "frontend").mkdir()
+    (root / "frontend/package.json").write_text('{"version":"0.8.0"}')
     (root / "frontend/dist/assets").mkdir(parents=True)
     (root / "frontend/dist/index.html").write_text(
         '<html><script src="assets/app.js"></script></html>'
@@ -44,6 +46,8 @@ def test_frontend_archive_records_version_commit_and_checksums(tmp_path):
     assert (
         manifest["commit"] == commit
         and manifest["version"] == "0.8.0"
+        and manifest["frontend_version"] == "0.8.0"
+        and manifest["adaptive_api_version"] == "0.10.1"
         and manifest["contract_version"] == "1.0.0"
     )
     assert manifest["entrypoints"] == {"html": "dist/index.html", "js": ["dist/assets/app.js"], "css": []}
@@ -85,6 +89,7 @@ def test_symlinked_dist_root_is_rejected(tmp_path):
     root.mkdir()
     (root / "pyproject.toml").write_text('[project]\nversion="0.8.0"\n')
     (root / "frontend").mkdir()
+    (root / "frontend/package.json").write_text('{"version":"0.8.0"}')
     private = tmp_path / "private"
     private.mkdir()
     (private / "index.html").write_text("index")

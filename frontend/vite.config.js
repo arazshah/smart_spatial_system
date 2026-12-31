@@ -10,6 +10,7 @@ export default defineConfig(({mode}) => {
   }
   normalizeApiBase(env.VITE_API_BASE_URL || process.env.VITE_API_BASE_URL || '')
   return {
+    base: './',
     plugins: [react()],
     server: { proxy: { '/api': { target: 'http://127.0.0.1:8000', rewrite: path => path.replace(/^\/api/, '') } } },
     test: { exclude: ['**/node_modules/**', '**/e2e/**'] },
